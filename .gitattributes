@@ -1,0 +1,13 @@
+* text=auto eol=lf
+*.png binary
+
+# Excluded from the plugin zip (git archive)
+/.github            export-ignore
+/.gitattributes     export-ignore
+/.gitignore         export-ignore
+/.editorconfig      export-ignore
+/README.md          export-ignore
+/README.en.md       export-ignore
+/CHANGELOG.md       export-ignore
+/CONTRIBUTING.md    export-ignore
+/SECURITY.md        export-ignore

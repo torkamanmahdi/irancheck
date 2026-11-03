@@ -1,0 +1,34 @@
+/* IranCheck public widget */
+.irancheck { --irc-accent: #0b5fa5; --irc-text: #1d2327; --irc-muted: #50575e; border: 1px solid #dcdfe4; border-radius: 12px; padding: 18px; background: #fff; color: var(--irc-text); display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 1.6; max-width: 720px; }
+.irancheck *, .irancheck *::before, .irancheck *::after { box-sizing: border-box; }
+.irancheck-form { display: flex; flex-direction: column; gap: 10px; margin: 0; }
+.irancheck-title { font-size: 17px; font-weight: 700; }
+.irancheck-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.irancheck-input { font: inherit; padding: 0 12px; min-height: 44px; border: 1px solid #c3c4c7; border-radius: 8px; background: #fff; color: var(--irc-text); flex: 1 1 200px; min-width: 0; direction: ltr; text-align: left; }
+.irancheck-input:focus { outline: none; border-color: var(--irc-accent); box-shadow: 0 0 0 1px var(--irc-accent); }
+select.irancheck-input { flex: 0 1 130px; }
+.irancheck-captcha-a { flex: 0 1 120px; }
+.irancheck-captcha-q { font-weight: 600; direction: ltr; unicode-bidi: embed; }
+.irancheck-btn { font: inherit; font-weight: 700; min-height: 44px; padding: 0 20px; border-radius: 8px; border: 1px solid var(--irc-accent); background: var(--irc-accent); color: #fff; cursor: pointer; }
+.irancheck-btn:hover { background: #094c84; }
+.irancheck-btn[disabled] { opacity: .6; cursor: progress; }
+.irancheck-error { color: #b91c1c; font-size: 14px; margin: 0; }
+.irancheck-results { display: flex; flex-direction: column; gap: 10px; }
+.irancheck-verdict { font-weight: 700; font-size: 16px; padding: 12px 14px; border-radius: 8px; background: #f8f9fb; }
+.irancheck-verdict.irc-ok { background: #f0fdf4; color: #14532d; }
+.irancheck-verdict.irc-warn { background: #fffbeb; color: #78350f; }
+.irancheck-verdict.irc-bad { background: #fff7ed; color: #7f1d1d; }
+.irancheck-verdict.irc-flt { background: #f5f3ff; color: #4c1d95; }
+.irancheck-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.irancheck-chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; background: #eef0f3; color: #3c434a; }
+.irancheck-chip.irc-ok { background: #dcfce7; color: #14532d; }
+.irancheck-chip.irc-warn { background: #fef3c7; color: #78350f; }
+.irancheck-chip.irc-bad { background: #fee2e2; color: #7f1d1d; }
+.irancheck-chip.irc-flt { background: #ede9fe; color: #4c1d95; }
+.irancheck-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.irancheck-table th { text-align: start; font-weight: 600; color: var(--irc-muted); padding: 8px 10px; border-bottom: 1px solid #e3e6ea; }
+.irancheck-table td { padding: 8px 10px; border-bottom: 1px solid #eef0f3; }
+.irancheck-table tr:last-child td { border-bottom: 0; }
+.irancheck-table .irc-num { font-variant-numeric: tabular-nums; }
+.irancheck-credit { margin: 0; font-size: 12px; color: var(--irc-muted); }
+.irancheck-editor { pointer-events: none; }

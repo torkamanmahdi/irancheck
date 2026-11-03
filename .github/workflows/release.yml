@@ -1,0 +1,26 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check version matches tag
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          grep -q "Version:           ${TAG}$" irancheck.php || { echo "irancheck.php version != ${TAG}"; exit 1; }
+          grep -q "^Stable tag: ${TAG}$" readme.txt || { echo "readme.txt Stable tag != ${TAG}"; exit 1; }
+      - name: Build plugin zip
+        # .gitattributes export-ignore keeps dev files out of the zip
+        run: git archive --format=zip --prefix=irancheck/ -o irancheck.zip HEAD
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" irancheck.zip --title "ایران‌چک $GITHUB_REF_NAME" --generate-notes

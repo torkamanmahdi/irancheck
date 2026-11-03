@@ -1,0 +1,59 @@
+name: 🐞 گزارش باگ
+description: مشکلی در افزونه پیدا کرده‌اید؟ گزارش دهید.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ممنون که وقت گذاشتید! لطفاً قبل از ارسال، Issueهای موجود را بگردید. مشکلات امنیتی را اینجا ننویسید.
+  - type: textarea
+    id: description
+    attributes:
+      label: توضیح مشکل
+      description: چه اتفاقی افتاد و انتظار داشتید چه اتفاقی بیفتد؟
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: مراحل بازتولید
+      placeholder: |
+        1. به ایران‌چک ← بررسی جدید بروید
+        2. آدرس ... را با نوع HTTP بررسی کنید
+        3. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: بخش مرتبط
+      options:
+        - بررسی و تشخیص وضعیت
+        - مانیتورینگ و کرون
+        - هشدار (تلگرام / بله / ایمیل)
+        - ابزار عمومی (شورت‌کد / بلوک)
+        - REST API
+        - تاریخ شمسی / ارقام فارسی / ترجمه
+        - سایر
+  - type: input
+    id: plugin-version
+    attributes:
+      label: نسخهٔ ایران‌چک
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: wp-version
+    attributes:
+      label: نسخهٔ وردپرس
+      placeholder: "6.8"
+  - type: input
+    id: php-version
+    attributes:
+      label: نسخهٔ PHP
+      placeholder: "8.2"
+  - type: textarea
+    id: logs
+    attributes:
+      label: لاگ یا تصویر
+      description: خطاهای debug.log، خروجی کنسول مرورگر یا اسکرین‌شات (اطلاعات حساس مثل توکن ربات را حذف کنید).

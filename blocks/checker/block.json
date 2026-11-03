@@ -1,0 +1,22 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "irancheck/checker",
+	"version": "1.0.0",
+	"title": "IranCheck",
+	"category": "widgets",
+	"icon": "chart-line",
+	"description": "Let visitors check whether a site is reachable from Iran and from the world.",
+	"keywords": [ "iran", "ping", "uptime", "check-host", "filtering" ],
+	"textdomain": "irancheck",
+	"attributes": {
+		"title": { "type": "string", "default": "Is your site reachable from Iran?" },
+		"types": { "type": "string", "default": "http,ping" },
+		"scope": { "type": "string", "default": "both" }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"editorScript": "file:./index.js"
+}

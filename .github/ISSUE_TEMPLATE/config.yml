@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 💬 انجمن پشتیبانی وردپرس
+    url: https://wordpress.org/support/plugin/irancheck/
+    about: برای پرسش‌های عمومی دربارهٔ استفاده از افزونه
+  - name: 🔒 گزارش آسیب‌پذیری امنیتی
+    url: https://github.com/torkamanmahdi/irancheck/security/advisories/new
+    about: مشکلات امنیتی را خصوصی گزارش دهید

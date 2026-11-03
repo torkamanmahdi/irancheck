@@ -1,0 +1,23 @@
+name: 💡 پیشنهاد قابلیت
+description: ایده‌ای برای بهتر شدن ایران‌چک دارید؟
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: چه مشکلی را حل می‌کند؟
+      description: توضیح دهید چه نیازی دارید یا چه چیزی آزارتان می‌دهد.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: راه‌حل پیشنهادی
+      description: دوست دارید این قابلیت چطور کار کند؟
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: راه‌حل‌های جایگزین
+      description: راه دیگری که امتحان کرده‌اید یا به آن فکر کرده‌اید.
