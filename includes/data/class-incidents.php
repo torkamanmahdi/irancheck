@@ -70,6 +70,24 @@ final class Incidents {
 	}
 
 	/**
+	 * Incidents of one monitor, newest first.
+	 *
+	 * @return array<int, array<string, mixed>>
+	 */
+	public static function for_monitor( int $monitor_id, int $limit = 20 ): array {
+		global $wpdb;
+		$rows = $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT * FROM {$wpdb->prefix}irancheck_incidents WHERE monitor_id = %d ORDER BY id DESC LIMIT %d",
+				$monitor_id,
+				$limit
+			),
+			ARRAY_A
+		);
+		return array_map( array( self::class, 'hydrate' ), $rows ?: array() );
+	}
+
+	/**
 	 * @param array<string, mixed> $row
 	 * @return array<string, mixed>
 	 */

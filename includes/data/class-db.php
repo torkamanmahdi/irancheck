@@ -9,6 +9,8 @@ namespace IranCheck\Data;
 
 defined( 'ABSPATH' ) || exit;
 
+// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- custom tables, names are built from $wpdb->prefix.
+
 final class Db {
 
 	public static function table( string $name ): string {
@@ -25,6 +27,7 @@ final class Db {
 		$results   = self::table( 'results' );
 		$monitors  = self::table( 'monitors' );
 		$incidents = self::table( 'incidents' );
+		$daily     = self::table( 'daily' );
 
 		dbDelta(
 			"CREATE TABLE {$checks} (
@@ -51,7 +54,9 @@ final class Db {
   KEY request_id (request_id),
   KEY monitor_id (monitor_id),
   KEY created_at (created_at),
-  KEY target (target(100))
+  KEY target (target(100)),
+  KEY monitor_status_created (monitor_id,status,created_at),
+  KEY source_status_created (source,status,created_at)
 ) {$charset};"
 		);
 
@@ -87,19 +92,26 @@ final class Db {
   nodes longtext NULL,
   interval_min smallint(5) unsigned NOT NULL DEFAULT 5,
   enabled tinyint(1) NOT NULL DEFAULT 1,
+  is_public tinyint(1) NOT NULL DEFAULT 0,
   status varchar(16) NOT NULL DEFAULT 'unknown',
   status_iran varchar(16) NOT NULL DEFAULT 'unknown',
   status_world varchar(16) NOT NULL DEFAULT 'unknown',
   verdict varchar(20) NOT NULL DEFAULT 'pending',
   consecutive_failures smallint(5) unsigned NOT NULL DEFAULT 0,
+  consecutive_ok smallint(5) unsigned NOT NULL DEFAULT 0,
   last_check_id bigint(20) unsigned NULL,
   last_run_at datetime NULL,
   next_run_at datetime NULL,
+  maintenance_until datetime NULL,
   channels varchar(100) NOT NULL DEFAULT 'telegram,bale,email',
+  ssl_expires_at datetime NULL,
+  domain_expires_at datetime NULL,
+  expiry_checked_at datetime NULL,
+  expiry_notified varchar(64) NOT NULL DEFAULT '',
   created_at datetime NOT NULL,
   updated_at datetime NOT NULL,
   PRIMARY KEY  (id),
-  KEY next_run (enabled, next_run_at)
+  KEY next_run (enabled,next_run_at)
 ) {$charset};"
 		);
 
@@ -120,16 +132,52 @@ final class Db {
   KEY status (status)
 ) {$charset};"
 		);
+
+		// One row per monitor and local day. Uptime and latency charts read from here,
+		// so raw checks can be pruned without losing long-term statistics.
+		dbDelta(
+			"CREATE TABLE {$daily} (
+  monitor_id bigint(20) unsigned NOT NULL,
+  day date NOT NULL,
+  checks int(10) unsigned NOT NULL DEFAULT 0,
+  ok_sum int(10) unsigned NOT NULL DEFAULT 0,
+  iran_n int(10) unsigned NOT NULL DEFAULT 0,
+  iran_ok_sum int(10) unsigned NOT NULL DEFAULT 0,
+  world_n int(10) unsigned NOT NULL DEFAULT 0,
+  world_ok_sum int(10) unsigned NOT NULL DEFAULT 0,
+  iran_ms_n int(10) unsigned NOT NULL DEFAULT 0,
+  iran_ms_sum bigint(20) unsigned NOT NULL DEFAULT 0,
+  world_ms_n int(10) unsigned NOT NULL DEFAULT 0,
+  world_ms_sum bigint(20) unsigned NOT NULL DEFAULT 0,
+  PRIMARY KEY  (monitor_id,day)
+) {$charset};"
+		);
+	}
+
+	/**
+	 * Fill the daily table from existing monitor checks (upgrade from 1.0).
+	 */
+	public static function backfill_daily(): void {
+		global $wpdb;
+		$offset = (int) wp_timezone()->getOffset( new \DateTimeImmutable( 'now', new \DateTimeZone( 'UTC' ) ) );
+		$wpdb->query(
+			$wpdb->prepare(
+				"INSERT IGNORE INTO {$wpdb->prefix}irancheck_daily (monitor_id, day, checks, ok_sum, iran_n, iran_ok_sum, world_n, world_ok_sum)
+				 SELECT monitor_id, DATE(DATE_ADD(created_at, INTERVAL %d SECOND)) AS d, COUNT(*), SUM(ok),
+				        SUM(iran_ok IS NOT NULL), COALESCE(SUM(iran_ok), 0), SUM(world_ok IS NOT NULL), COALESCE(SUM(world_ok), 0)
+				 FROM {$wpdb->prefix}irancheck_checks
+				 WHERE monitor_id IS NOT NULL AND status = 'done' AND ok IS NOT NULL
+				 GROUP BY monitor_id, d",
+				$offset
+			)
+		);
 	}
 
 	public static function drop(): void {
 		global $wpdb;
-		// phpcs:disable WordPress.DB.DirectDatabaseQuery
-		$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}irancheck_results" );
-		$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}irancheck_checks" );
-		$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}irancheck_incidents" );
-		$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}irancheck_monitors" );
-		// phpcs:enable
+		foreach ( array( 'results', 'checks', 'incidents', 'monitors', 'daily' ) as $t ) {
+			$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}irancheck_{$t}" );
+		}
 	}
 
 	/**

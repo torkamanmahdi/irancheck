@@ -23,9 +23,10 @@ abstract class Channel {
 	abstract public function enabled(): bool;
 
 	/**
+	 * @param array<string, mixed> $context Structured event data (used by the webhook channel).
 	 * @return true|WP_Error
 	 */
-	abstract public function send( string $subject, string $message ): bool|WP_Error;
+	abstract public function send( string $subject, string $message, array $context = array() ): bool|WP_Error;
 
 	/**
 	 * POST JSON and decode the answer.
@@ -35,12 +36,13 @@ abstract class Channel {
 	 * @return array<string, mixed>|WP_Error
 	 */
 	protected function post_json( string $url, array $body, array $headers = array() ): array|WP_Error {
+		$json     = (string) wp_json_encode( $body, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES );
 		$response = wp_remote_post(
 			$url,
 			array(
 				'timeout' => 15,
 				'headers' => array_merge( array( 'Content-Type' => 'application/json; charset=utf-8' ), $headers ),
-				'body'    => wp_json_encode( $body ),
+				'body'    => $json,
 			)
 		);
 		if ( is_wp_error( $response ) ) {

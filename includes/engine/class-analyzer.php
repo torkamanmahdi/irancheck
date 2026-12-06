@@ -35,11 +35,19 @@ final class Analyzer {
 		$reasons     = array();
 		$verdict     = self::verdict( $iran, $world, $all, $reasons, $region_slow( $iran ) || $region_slow( $world ) );
 
-		$ips          = array_values( array_unique( array_filter( array_column( $results, 'ip' ) ) ) );
+		// Operators (inside Iran) on which every node failed while others in Iran succeeded.
+		$operators_down = self::operators_down( $results );
+		if ( $operators_down && in_array( $verdict, array( Verdicts::PARTIAL, Verdicts::OK, Verdicts::SLOW ), true ) ) {
+			/* translators: %s: list of operator names */
+			$reasons[] = sprintf( __( 'Unreachable on: %s.', 'irancheck' ), implode( '، ', $operators_down ) );
+			$verdict   = Verdicts::PARTIAL;
+		}
+
+		$ips          = array_values( array_unique( array_filter( array_column( $results, 'ip' ), static fn( $ip ): bool => '' !== (string) $ip && ! Normalizer::is_censor_ip( (string) $ip ) ) ) );
 		$dns_mismatch = count( $ips ) > 1 && 'dns' !== $type;
 		if ( $dns_mismatch ) {
 			/* translators: %s: list of IP addresses */
-			$reasons[] = sprintf( __( 'Nodes resolved the target to different addresses: %s. This can mean a CDN, split DNS, or DNS tampering.', 'irancheck' ), implode( ', ', $ips ) );
+			$reasons[] = sprintf( __( 'Different IPs per node: %s (CDN, split DNS or tampering).', 'irancheck' ), implode( ', ', $ips ) );
 		}
 
 		return array(
@@ -49,12 +57,39 @@ final class Analyzer {
 			'all'          => $all,
 			'reasons'      => $reasons,
 			'dns_mismatch' => $dns_mismatch,
+			'confirmed'    => $iran['censored'] > 0,
+			'operators_down' => $operators_down,
 			'ips'          => $ips,
 			'ok'           => in_array( $verdict, array( Verdicts::OK, Verdicts::SLOW, Verdicts::PARTIAL ), true ),
 			'iran_ok'      => $iran['total'] ? $iran['success_ratio'] >= 0.5 : null,
 			'world_ok'     => $world['total'] ? $world['success_ratio'] >= 0.5 : null,
 			'results'      => $results,
 		);
+	}
+
+	/**
+	 * @param array<int, array<string, mixed>> $results
+	 * @return string[]
+	 */
+	private static function operators_down( array $results ): array {
+		$by = array();
+		foreach ( $results as $r ) {
+			if ( 'iran' !== $r['region'] || 'pending' === $r['status'] ) {
+				continue;
+			}
+			$name = \IranCheck\Api\Nodes::operator( (string) ( $r['asn'] ?? '' ) ) ?: (string) ( $r['asn'] ?? '' );
+			if ( '' === $name ) {
+				continue;
+			}
+			$by[ $name ] ??= array( 0, 0 );
+			$by[ $name ][0]++;
+			if ( in_array( $r['status'], array( 'ok', 'slow' ), true ) ) {
+				$by[ $name ][1]++;
+			}
+		}
+		$down = array_keys( array_filter( $by, static fn( array $c ): bool => 0 === $c[1] ) );
+		$up   = array_filter( $by, static fn( array $c ): bool => $c[1] > 0 );
+		return $up ? $down : array();
 	}
 
 	/**
@@ -69,6 +104,7 @@ final class Analyzer {
 			'slow'          => 0,
 			'timeout'       => 0,
 			'blocked'       => 0,
+			'censored'      => 0,
 			'error'         => 0,
 			'success'       => 0,
 			'failed'        => 0,
@@ -122,6 +158,13 @@ final class Analyzer {
 		}
 
 		$i_has  = $i['total'] > $i['pending'];
+		$w_ok   = $w['total'] > $w['pending'] && $w['success_ratio'] >= 0.5;
+
+		// Iranian DNS pointing at the national filtering server is proof, not a guess.
+		if ( $i['censored'] > 0 && $i['censored'] * 2 >= $i['total'] - $i['pending'] && ( $w_ok || $w['total'] === 0 ) ) {
+			$reasons[] = __( 'Resolves to the filtering server (10.10.34.x) in Iran: filtered.', 'irancheck' );
+			return Verdicts::FILTERED;
+		}
 		$w_has  = $w['total'] > $w['pending'];
 		$i_fine = $i_has && $i['success_ratio'] >= 0.5;
 		$w_fine = $w_has && $w['success_ratio'] >= 0.5;
@@ -134,7 +177,7 @@ final class Analyzer {
 					return Verdicts::PARTIAL;
 				}
 				if ( $slow ) {
-					$reasons[] = __( 'Every node received a valid answer, but responses are slower than the configured threshold.', 'irancheck' );
+					$reasons[] = __( 'Reachable everywhere, but slow.', 'irancheck' );
 					return Verdicts::SLOW;
 				}
 				if ( $i['slow'] > 0 || $w['slow'] > 0 ) {
@@ -142,26 +185,26 @@ final class Analyzer {
 					$reasons[] = sprintf( _n( 'Every node received a valid answer; %d node was slower than the threshold.', 'Every node received a valid answer; %d nodes were slower than the threshold.', $i['slow'] + $w['slow'], 'irancheck' ), $i['slow'] + $w['slow'] );
 					return Verdicts::OK;
 				}
-				$reasons[] = __( 'Every node received a valid answer within the expected time.', 'irancheck' );
+				$reasons[] = __( 'Reachable from every node.', 'irancheck' );
 				return Verdicts::OK;
 			}
 			if ( ! $i_fine && $w_fine ) {
 				if ( $i['blocked'] >= max( 1, $i['timeout'] + $i['error'] ) ) {
-					$reasons[] = __( 'Iranian nodes receive 403/451 (access denied) while foreign nodes get a normal answer. The server or its CDN most likely blocks Iranian IP ranges (sanction-style geo-blocking).', 'irancheck' );
+					$reasons[] = __( '403/451 from Iran, OK from abroad: Iranian IPs are blocked by the server or its CDN.', 'irancheck' );
 					return Verdicts::BLOCKED_IRAN;
 				}
-				$reasons[] = __( 'Iranian nodes time out or get their connection reset while foreign nodes answer normally. This pattern usually means the target is filtered inside Iran.', 'irancheck' );
+				$reasons[] = __( 'Times out or resets in Iran, OK from abroad: likely filtered.', 'irancheck' );
 				return Verdicts::FILTERED;
 			}
 			if ( $i_fine && ! $w_fine ) {
 				if ( $w['blocked'] > 0 ) {
-					$reasons[] = __( 'Foreign nodes receive 403/451 while Iranian nodes get a normal answer. The server restricts visitors from outside Iran (geo-blocking). If this is unintended, review the country whitelist on your firewall or CDN.', 'irancheck' );
+					$reasons[] = __( '403/451 from abroad, OK from Iran: visitors outside Iran are blocked.', 'irancheck' );
 				} else {
-					$reasons[] = __( 'Foreign nodes cannot connect while Iranian nodes can. The server may only be routed inside Iran, or international traffic is being dropped.', 'irancheck' );
+					$reasons[] = __( 'Unreachable from abroad, OK from Iran: international traffic is dropped.', 'irancheck' );
 				}
 				return Verdicts::BLOCKED_WORLD;
 			}
-			$reasons[] = __( 'Neither Iranian nor foreign nodes could reach the target. The server itself appears to be down.', 'irancheck' );
+			$reasons[] = __( 'Unreachable from Iran and abroad: the server is down.', 'irancheck' );
 			return Verdicts::DOWN;
 		}
 
@@ -175,11 +218,11 @@ final class Analyzer {
 		}
 		if ( $i_has ) {
 			if ( $s['blocked'] >= max( 1, $s['timeout'] + $s['error'] ) ) {
-				$reasons[] = __( 'Iranian nodes receive 403/451 (access denied). The target likely blocks Iranian visitors. Add foreign nodes to confirm.', 'irancheck' );
+				$reasons[] = __( '403/451 from Iran: Iranian visitors are likely blocked.', 'irancheck' );
 				return Verdicts::BLOCKED_IRAN;
 			}
 			if ( $s['timeout'] >= max( 1, $s['error'] ) ) {
-				$reasons[] = __( 'Most Iranian nodes time out. This matches filtering, but without foreign nodes it cannot be told apart from downtime. Run a comparison check to confirm.', 'irancheck' );
+				$reasons[] = __( 'Most Iranian nodes time out: filtering or downtime. Compare with abroad to tell.', 'irancheck' );
 				return Verdicts::FILTERED;
 			}
 		}

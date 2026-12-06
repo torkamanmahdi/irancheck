@@ -24,6 +24,8 @@ final class Block {
 			IRANCHECK_DIR . 'blocks/checker',
 			array( 'render_callback' => array( $this, 'render' ) )
 		);
+		// Bundled editor translations (languages/irancheck-{locale}-{md5}.json).
+		wp_set_script_translations( generate_block_asset_handle( 'irancheck/checker', 'editorScript' ), 'irancheck', IRANCHECK_DIR . 'languages' );
 	}
 
 	/**

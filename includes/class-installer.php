@@ -17,16 +17,7 @@ final class Installer {
 	public const CAPABILITY = 'manage_irancheck';
 
 	public static function activate(): void {
-		Db::install();
-		self::add_capability();
-		Scheduler::schedule_events();
-
-		$settings = new Settings();
-		if ( '' === (string) $settings->get( 'advanced.rest_key' ) ) {
-			$settings->update( array( 'advanced' => array( 'rest_key' => wp_generate_password( 32, false ) ) ) );
-		}
-
-		update_option( 'irancheck_db_version', IRANCHECK_DB_VERSION, false );
+		self::install( (string) get_option( 'irancheck_db_version', '' ) );
 	}
 
 	public static function deactivate(): void {
@@ -34,15 +25,44 @@ final class Installer {
 	}
 
 	/**
-	 * Runs on every load; upgrades the schema when the plugin was updated without re-activation.
+	 * Runs on admin and cron requests; upgrades the schema when the plugin was updated without re-activation.
 	 */
 	public static function maybe_upgrade(): void {
-		if ( (string) get_option( 'irancheck_db_version', '' ) !== IRANCHECK_DB_VERSION ) {
-			Db::install();
-			self::add_capability();
-			Scheduler::schedule_events();
-			update_option( 'irancheck_db_version', IRANCHECK_DB_VERSION, false );
+		$installed = (string) get_option( 'irancheck_db_version', '' );
+		if ( $installed !== IRANCHECK_DB_VERSION ) {
+			self::install( $installed );
 		}
+	}
+
+	private static function install( string $from ): void {
+		Db::install();
+		self::add_capability();
+		Scheduler::schedule_events();
+
+		$settings = new Settings();
+		$secrets  = array();
+		if ( '' === (string) $settings->get( 'advanced.rest_key' ) ) {
+			$secrets['rest_key'] = wp_generate_password( 32, false );
+		}
+		if ( '' === (string) $settings->get( 'advanced.bot_secret' ) ) {
+			$secrets['bot_secret'] = wp_generate_password( 24, false );
+		}
+		if ( $secrets ) {
+			$settings->update( array( 'advanced' => $secrets ) );
+		}
+
+		if ( '1' === $from ) {
+			Db::backfill_daily();
+			// 1.0 stored settings without autoload; they are read on most requests, so autoload them.
+			$stored = get_option( Settings::OPTION, null );
+			if ( is_array( $stored ) ) {
+				delete_option( Settings::OPTION );
+				add_option( Settings::OPTION, $stored, '', true );
+			}
+			delete_option( 'irancheck_db_version' );
+		}
+
+		update_option( 'irancheck_db_version', IRANCHECK_DB_VERSION, true );
 	}
 
 	private static function add_capability(): void {

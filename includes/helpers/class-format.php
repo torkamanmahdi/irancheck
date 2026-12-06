@@ -90,7 +90,7 @@ final class Format {
 	 */
 	public static function percent( float $value ): string {
 		$decimals = ( 100.0 === $value || 0.0 === $value ) ? 0 : 2;
-		return self::number( $value, $decimals ) . '٪';
+		return self::number( $value, $decimals ) . ( self::use_persian_digits() ? '٪' : '%' );
 	}
 
 	/**
@@ -222,6 +222,51 @@ final class Format {
 	 */
 	public static function now(): string {
 		return gmdate( 'Y-m-d H:i:s' );
+	}
+
+	/**
+	 * Jalali (Solar Hijri) date to Gregorian.
+	 *
+	 * @return array{0:int,1:int,2:int} year, month, day
+	 */
+	public static function from_jalali( int $jy, int $jm, int $jd ): array {
+		$jy  += 1595;
+		$days = -355668 + ( 365 * $jy ) + ( intdiv( $jy, 33 ) * 8 ) + intdiv( ( $jy % 33 ) + 3, 4 ) + $jd + ( $jm < 7 ? ( $jm - 1 ) * 31 : ( ( $jm - 7 ) * 30 ) + 186 );
+		$gy   = 400 * intdiv( $days, 146097 );
+		$days = $days % 146097;
+		if ( $days > 36524 ) {
+			--$days;
+			$gy  += 100 * intdiv( $days, 36524 );
+			$days = $days % 36524;
+			if ( $days >= 365 ) {
+				++$days;
+			}
+		}
+		$gy  += 4 * intdiv( $days, 1461 );
+		$days = $days % 1461;
+		if ( $days > 365 ) {
+			$gy  += intdiv( $days - 1, 365 );
+			$days = ( $days - 1 ) % 365;
+		}
+		$gd    = $days + 1;
+		$leap  = ( 0 === $gy % 4 && 0 !== $gy % 100 ) || 0 === $gy % 400;
+		$month = array( 0, 31, $leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 );
+		$gm    = 0;
+		while ( $gm < 13 && $gd > $month[ $gm ] ) {
+			$gd -= $month[ $gm ];
+			++$gm;
+		}
+		return array( $gy, $gm, $gd );
+	}
+
+	/**
+	 * Drop the host part of an IP address (last octet / last 80 bits) before storing it.
+	 */
+	public static function anonymize_ip( string $ip ): string {
+		if ( '' === $ip ) {
+			return '';
+		}
+		return function_exists( 'wp_privacy_anonymize_ip' ) ? (string) wp_privacy_anonymize_ip( $ip ) : $ip;
 	}
 
 	/**

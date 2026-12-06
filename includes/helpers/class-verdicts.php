@@ -42,12 +42,12 @@ final class Verdicts {
 				'tone'  => 'flt',
 			),
 			self::BLOCKED_IRAN  => array(
-				'label' => __( 'Blocks visitors from Iran (sanction / geo-block)', 'irancheck' ),
+				'label' => __( 'Blocks visitors from Iran', 'irancheck' ),
 				'short' => __( 'Blocks Iran', 'irancheck' ),
 				'tone'  => 'bad',
 			),
 			self::BLOCKED_WORLD => array(
-				'label' => __( 'Blocks visitors from outside Iran (geo-block)', 'irancheck' ),
+				'label' => __( 'Blocks visitors from abroad', 'irancheck' ),
 				'short' => __( 'Blocks abroad', 'irancheck' ),
 				'tone'  => 'bad',
 			),
@@ -108,6 +108,10 @@ final class Verdicts {
 			'blocked' => array(
 				'label' => __( 'Blocked', 'irancheck' ),
 				'tone'  => 'bad',
+			),
+			'censored' => array(
+				'label' => __( 'Filtered', 'irancheck' ),
+				'tone'  => 'flt',
 			),
 			'error'   => array(
 				'label' => __( 'Error', 'irancheck' ),
@@ -189,25 +193,21 @@ final class Verdicts {
 	/**
 	 * Smart modes.
 	 *
-	 * @return array<string, array{label:string, description:string}>
+	 * @return array<string, array{label:string}>
 	 */
 	public static function modes(): array {
 		return array(
 			'compare'  => array(
-				'label'       => __( 'Compare Iran and the world', 'irancheck' ),
-				'description' => __( 'All Iranian nodes plus a few selected foreign ones. Detects filtering and geo-blocking automatically.', 'irancheck' ),
+				'label' => __( 'Iran and abroad', 'irancheck' ),
 			),
 			'filtered' => array(
-				'label'       => __( 'Is it filtered in Iran?', 'irancheck' ),
-				'description' => __( 'Iranian nodes only; measures timeouts and resets across every operator.', 'irancheck' ),
+				'label' => __( 'Iran only', 'irancheck' ),
 			),
 			'sanction' => array(
-				'label'       => __( 'Does it block Iranian visitors?', 'irancheck' ),
-				'description' => __( 'Compares 403/451 responses and access-denied pages between Iran and abroad.', 'irancheck' ),
+				'label' => __( 'Sanction check', 'irancheck' ),
 			),
 			'custom'   => array(
-				'label'       => __( 'Pick nodes manually', 'irancheck' ),
-				'description' => __( 'Choose any of the available nodes yourself.', 'irancheck' ),
+				'label' => __( 'Custom', 'irancheck' ),
 			),
 		);
 	}

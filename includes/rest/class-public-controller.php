@@ -84,6 +84,10 @@ final class PublicController {
 							'default'           => '',
 							'sanitize_callback' => 'sanitize_text_field',
 						),
+						'website'        => array(
+							'type'    => 'string',
+							'default' => '',
+						),
 					),
 				),
 			)
@@ -136,7 +140,14 @@ final class PublicController {
 		if ( ! RateLimiter::allow( $ip, (int) $settings->get( 'front.guest_rate', 5 ) ) ) {
 			return new WP_Error( 'irancheck_rate', __( 'You have reached the hourly limit. Please try again later.', 'irancheck' ), array( 'status' => 429 ) );
 		}
+		// Honeypot: a hidden field that people never fill in.
+		if ( '' !== (string) $request->get_param( 'website' ) ) {
+			RateLimiter::hit( $ip );
+			return new WP_Error( 'irancheck_captcha', __( 'The answer to the security question is wrong.', 'irancheck' ), array( 'status' => 400 ) );
+		}
 		if ( 'math' === $settings->get( 'front.captcha', 'math' ) && ! Captcha::verify( (string) $request->get_param( 'captcha_token' ), (string) $request->get_param( 'captcha_answer' ) ) ) {
+			// Wrong answers count toward the hourly limit, so guessing is bounded.
+			RateLimiter::hit( $ip );
 			return new WP_Error( 'irancheck_captcha', __( 'The answer to the security question is wrong.', 'irancheck' ), array( 'status' => 400 ) );
 		}
 
@@ -150,8 +161,26 @@ final class PublicController {
 			return new WP_Error( 'irancheck_target', __( 'Only public hosts can be checked here.', 'irancheck' ), array( 'status' => 400 ) );
 		}
 
+		$scope = (string) $request->get_param( 'scope' );
+		$mode  = array(
+			'iran'  => 'filtered',
+			'world' => 'custom',
+		)[ $scope ] ?? 'compare';
+
+		// Someone checked the same address a moment ago: show that result instead of spending quota.
+		$recent = Checks::recent_public( $parsed['display'], $type, $mode, (int) $settings->get( 'front.reuse_minutes', 5 ) );
+		if ( $recent ) {
+			return new WP_REST_Response(
+				array(
+					'id'    => (int) $recent['id'],
+					'token' => self::token( (int) $recent['id'] ),
+				),
+				200
+			);
+		}
+
 		$nodes = $this->plugin->nodes();
-		$ids   = match ( (string) $request->get_param( 'scope' ) ) {
+		$ids   = match ( $scope ) {
 			'iran'  => array_keys( $nodes->iran() ),
 			'world' => array_slice( array_diff( $nodes->default_for_mode( 'compare' ), array_keys( $nodes->iran() ) ), 0, 4 ),
 			default => $nodes->default_for_mode( 'compare' ),
@@ -162,14 +191,17 @@ final class PublicController {
 			array(
 				'target' => $parsed['display'],
 				'type'   => $type,
-				'mode'   => 'compare',
+				'mode'   => $mode,
 				'nodes'  => $ids,
 				'source' => 'public',
 				'ip'     => $ip,
 			)
 		);
 		if ( is_wp_error( $id ) ) {
-			$id->add_data( array( 'status' => 400 ) );
+			$data = $id->get_error_data();
+			if ( ! is_array( $data ) || empty( $data['status'] ) ) {
+				$id->add_data( array( 'status' => 400 ) );
+			}
 			return $id;
 		}
 		return new WP_REST_Response(

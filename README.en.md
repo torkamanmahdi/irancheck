@@ -18,7 +18,7 @@ IranCheck is a WordPress plugin that checks whether a website or server is reach
 - **Monitoring**: every 1 to 1440 minutes, separate uptime for Iran and abroad, incidents with start, end and probable cause.
 - **Alerts**: Telegram, Bale (ble.ir) and email; on state change or every failure, daily summary, quiet hours.
 - **Public checker**: `[irancheck]` shortcode or block, per-IP hourly limit and a built-in arithmetic captcha.
-- **Persian friendly**: RTL, Solar Hijri (Jalali) dates, Persian digits, IDN domains.
+- **Persian friendly**: RTL, Solar Hijri (Jalali) dates, Persian digits, IDN domains, bundled Vazirmatn font.
 - **REST API** under `irancheck/v1`, authenticated with the `X-IranCheck-Key` header.
 
 ## Requirements

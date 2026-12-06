@@ -22,29 +22,16 @@ final class Incidents {
 
 	/**
 	 * @param array<string, mixed> $monitor Monitor row.
-	 * @param array<string, mixed> $check   Check with analysis (may be a failed submission: pass null verdict).
+	 * @param array<string, mixed> $check   Finished check with analysis.
 	 */
-	public function evaluate( array $monitor, ?array $check ): void {
+	public function evaluate( array $monitor, array $check ): void {
 		$now      = Format::now();
-		$next_run = gmdate( 'Y-m-d H:i:s', time() + max( 1, (int) $monitor['interval_min'] ) * MINUTE_IN_SECONDS );
-
-		if ( null === $check ) {
-			// The API could not be reached; do not count it as an outage of the target.
-			Monitors::update(
-				(int) $monitor['id'],
-				array(
-					'last_run_at' => $now,
-					'next_run_at' => $next_run,
-				)
-			);
-			return;
-		}
-
 		$verdict  = (string) $check['verdict'];
 		$status   = Verdicts::monitor_status_for( $verdict );
 		$analysis = (array) ( $check['analysis'] ?? array() );
-		$failed   = 'down' === $status;
+		$failed   = 'down' === $status || ( 'warn' === $status && $this->settings->get( 'alerts.on_degraded', false ) );
 		$streak   = $failed ? (int) $monitor['consecutive_failures'] + 1 : 0;
+		$ok_run   = $failed ? 0 : (int) ( $monitor['consecutive_ok'] ?? 0 ) + 1;
 
 		Monitors::update(
 			(int) $monitor['id'],
@@ -54,15 +41,15 @@ final class Incidents {
 				'status_world'         => self::region_status( $analysis['world_ok'] ?? null ),
 				'verdict'              => $verdict,
 				'consecutive_failures' => $streak,
+				'consecutive_ok'       => min( 65535, $ok_run ),
 				'last_check_id'        => (int) $check['id'],
-				'last_run_at'          => $now,
-				'next_run_at'          => $next_run,
 			)
 		);
-		$monitor['consecutive_failures'] = $streak;
 
 		$open      = IncidentsRepo::open_for( (int) $monitor['id'] );
 		$threshold = max( 1, (int) $this->settings->get( 'general.failures_before_alert', 3 ) );
+		$recovery  = max( 1, (int) $this->settings->get( 'general.successes_before_recovery', 1 ) );
+		$quiet     = self::in_maintenance( $monitor );
 
 		if ( $failed ) {
 			if ( ! $open && $streak >= $threshold ) {
@@ -78,11 +65,15 @@ final class Incidents {
 						'last_check_id'  => (int) $check['id'],
 					)
 				);
-				$incident = array_merge( array( 'id' => $id, 'started_at' => $now ), IncidentsRepo::open_for( (int) $monitor['id'] ) ?? array() );
-				$sent     = $this->notifier->notify( 'down', $monitor, $check, $incident );
+				$incident = IncidentsRepo::open_for( (int) $monitor['id'] ) ?? array(
+					'id'         => $id,
+					'started_at' => $now,
+				);
+				$sent     = $quiet ? array() : $this->notifier->notify( 'down', $monitor, $check, $incident );
 				IncidentsRepo::update( $id, array( 'notified' => implode( ',', $sent ) ) );
 				do_action( 'irancheck_incident_opened', $id, $monitor, $check );
 			} elseif ( $open ) {
+				$changed = (string) $open['verdict'] !== $verdict;
 				IncidentsRepo::update(
 					(int) $open['id'],
 					array(
@@ -90,14 +81,14 @@ final class Incidents {
 						'verdict'       => $verdict,
 					)
 				);
-				if ( 'every' === (string) $this->settings->get( 'alerts.when', 'change' ) ) {
-					$this->notifier->notify( 'still_down', $monitor, $check, $open );
+				if ( ! $quiet && ( $changed || 'every' === (string) $this->settings->get( 'alerts.when', 'change' ) ) ) {
+					$this->notifier->notify( $changed ? 'changed' : 'still_down', $monitor, $check, $open );
 				}
 			}
 			return;
 		}
 
-		if ( $open ) {
+		if ( $open && $ok_run >= $recovery ) {
 			IncidentsRepo::update(
 				(int) $open['id'],
 				array(
@@ -106,12 +97,21 @@ final class Incidents {
 					'last_check_id' => (int) $check['id'],
 				)
 			);
-			$sent = $this->notifier->notify( 'recovered', $monitor, $check, $open );
+			$sent = $quiet ? array() : $this->notifier->notify( 'recovered', $monitor, $check, $open );
 			if ( $sent ) {
 				IncidentsRepo::update( (int) $open['id'], array( 'notified' => implode( ',', array_unique( array_merge( (array) $open['notified'], $sent ) ) ) ) );
 			}
 			do_action( 'irancheck_incident_resolved', (int) $open['id'], $monitor, $check );
 		}
+	}
+
+	/**
+	 * Whether alerts for this monitor are muted by a maintenance window.
+	 *
+	 * @param array<string, mixed> $monitor
+	 */
+	public static function in_maintenance( array $monitor ): bool {
+		return ! empty( $monitor['maintenance_until'] ) && strtotime( $monitor['maintenance_until'] . ' UTC' ) > time();
 	}
 
 	private static function region_status( mixed $ok ): string {

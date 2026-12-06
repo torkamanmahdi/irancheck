@@ -1,0 +1,1835 @@
+# Persian translation for IranCheck.
+msgid ""
+msgstr ""
+"Project-Id-Version: IranCheck\n"
+"PO-Revision-Date: 2026-12-06 09:00+0000\n"
+"Language: fa_IR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Domain: irancheck\n"
+
+#: blocks/checker/index.js:16 includes/helpers/class-verdicts.php:185
+msgid "Ping"
+msgstr "پینگ"
+
+#: blocks/checker/index.js:44
+msgid "Checker settings"
+msgstr "تنظیمات بررسی‌گر"
+
+#: blocks/checker/index.js:46
+msgid "Title"
+msgstr "عنوان"
+
+#: blocks/checker/index.js:53
+msgid "Check from"
+msgstr "بررسی از"
+
+#: blocks/checker/index.js:56
+msgid "Iran and the world"
+msgstr "ایران و خارج"
+
+#: blocks/checker/index.js:57 includes/helpers/class-verdicts.php:204
+msgid "Iran only"
+msgstr "فقط ایران"
+
+#: blocks/checker/index.js:58
+msgid "World only"
+msgstr "فقط خارج"
+
+#: blocks/checker/index.js:84 includes/admin/views/overview.php:41 includes/publicsite/class-shortcode.php:119
+msgid "Check"
+msgstr "بررسی"
+
+#: blocks/checker/index.js:86
+msgid "Visitors will see live results here."
+msgstr "بازدیدکننده‌ها نتیجه را اینجا می‌بینند."
+
+#: includes/admin/class-admin.php:48 includes/admin/class-admin.php:48 includes/admin/class-admin.php:50 includes/admin/class-widget.php:29 includes/admin/views/overview.php:27
+msgid "IranCheck"
+msgstr "ایران‌چک"
+
+#: includes/admin/class-admin.php:50
+msgid "Overview"
+msgstr "نمای کلی"
+
+#: includes/admin/class-admin.php:51 includes/admin/class-admin.php:51 includes/admin/views/monitor.php:31 includes/admin/views/monitors.php:42 includes/admin/views/overview.php:60
+msgid "Monitors"
+msgstr "مانیتورها"
+
+#: includes/admin/class-admin.php:52 includes/admin/class-admin.php:52 includes/admin/views/overview.php:100 includes/admin/views/result.php:20 includes/admin/views/result.php:38 includes/admin/views/results.php:34
+msgid "History"
+msgstr "تاریخچه"
+
+#: includes/admin/class-admin.php:53 includes/admin/class-admin.php:53 includes/admin/class-admin.php:91 includes/admin/views/settings.php:71
+msgid "Settings"
+msgstr "تنظیمات"
+
+#: includes/admin/class-admin.php:74
+msgid "Delete this monitor?"
+msgstr "این مانیتور حذف شود؟"
+
+#: includes/admin/class-admin.php:75 includes/publicsite/class-shortcode.php:47
+msgid "Checking…"
+msgstr "در حال بررسی…"
+
+#: includes/admin/class-admin.php:76
+msgid "Copied."
+msgstr "کپی شد."
+
+#: includes/admin/class-admin.php:77
+msgid "Something went wrong."
+msgstr "خطایی رخ داد."
+
+#: includes/admin/class-admin.php:78
+msgid "Sent."
+msgstr "ارسال شد."
+
+#: includes/admin/class-admin.php:79 includes/engine/class-normalizer.php:122
+msgid "Connected"
+msgstr "متصل"
+
+#: includes/admin/class-admin.php:80
+msgid "Done."
+msgstr "انجام شد."
+
+#: includes/admin/class-admin.php:103
+#, php-format
+msgid "%s down"
+msgid_plural "%s down"
+msgstr[0] "%s قطع"
+
+#: includes/admin/class-admin.php:107
+#, php-format
+msgid "%s warning"
+msgid_plural "%s warnings"
+msgstr[0] "%s هشدار"
+
+#: includes/admin/class-admin.php:110
+msgid "All up"
+msgstr "همه برقرار"
+
+#: includes/admin/class-admin.php:209 includes/admin/class-export.php:29
+msgid "You are not allowed to do that."
+msgstr "اجازه این کار را ندارید."
+
+#: includes/admin/class-admin.php:421
+msgid "The check service is unreachable, so monitors are not being checked."
+msgstr "سرویس بررسی در دسترس نیست و مانیتورها بررسی نمی‌شوند."
+
+#: includes/admin/class-admin.php:421
+msgid "Connection settings"
+msgstr "تنظیمات اتصال"
+
+#: includes/admin/class-admin.php:435
+msgid "No downtime"
+msgstr "بدون قطعی"
+
+#: includes/admin/class-admin.php:436
+msgid "Some downtime"
+msgstr "قطعی کوتاه"
+
+#: includes/admin/class-admin.php:437
+msgid "Major downtime"
+msgstr "قطعی زیاد"
+
+#: includes/admin/class-admin.php:438 includes/publicsite/class-status-page.php:55
+msgid "No data"
+msgstr "بدون داده"
+
+#: includes/admin/class-admin.php:440
+msgid "Uptime per day"
+msgstr "دسترس‌پذیری روزانه"
+
+#: includes/admin/class-chart.php:38
+msgid "No data yet."
+msgstr "هنوز داده‌ای نیست."
+
+#: includes/admin/class-chart.php:48 includes/admin/views/monitor.php:60 includes/admin/views/overview.php:77 includes/admin/views/result.php:71 includes/api/class-nodes.php:188 includes/bot/class-bot.php:217
+msgid "Iran"
+msgstr "ایران"
+
+#: includes/admin/class-chart.php:49 includes/admin/views/monitor.php:61 includes/admin/views/overview.php:77 includes/admin/views/result.php:71 includes/bot/class-bot.php:220 includes/publicsite/class-shortcode.php:50
+msgid "Abroad"
+msgstr "خارج"
+
+#: includes/admin/class-chart.php:52
+msgid "Average latency per day"
+msgstr "میانگین تاخیر روزانه"
+
+#: includes/admin/class-chart.php:99
+msgid "ms, daily average"
+msgstr "میلی‌ثانیه، میانگین روزانه"
+
+#: includes/admin/class-widget.php:36 includes/admin/views/overview.php:72 includes/bot/class-bot.php:138
+msgid "No monitors yet."
+msgstr "هنوز مانیتوری ندارید."
+
+#: includes/admin/class-widget.php:36
+msgid "Add one"
+msgstr "افزودن"
+
+#: includes/admin/class-widget.php:42 includes/admin/views/monitor.php:35 includes/admin/views/monitors.php:38 includes/admin/views/monitors.php:146 includes/admin/views/overview.php:84 includes/bot/class-bot.php:150
+msgid "Paused"
+msgstr "متوقف"
+
+#: includes/admin/views/monitor.php:28
+#, php-format
+msgid "%1$s (%2$s day)"
+msgid_plural "%1$s (%2$s days)"
+msgstr[0] "%1$s (%2$s روز)"
+
+#: includes/admin/views/monitor.php:40 includes/admin/views/monitors.php:154 includes/admin/views/monitors.php:154
+msgid "Run now"
+msgstr "اجرای فوری"
+
+#: includes/admin/views/monitor.php:41 includes/admin/views/monitors.php:155 includes/admin/views/monitors.php:155
+msgid "Edit"
+msgstr "ویرایش"
+
+#: includes/admin/views/monitor.php:42 includes/admin/views/monitors.php:156 includes/admin/views/monitors.php:156
+msgid "Pause"
+msgstr "توقف"
+
+#: includes/admin/views/monitor.php:42 includes/admin/views/monitors.php:156 includes/admin/views/monitors.php:156
+msgid "Resume"
+msgstr "ادامه"
+
+#: includes/admin/views/monitor.php:53
+#, php-format
+msgid "Alerts muted until %s."
+msgstr "هشدارها تا %s بی‌صدا هستند."
+
+#: includes/admin/views/monitor.php:59
+msgid "Uptime 30 days"
+msgstr "دسترس‌پذیری ۳۰ روز"
+
+#: includes/admin/views/monitor.php:62 includes/admin/views/monitors.php:136 includes/admin/views/overview.php:77
+msgid "Last check"
+msgstr "آخرین بررسی"
+
+#: includes/admin/views/monitor.php:72
+msgid "Uptime"
+msgstr "دسترس‌پذیری"
+
+#: includes/admin/views/monitor.php:77
+msgid "Response time"
+msgstr "زمان پاسخ"
+
+#: includes/admin/views/monitor.php:84
+msgid "Expiry"
+msgstr "انقضا"
+
+#: includes/admin/views/monitor.php:85
+msgid "Refresh"
+msgstr "به‌روزرسانی"
+
+#: includes/admin/views/monitor.php:88 includes/monitor/class-expiry.php:126
+msgid "SSL certificate"
+msgstr "گواهی SSL"
+
+#: includes/admin/views/monitor.php:89 includes/monitor/class-expiry.php:126
+msgid "Domain"
+msgstr "دامنه"
+
+#: includes/admin/views/monitor.php:95 includes/admin/views/monitors.php:169
+msgid "Incidents"
+msgstr "رخدادها"
+
+#: includes/admin/views/monitor.php:97
+msgid "No incidents."
+msgstr "رخدادی ثبت نشده."
+
+#: includes/admin/views/monitor.php:100 includes/admin/views/monitors.php:136 includes/admin/views/overview.php:77 includes/admin/views/result.php:86 includes/publicsite/class-shortcode.php:133
+msgid "Status"
+msgstr "وضعیت"
+
+#: includes/admin/views/monitor.php:100
+msgid "Started"
+msgstr "شروع"
+
+#: includes/admin/views/monitor.php:100
+msgid "Duration"
+msgstr "مدت"
+
+#: includes/admin/views/monitor.php:100
+msgid "Cause"
+msgstr "علت"
+
+#: includes/admin/views/monitors.php:35
+msgid "All"
+msgstr "همه"
+
+#: includes/admin/views/monitors.php:36 includes/helpers/class-verdicts.php:56 includes/helpers/class-verdicts.php:151
+msgid "Down"
+msgstr "قطع"
+
+#: includes/admin/views/monitors.php:37 includes/helpers/class-verdicts.php:147
+msgid "Warning"
+msgstr "هشدار"
+
+#: includes/admin/views/monitors.php:44
+msgid "Report (CSV)"
+msgstr "گزارش (CSV)"
+
+#: includes/admin/views/monitors.php:45 includes/admin/views/overview.php:28
+msgid "Add monitor"
+msgstr "افزودن مانیتور"
+
+#: includes/admin/views/monitors.php:66
+msgid "Edit monitor"
+msgstr "ویرایش مانیتور"
+
+#: includes/admin/views/monitors.php:66
+msgid "New monitor"
+msgstr "مانیتور جدید"
+
+#: includes/admin/views/monitors.php:68
+msgid "Address"
+msgstr "آدرس"
+
+#: includes/admin/views/monitors.php:69 includes/admin/views/monitors.php:136 includes/admin/views/overview.php:77
+msgid "Name"
+msgstr "نام"
+
+#: includes/admin/views/monitors.php:70 includes/admin/views/results.php:46
+msgid "Type"
+msgstr "نوع"
+
+#: includes/admin/views/monitors.php:77
+msgid "Every"
+msgstr "هر"
+
+#: includes/admin/views/monitors.php:80 includes/helpers/class-format.php:160 includes/helpers/class-format.php:170
+#, php-format
+msgid "%s minute"
+msgid_plural "%s minutes"
+msgstr[0] "%s دقیقه"
+
+#: includes/admin/views/monitors.php:86 includes/admin/views/settings.php:29
+msgid "Alerts"
+msgstr "هشدارها"
+
+#: includes/admin/views/monitors.php:94 includes/admin/views/overview.php:44
+msgid "Options"
+msgstr "گزینه‌ها"
+
+#: includes/admin/views/monitors.php:101 includes/admin/views/overview.php:51
+msgid "Port"
+msgstr "پورت"
+
+#: includes/admin/views/monitors.php:102
+msgid "Mute alerts for (hours)"
+msgstr "بی‌صدا کردن هشدار (ساعت)"
+
+#: includes/admin/views/monitors.php:103
+msgid "Show on the status page"
+msgstr "نمایش در صفحه وضعیت"
+
+#: includes/admin/views/monitors.php:108 includes/admin/views/settings.php:318
+msgid "Save"
+msgstr "ذخیره"
+
+#: includes/admin/views/monitors.php:108
+msgid "Create"
+msgstr "ایجاد"
+
+#: includes/admin/views/monitors.php:109
+msgid "Cancel"
+msgstr "انصراف"
+
+#: includes/admin/views/monitors.php:122 includes/admin/views/results.php:37
+msgid "Search…"
+msgstr "جستجو…"
+
+#: includes/admin/views/monitors.php:122 includes/admin/views/results.php:37
+msgid "Search"
+msgstr "جستجو"
+
+#: includes/admin/views/monitors.php:129
+msgid "No monitors here."
+msgstr "مانیتوری اینجا نیست."
+
+#: includes/admin/views/monitors.php:131 includes/admin/views/overview.php:73
+msgid "Monitor this site"
+msgstr "مانیتور همین سایت"
+
+#: includes/admin/views/monitors.php:136 includes/admin/views/settings.php:299
+msgid "30 days"
+msgstr "۳۰ روز"
+
+#: includes/admin/views/monitors.php:157 includes/admin/views/monitors.php:157
+msgid "Delete"
+msgstr "حذف"
+
+#: includes/admin/views/overview.php:35
+msgid "Domain, IP or URL"
+msgstr "دامنه، IP یا آدرس"
+
+#: includes/admin/views/overview.php:36 includes/publicsite/class-shortcode.php:110
+msgid "Check type"
+msgstr "نوع بررسی"
+
+#: includes/admin/views/overview.php:52
+msgid "Also save as a monitor"
+msgstr "به‌عنوان مانیتور هم ذخیره شود"
+
+#: includes/admin/views/overview.php:65
+#, php-format
+msgid "Uptime 30 days: %s"
+msgstr "دسترس‌پذیری ۳۰ روز: %s"
+
+#: includes/admin/views/overview.php:91
+msgid "All monitors"
+msgstr "همه مانیتورها"
+
+#: includes/admin/views/overview.php:99
+msgid "Recent checks"
+msgstr "بررسی‌های اخیر"
+
+#: includes/admin/views/partials/nodes.php:25
+msgid "Nodes"
+msgstr "نودها"
+
+#: includes/admin/views/result.php:20 includes/engine/class-check-engine.php:111 includes/engine/class-check-engine.php:181 includes/rest/class-admin-controller.php:367 includes/rest/class-public-controller.php:227
+msgid "Check not found."
+msgstr "بررسی پیدا نشد."
+
+#: includes/admin/views/result.php:31
+msgid "Not tested"
+msgstr "بررسی نشده"
+
+#: includes/admin/views/result.php:32
+msgid "Waiting…"
+msgstr "در انتظار…"
+
+#: includes/admin/views/result.php:33 includes/helpers/class-verdicts.php:31
+msgid "Reachable"
+msgstr "در دسترس"
+
+#: includes/admin/views/result.php:34
+msgid "Unreachable"
+msgstr "در دسترس نیست"
+
+#: includes/admin/views/result.php:46
+msgid "Run again"
+msgstr "بررسی دوباره"
+
+#: includes/admin/views/result.php:47 includes/admin/views/results.php:28
+msgid "Monitor"
+msgstr "مانیتور"
+
+#: includes/admin/views/result.php:49
+msgid "More"
+msgstr "بیشتر"
+
+#: includes/admin/views/result.php:51
+msgid "Download CSV"
+msgstr "دانلود CSV"
+
+#: includes/admin/views/result.php:53
+msgid "Open on check-host.net"
+msgstr "نمایش در check-host.net"
+
+#: includes/admin/views/result.php:56 includes/helpers/class-verdicts.php:189
+msgid "Traceroute"
+msgstr "تریس‌روت"
+
+#: includes/admin/views/result.php:86 includes/publicsite/class-shortcode.php:133
+msgid "Location"
+msgstr "موقعیت"
+
+#: includes/admin/views/result.php:86 includes/publicsite/class-shortcode.php:133
+msgid "Latency"
+msgstr "تاخیر"
+
+#: includes/admin/views/result.php:86
+msgid "IP"
+msgstr "IP"
+
+#: includes/admin/views/result.php:102
+msgid "Earlier:"
+msgstr "قبلی‌ها:"
+
+#: includes/admin/views/results.php:29
+msgid "Visitor"
+msgstr "بازدیدکننده"
+
+#: includes/admin/views/results.php:30
+msgid "Manual"
+msgstr "دستی"
+
+#: includes/admin/views/results.php:43
+msgid "Nothing here yet."
+msgstr "هنوز چیزی نیست."
+
+#: includes/admin/views/results.php:46
+msgid "Target"
+msgstr "هدف"
+
+#: includes/admin/views/results.php:46
+msgid "Result"
+msgstr "نتیجه"
+
+#: includes/admin/views/results.php:46
+msgid "Source"
+msgstr "منبع"
+
+#: includes/admin/views/results.php:46
+msgid "Time"
+msgstr "زمان"
+
+#: includes/admin/views/settings.php:20
+msgid "Saved."
+msgstr "ذخیره شد."
+
+#: includes/admin/views/settings.php:21
+msgid "Settings reset."
+msgstr "تنظیمات بازنشانی شد."
+
+#: includes/admin/views/settings.php:22
+msgid "Cache cleared."
+msgstr "کش پاک شد."
+
+#: includes/admin/views/settings.php:23
+msgid "New key generated."
+msgstr "کلید جدید ساخته شد."
+
+#: includes/admin/views/settings.php:24
+msgid "Settings imported."
+msgstr "تنظیمات وارد شد."
+
+#: includes/admin/views/settings.php:25
+msgid "Import failed."
+msgstr "وارد کردن ناموفق بود."
+
+#: includes/admin/views/settings.php:28
+msgid "General"
+msgstr "عمومی"
+
+#: includes/admin/views/settings.php:30
+msgid "On site"
+msgstr "در سایت"
+
+#: includes/admin/views/settings.php:31
+msgid "Advanced"
+msgstr "پیشرفته"
+
+#: includes/admin/views/settings.php:95
+msgid "Calendar"
+msgstr "تقویم"
+
+#: includes/admin/views/settings.php:97 includes/admin/views/settings.php:106
+msgid "Auto"
+msgstr "خودکار"
+
+#: includes/admin/views/settings.php:98
+msgid "Jalali"
+msgstr "شمسی"
+
+#: includes/admin/views/settings.php:99
+msgid "Gregorian"
+msgstr "میلادی"
+
+#: includes/admin/views/settings.php:104
+msgid "Digits"
+msgstr "ارقام"
+
+#: includes/admin/views/settings.php:111
+msgid "Default check"
+msgstr "بررسی پیش‌فرض"
+
+#: includes/admin/views/settings.php:112
+msgid "Slow above (ms)"
+msgstr "کند از (میلی‌ثانیه)"
+
+#: includes/admin/views/settings.php:113
+msgid "Failures before alert"
+msgstr "خطا تا هشدار"
+
+#: includes/admin/views/settings.php:114
+msgid "Successes before recovery"
+msgstr "موفقیت تا رفع"
+
+#: includes/admin/views/settings.php:118
+msgid "Countries to compare with"
+msgstr "کشورهای مقایسه"
+
+#: includes/admin/views/settings.php:136 includes/admin/views/settings.php:160 includes/admin/views/settings.php:183 includes/admin/views/settings.php:194
+msgid "Enabled"
+msgstr "فعال"
+
+#: includes/admin/views/settings.php:137
+msgid "Bot token"
+msgstr "توکن ربات"
+
+#: includes/admin/views/settings.php:138
+msgid "Chat ID"
+msgstr "شناسه گفتگو"
+
+#: includes/admin/views/settings.php:139
+msgid "API address"
+msgstr "آدرس API"
+
+#: includes/admin/views/settings.php:144
+msgid "Answer bot commands"
+msgstr "پاسخ به دستورهای ربات"
+
+#: includes/admin/views/settings.php:145
+msgid "Other allowed chat IDs"
+msgstr "شناسه‌های مجاز دیگر"
+
+#: includes/admin/views/settings.php:149 includes/admin/views/settings.php:176 includes/admin/views/settings.php:187 includes/admin/views/settings.php:199
+msgid "Send test"
+msgstr "ارسال آزمایشی"
+
+#: includes/admin/views/settings.php:150
+msgid "Connect bot"
+msgstr "اتصال ربات"
+
+#: includes/admin/views/settings.php:151
+msgid "Disconnect"
+msgstr "قطع اتصال"
+
+#: includes/admin/views/settings.php:157 includes/helpers/class-presenter.php:252 includes/notify/class-sms.php:21
+msgid "SMS"
+msgstr "پیامک"
+
+#: includes/admin/views/settings.php:163
+msgid "Provider"
+msgstr "سرویس‌دهنده"
+
+#: includes/admin/views/settings.php:165
+msgid "Kavenegar"
+msgstr "کاوه‌نگار"
+
+#: includes/admin/views/settings.php:166
+msgid "Melipayamak"
+msgstr "ملی‌پیامک"
+
+#: includes/admin/views/settings.php:169
+msgid "API key (Kavenegar)"
+msgstr "کلید API (کاوه‌نگار)"
+
+#: includes/admin/views/settings.php:170
+msgid "Username (Melipayamak)"
+msgstr "نام کاربری (ملی‌پیامک)"
+
+#: includes/admin/views/settings.php:171
+msgid "Password (Melipayamak)"
+msgstr "رمز (ملی‌پیامک)"
+
+#: includes/admin/views/settings.php:172
+msgid "Sender number"
+msgstr "شماره فرستنده"
+
+#: includes/admin/views/settings.php:173 includes/admin/views/settings.php:184
+msgid "Recipients"
+msgstr "گیرندگان"
+
+#: includes/admin/views/settings.php:180 includes/helpers/class-presenter.php:253 includes/notify/class-email.php:21
+msgid "Email"
+msgstr "ایمیل"
+
+#: includes/admin/views/settings.php:191 includes/helpers/class-presenter.php:254 includes/notify/class-webhook.php:21
+msgid "Webhook"
+msgstr "وب‌هوک"
+
+#: includes/admin/views/settings.php:195
+msgid "URL"
+msgstr "آدرس"
+
+#: includes/admin/views/settings.php:196
+msgid "Signing secret"
+msgstr "کلید امضا"
+
+#: includes/admin/views/settings.php:209
+msgid "Send"
+msgstr "ارسال"
+
+#: includes/admin/views/settings.php:211
+msgid "On status change"
+msgstr "با تغییر وضعیت"
+
+#: includes/admin/views/settings.php:212
+msgid "On every failure"
+msgstr "در هر خطا"
+
+#: includes/admin/views/settings.php:215
+msgid "Warn days before expiry"
+msgstr "هشدار چند روز پیش از انقضا"
+
+#: includes/admin/views/settings.php:219
+msgid "Also alert on partial outages"
+msgstr "هشدار برای اختلال جزئی هم"
+
+#: includes/admin/views/settings.php:221 includes/admin/views/settings.php:222
+msgid "Daily summary at"
+msgstr "خلاصه روزانه ساعت"
+
+#: includes/admin/views/settings.php:225
+msgid "Quiet hours"
+msgstr "ساعات سکوت"
+
+#: includes/admin/views/settings.php:226
+msgid "From"
+msgstr "از"
+
+#: includes/admin/views/settings.php:228
+msgid "To"
+msgstr "تا"
+
+#: includes/admin/views/settings.php:236
+msgid "Public checker enabled"
+msgstr "بررسی‌گر عمومی فعال"
+
+#: includes/admin/views/settings.php:237
+msgid "Checker shortcode"
+msgstr "شورت‌کد بررسی‌گر"
+
+#: includes/admin/views/settings.php:238
+msgid "Status page shortcode"
+msgstr "شورت‌کد صفحه وضعیت"
+
+#: includes/admin/views/settings.php:242
+msgid "Checks per visitor per hour"
+msgstr "بررسی هر بازدیدکننده در ساعت"
+
+#: includes/admin/views/settings.php:243
+msgid "Visitor checks per hour (total)"
+msgstr "کل بررسی بازدیدکننده‌ها در ساعت"
+
+#: includes/admin/views/settings.php:244
+msgid "Reuse recent results (minutes)"
+msgstr "استفاده از نتیجه اخیر (دقیقه)"
+
+#: includes/admin/views/settings.php:247
+msgid "Captcha"
+msgstr "کپچا"
+
+#: includes/admin/views/settings.php:249
+msgid "Simple sum"
+msgstr "جمع ساده"
+
+#: includes/admin/views/settings.php:250
+msgid "Off"
+msgstr "خاموش"
+
+#: includes/admin/views/settings.php:255
+msgid "Visitor IP from"
+msgstr "IP بازدیدکننده از"
+
+#: includes/admin/views/settings.php:259 includes/api/class-nodes.php:172
+msgid "Arvan Cloud"
+msgstr "ابر آروان"
+
+#: includes/admin/views/settings.php:268
+msgid "Hide node IPs and ASNs"
+msgstr "پنهان کردن IP و ASN نودها"
+
+#: includes/admin/views/settings.php:269
+msgid "Show \"check-host.net\" credit"
+msgstr "نمایش نام check-host.net"
+
+#: includes/admin/views/settings.php:277
+msgid "Connection"
+msgstr "اتصال"
+
+#: includes/admin/views/settings.php:278
+msgid "Test"
+msgstr "آزمایش"
+
+#: includes/admin/views/settings.php:282
+msgid "Service address"
+msgstr "آدرس سرویس"
+
+#: includes/admin/views/settings.php:283
+msgid "Mirror address"
+msgstr "آدرس جایگزین"
+
+#: includes/admin/views/settings.php:284
+msgid "Timeout (s)"
+msgstr "مهلت (ثانیه)"
+
+#: includes/admin/views/settings.php:285
+msgid "Cache (s)"
+msgstr "کش (ثانیه)"
+
+#: includes/admin/views/settings.php:286
+msgid "Manual checks per hour"
+msgstr "بررسی دستی در ساعت"
+
+#: includes/admin/views/settings.php:287
+msgid "Poll every (s)"
+msgstr "دریافت نتیجه هر (ثانیه)"
+
+#: includes/admin/views/settings.php:297
+msgid "Keep history"
+msgstr "نگهداری تاریخچه"
+
+#: includes/admin/views/settings.php:300
+msgid "90 days"
+msgstr "۹۰ روز"
+
+#: includes/admin/views/settings.php:301
+msgid "1 year"
+msgstr "۱ سال"
+
+#: includes/admin/views/settings.php:302
+msgid "Forever"
+msgstr "همیشه"
+
+#: includes/admin/views/settings.php:306
+msgid "REST key"
+msgstr "کلید REST"
+
+#: includes/admin/views/settings.php:310
+msgid "Log API requests"
+msgstr "ثبت درخواست‌های API"
+
+#: includes/admin/views/settings.php:311
+msgid "Delete data on uninstall"
+msgstr "حذف داده‌ها هنگام پاک کردن افزونه"
+
+#: includes/admin/views/settings.php:313
+msgid "System cron (optional)"
+msgstr "کران سیستم (اختیاری)"
+
+#: includes/admin/views/settings.php:323
+msgid "Clear cache"
+msgstr "پاک کردن کش"
+
+#: includes/admin/views/settings.php:324
+msgid "New REST key"
+msgstr "کلید REST جدید"
+
+#: includes/admin/views/settings.php:325
+msgid "Export"
+msgstr "خروجی"
+
+#: includes/admin/views/settings.php:329
+msgid "Settings file"
+msgstr "فایل تنظیمات"
+
+#: includes/admin/views/settings.php:330
+msgid "Import"
+msgstr "ورود"
+
+#: includes/admin/views/settings.php:332
+msgid "Reset all settings?"
+msgstr "همه تنظیمات بازنشانی شود؟"
+
+#: includes/admin/views/settings.php:332
+msgid "Reset settings"
+msgstr "بازنشانی تنظیمات"
+
+#: includes/api/class-client.php:55
+msgid "The node list returned by the service was empty."
+msgstr "فهرست نودها خالی بود."
+
+#: includes/api/class-client.php:98
+msgid "The service did not accept the request."
+msgstr "سرویس درخواست را نپذیرفت."
+
+#: includes/api/class-client.php:122
+#, php-format
+msgid "Hourly limit of %d checks reached. Try again later."
+msgstr "سقف %d بررسی در ساعت پر شده. بعدا دوباره امتحان کنید."
+
+#: includes/api/class-client.php:129
+msgid "The checker is busy right now. Please try again later."
+msgstr "بررسی‌گر الان مشغول است. کمی بعد امتحان کنید."
+
+#: includes/api/class-client.php:268
+#, php-format
+msgid "Could not reach the check service: %s"
+msgstr "اتصال به سرویس بررسی ممکن نشد: %s"
+
+#: includes/api/class-client.php:278 includes/api/class-client.php:282
+#, php-format
+msgid "The check service answered with HTTP %d."
+msgstr "سرویس بررسی با HTTP %d پاسخ داد."
+
+#: includes/api/class-client.php:287 includes/api/class-client.php:289
+msgid "The check service returned an unreadable response."
+msgstr "پاسخ سرویس بررسی قابل خواندن نبود."
+
+#: includes/api/class-nodes.php:166
+msgid "MCI (Hamrah-e Aval)"
+msgstr "همراه اول"
+
+#: includes/api/class-nodes.php:167
+msgid "Irancell"
+msgstr "ایرانسل"
+
+#: includes/api/class-nodes.php:168
+msgid "RighTel"
+msgstr "رایتل"
+
+#: includes/api/class-nodes.php:169
+msgid "TCI"
+msgstr "مخابرات"
+
+#: includes/api/class-nodes.php:170
+msgid "ITC"
+msgstr "زیرساخت"
+
+#: includes/api/class-nodes.php:171
+msgid "Mobinnet"
+msgstr "مبین‌نت"
+
+#: includes/api/class-nodes.php:173
+msgid "Shatel"
+msgstr "شاتل"
+
+#: includes/api/class-nodes.php:174
+msgid "Asiatech"
+msgstr "آسیاتک"
+
+#: includes/api/class-nodes.php:175
+msgid "ParsOnline"
+msgstr "پارس‌آنلاین"
+
+#: includes/api/class-nodes.php:176
+msgid "Respina"
+msgstr "رسپینا"
+
+#: includes/api/class-nodes.php:177
+msgid "TIC"
+msgstr "ارتباطات زیرساخت"
+
+#: includes/api/class-nodes.php:178
+msgid "Pishgaman"
+msgstr "پیشگامان"
+
+#: includes/api/class-nodes.php:179
+msgid "Afranet"
+msgstr "افرانت"
+
+#: includes/api/class-nodes.php:180
+msgid "Dadeh Gostar (HiWeb)"
+msgstr "های‌وب"
+
+#: includes/api/class-nodes.php:181
+msgid "Sabanet"
+msgstr "صبانت"
+
+#: includes/api/class-nodes.php:189
+msgid "USA"
+msgstr "آمریکا"
+
+#: includes/api/class-nodes.php:190
+msgid "Germany"
+msgstr "آلمان"
+
+#: includes/api/class-nodes.php:191
+msgid "Russia"
+msgstr "روسیه"
+
+#: includes/api/class-nodes.php:192
+msgid "Switzerland"
+msgstr "سوئیس"
+
+#: includes/api/class-nodes.php:193
+msgid "Spain"
+msgstr "اسپانیا"
+
+#: includes/api/class-nodes.php:194
+msgid "Indonesia"
+msgstr "اندونزی"
+
+#: includes/api/class-nodes.php:195
+msgid "Israel"
+msgstr "اسرائیل"
+
+#: includes/api/class-nodes.php:196
+msgid "Netherlands"
+msgstr "هلند"
+
+#: includes/api/class-nodes.php:197
+msgid "Sweden"
+msgstr "سوئد"
+
+#: includes/api/class-nodes.php:198
+msgid "Turkey"
+msgstr "ترکیه"
+
+#: includes/api/class-nodes.php:199
+msgid "Ukraine"
+msgstr "اوکراین"
+
+#: includes/api/class-nodes.php:200
+msgid "Austria"
+msgstr "اتریش"
+
+#: includes/api/class-nodes.php:201
+msgid "Australia"
+msgstr "استرالیا"
+
+#: includes/api/class-nodes.php:202
+msgid "Bulgaria"
+msgstr "بلغارستان"
+
+#: includes/api/class-nodes.php:203
+msgid "Brazil"
+msgstr "برزیل"
+
+#: includes/api/class-nodes.php:204
+msgid "Canada"
+msgstr "کانادا"
+
+#: includes/api/class-nodes.php:205
+msgid "Cyprus"
+msgstr "قبرس"
+
+#: includes/api/class-nodes.php:206
+msgid "France"
+msgstr "فرانسه"
+
+#: includes/api/class-nodes.php:207
+msgid "Hong Kong"
+msgstr "هنگ‌کنگ"
+
+#: includes/api/class-nodes.php:208
+msgid "Hungary"
+msgstr "مجارستان"
+
+#: includes/api/class-nodes.php:209
+msgid "India"
+msgstr "هند"
+
+#: includes/api/class-nodes.php:210
+msgid "Italy"
+msgstr "ایتالیا"
+
+#: includes/api/class-nodes.php:211
+msgid "Japan"
+msgstr "ژاپن"
+
+#: includes/api/class-nodes.php:212
+msgid "Kazakhstan"
+msgstr "قزاقستان"
+
+#: includes/api/class-nodes.php:213
+msgid "Moldova"
+msgstr "مولداوی"
+
+#: includes/api/class-nodes.php:214
+msgid "Poland"
+msgstr "لهستان"
+
+#: includes/api/class-nodes.php:215
+msgid "Portugal"
+msgstr "پرتغال"
+
+#: includes/api/class-nodes.php:216
+msgid "Romania"
+msgstr "رومانی"
+
+#: includes/api/class-nodes.php:217
+msgid "Serbia"
+msgstr "صربستان"
+
+#: includes/api/class-nodes.php:218
+msgid "Singapore"
+msgstr "سنگاپور"
+
+#: includes/api/class-nodes.php:219
+msgid "Slovenia"
+msgstr "اسلوونی"
+
+#: includes/api/class-nodes.php:220
+msgid "United Kingdom"
+msgstr "انگلستان"
+
+#: includes/api/class-nodes.php:221
+msgid "Vietnam"
+msgstr "ویتنام"
+
+#: includes/api/class-nodes.php:222
+msgid "United Arab Emirates"
+msgstr "امارات"
+
+#: includes/api/class-nodes.php:223
+msgid "Finland"
+msgstr "فنلاند"
+
+#: includes/api/class-nodes.php:224
+msgid "Czechia"
+msgstr "چک"
+
+#: includes/api/class-nodes.php:225
+msgid "Lithuania"
+msgstr "لیتوانی"
+
+#: includes/api/class-nodes.php:226
+msgid "Latvia"
+msgstr "لتونی"
+
+#: includes/api/class-nodes.php:227
+msgid "Estonia"
+msgstr "استونی"
+
+#: includes/api/class-nodes.php:228
+msgid "Norway"
+msgstr "نروژ"
+
+#: includes/api/class-nodes.php:229
+msgid "Denmark"
+msgstr "دانمارک"
+
+#: includes/api/class-nodes.php:230
+msgid "Belgium"
+msgstr "بلژیک"
+
+#: includes/api/class-nodes.php:231
+msgid "Ireland"
+msgstr "ایرلند"
+
+#: includes/api/class-nodes.php:232
+msgid "South Korea"
+msgstr "کره جنوبی"
+
+#: includes/api/class-nodes.php:233
+msgid "Taiwan"
+msgstr "تایوان"
+
+#: includes/api/class-nodes.php:234
+msgid "Mexico"
+msgstr "مکزیک"
+
+#: includes/api/class-nodes.php:235
+msgid "Argentina"
+msgstr "آرژانتین"
+
+#: includes/api/class-nodes.php:236
+msgid "South Africa"
+msgstr "آفریقای جنوبی"
+
+#: includes/api/class-nodes.php:237
+msgid "Saudi Arabia"
+msgstr "عربستان"
+
+#: includes/api/class-nodes.php:238
+msgid "Qatar"
+msgstr "قطر"
+
+#: includes/api/class-nodes.php:239
+msgid "Armenia"
+msgstr "ارمنستان"
+
+#: includes/api/class-nodes.php:240
+msgid "Georgia"
+msgstr "گرجستان"
+
+#: includes/api/class-nodes.php:241
+msgid "Azerbaijan"
+msgstr "جمهوری آذربایجان"
+
+#: includes/api/class-nodes.php:242
+msgid "Iraq"
+msgstr "عراق"
+
+#: includes/api/class-nodes.php:243
+msgid "Oman"
+msgstr "عمان"
+
+#: includes/api/class-nodes.php:244
+msgid "Pakistan"
+msgstr "پاکستان"
+
+#: includes/api/class-nodes.php:245
+msgid "China"
+msgstr "چین"
+
+#: includes/api/class-nodes.php:252
+msgid "Tehran"
+msgstr "تهران"
+
+#: includes/api/class-nodes.php:253
+msgid "Shiraz"
+msgstr "شیراز"
+
+#: includes/api/class-nodes.php:254
+msgid "Qom"
+msgstr "قم"
+
+#: includes/api/class-nodes.php:255
+msgid "Mashhad"
+msgstr "مشهد"
+
+#: includes/api/class-nodes.php:256
+msgid "Isfahan"
+msgstr "اصفهان"
+
+#: includes/api/class-nodes.php:257
+msgid "Tabriz"
+msgstr "تبریز"
+
+#: includes/api/class-nodes.php:258
+msgid "Karaj"
+msgstr "کرج"
+
+#: includes/bot/class-bot.php:107 includes/bot/class-bot.php:117
+#, php-format
+msgid "Your chat ID: %s"
+msgstr "شناسه این گفتگو: %s"
+
+#: includes/bot/class-bot.php:107
+msgid "Add it to the allowed chats in IranCheck settings to use this bot."
+msgstr "برای استفاده از ربات، آن را در تنظیمات ایران‌چک به گفتگوهای مجاز اضافه کنید."
+
+#: includes/bot/class-bot.php:126
+msgid "IranCheck commands:"
+msgstr "دستورهای ایران‌چک:"
+
+#: includes/bot/class-bot.php:127
+msgid "state of all monitors"
+msgstr "وضعیت همه مانیتورها"
+
+#: includes/bot/class-bot.php:128
+msgid "check a site from Iran and abroad"
+msgstr "بررسی یک سایت از ایران و خارج"
+
+#: includes/bot/class-bot.php:129
+msgid "open incidents"
+msgstr "رخدادهای باز"
+
+#: includes/bot/class-bot.php:130
+msgid "show this chat ID"
+msgstr "نمایش شناسه این گفتگو"
+
+#: includes/bot/class-bot.php:159 includes/notify/class-notifier.php:284
+msgid "No open incidents."
+msgstr "رخداد بازی نیست."
+
+#: includes/bot/class-bot.php:170
+msgid "Send a domain, e.g. /check example.ir"
+msgstr "یک دامنه بفرستید، مثلا /check example.ir"
+
+#: includes/bot/class-bot.php:187
+#, php-format
+msgid "⏳ Checking %s …"
+msgstr "⏳ در حال بررسی %s …"
+
+#: includes/bot/class-bot.php:237 includes/notify/class-telegram.php:85
+#, php-format
+msgid "%s is not configured."
+msgstr "%s تنظیم نشده است."
+
+#: includes/engine/class-analyzer.php:42
+#, php-format
+msgid "Unreachable on: %s."
+msgstr "قطع روی: %s."
+
+#: includes/engine/class-analyzer.php:50
+#, php-format
+msgid "Different IPs per node: %s (CDN, split DNS or tampering)."
+msgstr "IP متفاوت در نودها: %s (CDN، DNS جداگانه یا دستکاری)."
+
+#: includes/engine/class-analyzer.php:165
+msgid "Resolves to the filtering server (10.10.34.x) in Iran: filtered."
+msgstr "در ایران به سرور فیلترینگ (10.10.34.x) اشاره می‌کند: فیلتر است."
+
+#: includes/engine/class-analyzer.php:176
+#, php-format
+msgid "%d node could not reach the target while the rest succeeded."
+msgid_plural "%d nodes could not reach the target while the rest succeeded."
+msgstr[0] "%d نود به هدف نرسید، بقیه موفق بودند."
+
+#: includes/engine/class-analyzer.php:180
+msgid "Reachable everywhere, but slow."
+msgstr "همه‌جا در دسترس، اما کند."
+
+#: includes/engine/class-analyzer.php:185
+#, php-format
+msgid "Every node received a valid answer; %d node was slower than the threshold."
+msgid_plural "Every node received a valid answer; %d nodes were slower than the threshold."
+msgstr[0] "همه نودها پاسخ گرفتند؛ %d نود کندتر از حد بود."
+
+#: includes/engine/class-analyzer.php:188
+msgid "Reachable from every node."
+msgstr "از همه نودها در دسترس است."
+
+#: includes/engine/class-analyzer.php:193
+msgid "403/451 from Iran, OK from abroad: Iranian IPs are blocked by the server or its CDN."
+msgstr "403/451 از ایران و سالم از خارج: سرور یا CDN آن IPهای ایران را مسدود کرده."
+
+#: includes/engine/class-analyzer.php:196
+msgid "Times out or resets in Iran, OK from abroad: likely filtered."
+msgstr "در ایران تایم‌اوت یا ریست، از خارج سالم: احتمالا فیلتر است."
+
+#: includes/engine/class-analyzer.php:201
+msgid "403/451 from abroad, OK from Iran: visitors outside Iran are blocked."
+msgstr "403/451 از خارج و سالم از ایران: بازدید از خارج مسدود است."
+
+#: includes/engine/class-analyzer.php:203
+msgid "Unreachable from abroad, OK from Iran: international traffic is dropped."
+msgstr "از خارج در دسترس نیست و از ایران سالم: ترافیک بین‌الملل قطع است."
+
+#: includes/engine/class-analyzer.php:207
+msgid "Unreachable from Iran and abroad: the server is down."
+msgstr "از ایران و خارج در دسترس نیست: سرور قطع است."
+
+#: includes/engine/class-analyzer.php:221
+msgid "403/451 from Iran: Iranian visitors are likely blocked."
+msgstr "403/451 از ایران: احتمالا بازدیدکننده‌های ایرانی مسدودند."
+
+#: includes/engine/class-analyzer.php:225
+msgid "Most Iranian nodes time out: filtering or downtime. Compare with abroad to tell."
+msgstr "بیشتر نودهای ایران تایم‌اوت شدند: فیلتر یا قطعی. برای تشخیص با خارج مقایسه کنید."
+
+#: includes/engine/class-analyzer.php:229
+msgid "The selected nodes could not reach the target."
+msgstr "نودهای انتخابی به هدف نرسیدند."
+
+#: includes/engine/class-check-engine.php:36 includes/engine/class-normalizer.php:33
+msgid "Unknown check type."
+msgstr "نوع بررسی نامعتبر است."
+
+#: includes/engine/class-check-engine.php:54
+msgid "No nodes available. Check the connection in Settings."
+msgstr "نودی در دسترس نیست. اتصال را در تنظیمات بررسی کنید."
+
+#: includes/engine/class-check-engine.php:205
+msgid "The node did not answer in time."
+msgstr "نود به‌موقع پاسخ نداد."
+
+#: includes/engine/class-normalizer.php:23
+msgid "The node could not run the check."
+msgstr "نود نتوانست بررسی را انجام دهد."
+
+#: includes/engine/class-normalizer.php:60
+msgid "No ping was sent."
+msgstr "پینگی ارسال نشد."
+
+#: includes/engine/class-normalizer.php:70
+msgid "No reply (100% packet loss)"
+msgstr "بدون پاسخ (۱۰۰٪ از دست رفت)"
+
+#: includes/engine/class-normalizer.php:74
+#, php-format
+msgid "%1$d of %2$d replies"
+msgstr "%1$d از %2$d پاسخ"
+
+#: includes/engine/class-normalizer.php:77
+#, php-format
+msgid "%d%% loss"
+msgstr "%d%% از دست رفت"
+
+#: includes/engine/class-normalizer.php:88
+msgid "Empty answer from the node."
+msgstr "پاسخ نود خالی بود."
+
+#: includes/engine/class-normalizer.php:99
+msgid "Connection failed"
+msgstr "اتصال ناموفق"
+
+#: includes/engine/class-normalizer.php:135
+msgid "No reply (port open or filtered)"
+msgstr "بدون پاسخ (پورت باز یا فیلتر)"
+
+#: includes/engine/class-normalizer.php:138
+msgid "Reply received"
+msgstr "پاسخ دریافت شد"
+
+#: includes/engine/class-normalizer.php:156
+msgid "No records found"
+msgstr "رکوردی پیدا نشد"
+
+#: includes/engine/class-normalizer.php:160
+msgid "Points to the Iranian filtering server"
+msgstr "به سرور فیلترینگ ایران اشاره می‌کند"
+
+#: includes/engine/class-normalizer.php:200
+msgid "No hop answered"
+msgstr "هیچ گامی پاسخ نداد"
+
+#: includes/engine/class-normalizer.php:203
+#, php-format
+msgid "%d hop"
+msgid_plural "%d hops"
+msgstr[0] "%d گام"
+
+#: includes/engine/class-normalizer.php:224
+msgid "Answered by the Iranian filtering server"
+msgstr "پاسخ از سرور فیلترینگ ایران"
+
+#: includes/engine/class-target.php:26
+msgid "Please enter a domain, IP address or URL."
+msgstr "یک دامنه، IP یا آدرس وارد کنید."
+
+#: includes/engine/class-target.php:29
+msgid "The target is too long."
+msgstr "آدرس خیلی طولانی است."
+
+#: includes/engine/class-target.php:35
+msgid "The target could not be understood."
+msgstr "آدرس قابل فهم نیست."
+
+#: includes/engine/class-target.php:49
+msgid "The host name is not valid."
+msgstr "نام میزبان معتبر نیست."
+
+#: includes/engine/class-target.php:57
+msgid "The port must be between 1 and 65535."
+msgstr "پورت باید بین ۱ تا ۶۵۵۳۵ باشد."
+
+#: includes/helpers/class-format.php:85
+#, php-format
+msgid "%s ms"
+msgstr "%s میلی‌ثانیه"
+
+#: includes/helpers/class-format.php:138 includes/helpers/class-format.php:142
+msgid "never"
+msgstr "هرگز"
+
+#: includes/helpers/class-format.php:145
+#, php-format
+msgid "%s ago"
+msgstr "%s پیش"
+
+#: includes/helpers/class-format.php:155
+#, php-format
+msgid "%s second"
+msgid_plural "%s seconds"
+msgstr[0] "%s ثانیه"
+
+#: includes/helpers/class-format.php:165
+#, php-format
+msgid "%s hour"
+msgid_plural "%s hours"
+msgstr[0] "%s ساعت"
+
+#: includes/helpers/class-format.php:172
+#, php-format
+msgid "%1$s and %2$s"
+msgstr "%1$s و %2$s"
+
+#: includes/helpers/class-format.php:204
+msgid "Farvardin"
+msgstr "فروردین"
+
+#: includes/helpers/class-format.php:205
+msgid "Ordibehesht"
+msgstr "اردیبهشت"
+
+#: includes/helpers/class-format.php:206
+msgid "Khordad"
+msgstr "خرداد"
+
+#: includes/helpers/class-format.php:207
+msgid "Tir"
+msgstr "تیر"
+
+#: includes/helpers/class-format.php:208
+msgid "Mordad"
+msgstr "مرداد"
+
+#: includes/helpers/class-format.php:209
+msgid "Shahrivar"
+msgstr "شهریور"
+
+#: includes/helpers/class-format.php:210
+msgid "Mehr"
+msgstr "مهر"
+
+#: includes/helpers/class-format.php:211
+msgid "Aban"
+msgstr "آبان"
+
+#: includes/helpers/class-format.php:212
+msgid "Azar"
+msgstr "آذر"
+
+#: includes/helpers/class-format.php:213
+msgid "Dey"
+msgstr "دی"
+
+#: includes/helpers/class-format.php:214
+msgid "Bahman"
+msgstr "بهمن"
+
+#: includes/helpers/class-format.php:215
+msgid "Esfand"
+msgstr "اسفند"
+
+#: includes/helpers/class-presenter.php:163
+#, php-format
+msgid "every %s minute"
+msgid_plural "every %s minutes"
+msgstr[0] "هر %s دقیقه"
+
+#: includes/helpers/class-presenter.php:171 includes/helpers/class-verdicts.php:159
+msgid "Not checked yet"
+msgstr "هنوز بررسی نشده"
+
+#: includes/helpers/class-presenter.php:205
+msgid "Open"
+msgstr "باز"
+
+#: includes/helpers/class-presenter.php:205
+msgid "Resolved"
+msgstr "رفع‌شده"
+
+#: includes/helpers/class-presenter.php:250 includes/notify/class-telegram.php:21
+msgid "Telegram"
+msgstr "تلگرام"
+
+#: includes/helpers/class-presenter.php:251 includes/notify/class-bale.php:23
+msgid "Bale"
+msgstr "بله"
+
+#: includes/helpers/class-verdicts.php:30
+msgid "Reachable everywhere"
+msgstr "همه‌جا در دسترس"
+
+#: includes/helpers/class-verdicts.php:35
+msgid "Reachable but slow"
+msgstr "در دسترس اما کند"
+
+#: includes/helpers/class-verdicts.php:36 includes/helpers/class-verdicts.php:101
+msgid "Slow"
+msgstr "کند"
+
+#: includes/helpers/class-verdicts.php:40
+msgid "Possibly filtered in Iran"
+msgstr "احتمال فیلتر در ایران"
+
+#: includes/helpers/class-verdicts.php:41
+msgid "Possible filtering"
+msgstr "احتمال فیلتر"
+
+#: includes/helpers/class-verdicts.php:45
+msgid "Blocks visitors from Iran"
+msgstr "مسدودیت کاربران ایران"
+
+#: includes/helpers/class-verdicts.php:46
+msgid "Blocks Iran"
+msgstr "تحریم ایران"
+
+#: includes/helpers/class-verdicts.php:50
+msgid "Blocks visitors from abroad"
+msgstr "مسدودیت کاربران خارج"
+
+#: includes/helpers/class-verdicts.php:51
+msgid "Blocks abroad"
+msgstr "مسدودیت خارج"
+
+#: includes/helpers/class-verdicts.php:55
+msgid "Unreachable from everywhere"
+msgstr "هیچ‌جا در دسترس نیست"
+
+#: includes/helpers/class-verdicts.php:60
+msgid "Partially reachable"
+msgstr "دسترسی ناقص"
+
+#: includes/helpers/class-verdicts.php:61
+msgid "Partial"
+msgstr "ناقص"
+
+#: includes/helpers/class-verdicts.php:65
+msgid "Check in progress"
+msgstr "در حال بررسی"
+
+#: includes/helpers/class-verdicts.php:66
+msgid "Running"
+msgstr "در حال اجرا"
+
+#: includes/helpers/class-verdicts.php:70
+msgid "Not enough data"
+msgstr "داده کافی نیست"
+
+#: includes/helpers/class-verdicts.php:71
+msgid "Unknown"
+msgstr "نامشخص"
+
+#: includes/helpers/class-verdicts.php:97
+msgid "OK"
+msgstr "سالم"
+
+#: includes/helpers/class-verdicts.php:105
+msgid "Timeout"
+msgstr "تایم‌اوت"
+
+#: includes/helpers/class-verdicts.php:109
+msgid "Blocked"
+msgstr "مسدود"
+
+#: includes/helpers/class-verdicts.php:113
+msgid "Filtered"
+msgstr "فیلتر"
+
+#: includes/helpers/class-verdicts.php:117
+msgid "Error"
+msgstr "خطا"
+
+#: includes/helpers/class-verdicts.php:121
+msgid "Waiting"
+msgstr "در انتظار"
+
+#: includes/helpers/class-verdicts.php:143
+msgid "Healthy"
+msgstr "سالم"
+
+#: includes/helpers/class-verdicts.php:184
+msgid "HTTP"
+msgstr "HTTP"
+
+#: includes/helpers/class-verdicts.php:186
+msgid "TCP"
+msgstr "TCP"
+
+#: includes/helpers/class-verdicts.php:187
+msgid "UDP"
+msgstr "UDP"
+
+#: includes/helpers/class-verdicts.php:188
+msgid "DNS"
+msgstr "DNS"
+
+#: includes/helpers/class-verdicts.php:201
+msgid "Iran and abroad"
+msgstr "ایران و خارج"
+
+#: includes/helpers/class-verdicts.php:207
+msgid "Sanction check"
+msgstr "بررسی تحریم"
+
+#: includes/helpers/class-verdicts.php:210
+msgid "Custom"
+msgstr "دلخواه"
+
+#: includes/monitor/class-expiry.php:129
+#, php-format
+msgid "⚠️ %1$s of %2$s has expired"
+msgstr "⚠️ %1$s %2$s منقضی شده"
+
+#: includes/monitor/class-expiry.php:132
+#, php-format
+msgid "⚠️ %1$s of %2$s expires in %3$s days"
+msgstr "⚠️ %1$s %2$s تا %3$s روز دیگر منقضی می‌شود"
+
+#: includes/monitor/class-scheduler.php:62
+msgid "Every minute (IranCheck)"
+msgstr "هر دقیقه (ایران‌چک)"
+
+#: includes/notify/class-email.php:36
+msgid "No email recipients are configured."
+msgstr "گیرنده‌ای برای ایمیل تنظیم نشده."
+
+#: includes/notify/class-email.php:40
+msgid "WordPress could not send the email. Check your mail configuration."
+msgstr "وردپرس نتوانست ایمیل را بفرستد. تنظیمات ایمیل را بررسی کنید."
+
+#: includes/notify/class-notifier.php:65
+msgid "Unknown channel."
+msgstr "کانال نامعتبر است."
+
+#: includes/notify/class-notifier.php:68
+msgid "IranCheck test message"
+msgstr "پیام آزمایشی ایران‌چک"
+
+#: includes/notify/class-notifier.php:71
+#, php-format
+msgid "Alerts from %1$s are working. Sent at %2$s."
+msgstr "هشدارهای %1$s کار می‌کنند. ارسال: %2$s."
+
+#: includes/notify/class-notifier.php:150
+msgid "⚠️ IranCheck cannot reach the check service"
+msgstr "⚠️ ایران‌چک به سرویس بررسی دسترسی ندارد"
+
+#: includes/notify/class-notifier.php:151
+msgid "Monitors are not being checked until the connection is back."
+msgstr "تا برگشتن اتصال، مانیتورها بررسی نمی‌شوند."
+
+#: includes/notify/class-notifier.php:162
+msgid "✅ IranCheck is connected to the check service again"
+msgstr "✅ ایران‌چک دوباره به سرویس بررسی وصل شد"
+
+#: includes/notify/class-notifier.php:164
+#, php-format
+msgid "Connection was lost for %s."
+msgstr "اتصال %s قطع بود."
+
+#: includes/notify/class-notifier.php:186
+#, php-format
+msgid "✅ %s is back"
+msgstr "✅ %s برقرار شد"
+
+#: includes/notify/class-notifier.php:190
+#, php-format
+msgid "%1$s is reachable again. The outage lasted %2$s."
+msgstr "%1$s دوباره در دسترس است. قطعی %2$s طول کشید."
+
+#: includes/notify/class-notifier.php:194
+#, php-format
+msgid "🟠 %1$s changed: %2$s"
+msgstr "🟠 تغییر وضعیت %1$s: %2$s"
+
+#: includes/notify/class-notifier.php:196 includes/notify/class-notifier.php:202 includes/notify/class-notifier.php:208
+#, php-format
+msgid "%1$s: %2$s"
+msgstr "%1$s: %2$s"
+
+#: includes/notify/class-notifier.php:200
+#, php-format
+msgid "🔴 %1$s still failing: %2$s"
+msgstr "🔴 %1$s هنوز مشکل دارد: %2$s"
+
+#: includes/notify/class-notifier.php:206
+#, php-format
+msgid "🔴 %1$s: %2$s"
+msgstr "🔴 %1$s: %2$s"
+
+#: includes/notify/class-notifier.php:216
+#, php-format
+msgid "From Iran: %1$d of %2$d nodes OK"
+msgstr "از ایران: %1$d از %2$d نود سالم"
+
+#: includes/notify/class-notifier.php:220
+#, php-format
+msgid "From abroad: %1$d of %2$d nodes OK"
+msgstr "از خارج: %1$d از %2$d نود سالم"
+
+#: includes/notify/class-notifier.php:270
+#, php-format
+msgid "Daily IranCheck summary for %s"
+msgstr "خلاصه روزانه ایران‌چک برای %s"
+
+#: includes/notify/class-notifier.php:273
+#, php-format
+msgid "Monitors: %1$d healthy, %2$d warning, %3$d down, %4$d paused"
+msgstr "مانیتورها: %1$d سالم، %2$d هشدار، %3$d قطع، %4$d متوقف"
+
+#: includes/notify/class-notifier.php:275
+#, php-format
+msgid "Uptime in the last 24 hours: %s"
+msgstr "دسترس‌پذیری ۲۴ ساعت گذشته: %s"
+
+#: includes/notify/class-notifier.php:279
+msgid "Open incidents:"
+msgstr "رخدادهای باز:"
+
+#: includes/notify/class-sms.php:37
+msgid "No phone numbers are configured."
+msgstr "شماره‌ای تنظیم نشده."
+
+#: includes/notify/class-sms.php:71 includes/notify/class-sms.php:102 includes/notify/class-telegram.php:58
+#, php-format
+msgid "%1$s rejected the message: %2$s"
+msgstr "%1$s پیام را نپذیرفت: %2$s"
+
+#: includes/notify/class-webhook.php:31
+msgid "No webhook address is configured."
+msgstr "آدرس وب‌هوک تنظیم نشده."
+
+#: includes/notify/class-webhook.php:66
+#, php-format
+msgid "The webhook answered with HTTP %d."
+msgstr "وب‌هوک با HTTP %d پاسخ داد."
+
+#: includes/publicsite/class-block.php:40 includes/publicsite/class-shortcode.php:70
+msgid "Is your site reachable from Iran?"
+msgstr "سایت شما از ایران باز می‌شود؟"
+
+#: includes/publicsite/class-shortcode.php:48
+msgid "Something went wrong. Please try again."
+msgstr "خطایی رخ داد. دوباره امتحان کنید."
+
+#: includes/publicsite/class-shortcode.php:51
+msgid "reachable"
+msgstr "در دسترس"
+
+#: includes/publicsite/class-shortcode.php:52
+msgid "unreachable"
+msgstr "در دسترس نیست"
+
+#: includes/publicsite/class-shortcode.php:53
+msgid "not tested"
+msgstr "بررسی نشده"
+
+#: includes/publicsite/class-shortcode.php:54
+msgid "average"
+msgstr "میانگین"
+
+#: includes/publicsite/class-shortcode.php:55
+msgid "Copy link"
+msgstr "کپی لینک"
+
+#: includes/publicsite/class-shortcode.php:56
+msgid "Copied"
+msgstr "کپی شد"
+
+#: includes/publicsite/class-shortcode.php:107
+msgid "Domain or IP"
+msgstr "دامنه یا IP"
+
+#: includes/publicsite/class-shortcode.php:124
+msgid "Solve the arithmetic question to prove you are human."
+msgstr "برای تایید انسان بودن، حاصل را بنویسید."
+
+#: includes/publicsite/class-shortcode.php:139
+#, php-format
+msgid "Powered by %s"
+msgstr "با %s"
+
+#: includes/publicsite/class-status-page.php:52
+msgid "Operational"
+msgstr "برقرار"
+
+#: includes/publicsite/class-status-page.php:53
+msgid "Degraded"
+msgstr "اختلال"
+
+#: includes/publicsite/class-status-page.php:54
+msgid "Outage"
+msgstr "قطعی"
+
+#: includes/publicsite/class-status-page.php:66
+msgid "Nothing to show yet."
+msgstr "هنوز چیزی برای نمایش نیست."
+
+#: includes/publicsite/class-status-page.php:87
+#, php-format
+msgid "%1$s uptime in the last %2$s days"
+msgstr "دسترس‌پذیری %1$s در %2$s روز گذشته"
+
+#: includes/publicsite/class-status-page.php:97
+#, php-format
+msgid "Updated %s"
+msgstr "به‌روزرسانی: %s"
+
+#: includes/rest/class-admin-controller.php:413 includes/rest/class-admin-controller.php:469 includes/rest/class-admin-controller.php:479
+msgid "Monitor not found."
+msgstr "مانیتور پیدا نشد."
+
+#: includes/rest/class-admin-controller.php:499
+msgid "The check service could not be reached."
+msgstr "سرویس بررسی در دسترس نبود."
+
+#: includes/rest/class-admin-controller.php:554
+#, php-format
+msgid "%1$d of %2$d"
+msgstr "%1$d از %2$d"
+
+#: includes/rest/class-public-controller.php:35
+msgid "The public checker is disabled."
+msgstr "بررسی‌گر عمومی غیرفعال است."
+
+#: includes/rest/class-public-controller.php:141
+msgid "You have reached the hourly limit. Please try again later."
+msgstr "به سقف ساعتی رسیده‌اید. کمی بعد امتحان کنید."
+
+#: includes/rest/class-public-controller.php:146 includes/rest/class-public-controller.php:151
+msgid "The answer to the security question is wrong."
+msgstr "پاسخ سوال امنیتی اشتباه است."
+
+#: includes/rest/class-public-controller.php:161
+msgid "Only public hosts can be checked here."
+msgstr "اینجا فقط آدرس‌های عمومی قابل بررسی‌اند."
+
+#: includes/rest/class-public-controller.php:223
+msgid "Invalid result token."
+msgstr "توکن نتیجه نامعتبر است."

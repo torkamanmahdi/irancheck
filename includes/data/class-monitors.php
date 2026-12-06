@@ -45,6 +45,7 @@ final class Monitors {
 		global $wpdb;
 		$wpdb->delete( Db::table( 'monitors' ), array( 'id' => $id ) );
 		$wpdb->delete( Db::table( 'incidents' ), array( 'monitor_id' => $id ) );
+		Daily::delete_monitor( $id );
 	}
 
 	/**
@@ -141,80 +142,87 @@ final class Monitors {
 	}
 
 	/**
-	 * Uptime figures for the last N days.
+	 * Uptime figures for the last N local days, from the daily table.
 	 *
-	 * @return array{total:int, overall:float, iran:float|null, world:float|null, days: array<int, string>}
+	 * @return array{total:int, overall:float, iran:float|null, world:float|null, days: array<int, string>, series: array<int, array<string, mixed>>}
 	 */
 	public static function uptime( int $monitor_id, int $days = 30 ): array {
-		global $wpdb;
-		$since  = gmdate( 'Y-m-d H:i:s', time() - $days * DAY_IN_SECONDS );
+		return self::summarize( Daily::range( $monitor_id, $days ), $days );
+	}
 
-		$agg = $wpdb->get_row(
-			$wpdb->prepare(
-				"SELECT COUNT(*) AS total, AVG(ok) AS overall, AVG(iran_ok) AS iran, AVG(world_ok) AS world
-				 FROM {$wpdb->prefix}irancheck_checks WHERE monitor_id = %d AND status = 'done' AND created_at >= %s",
-				$monitor_id,
-				$since
-			),
-			ARRAY_A
-		);
+	/**
+	 * Uptime across all monitors (dashboard KPI and daily digest).
+	 *
+	 * @return array{total:int, overall:float, iran:float|null, world:float|null, days: array<int, string>, series: array<int, array<string, mixed>>}
+	 */
+	public static function global_uptime( int $days = 30 ): array {
+		return self::summarize( Daily::range( null, $days ), $days );
+	}
 
-		$daily = $wpdb->get_results(
-			$wpdb->prepare(
-				"SELECT DATE(created_at) AS d, AVG(ok) AS r FROM {$wpdb->prefix}irancheck_checks
-				 WHERE monitor_id = %d AND status = 'done' AND created_at >= %s GROUP BY DATE(created_at)",
-				$monitor_id,
-				$since
-			),
-			ARRAY_A
-		);
-		$by_day = array();
-		foreach ( $daily ?: array() as $row ) {
-			$by_day[ $row['d'] ] = (float) $row['r'];
-		}
-
-		$bars = array();
-		for ( $i = $days - 1; $i >= 0; $i-- ) {
-			$day = gmdate( 'Y-m-d', time() - $i * DAY_IN_SECONDS );
-			if ( ! isset( $by_day[ $day ] ) ) {
-				$bars[] = 'none';
-			} elseif ( $by_day[ $day ] >= 0.999 ) {
-				$bars[] = 'ok';
-			} elseif ( $by_day[ $day ] >= 0.9 ) {
-				$bars[] = 'warn';
-			} else {
-				$bars[] = 'bad';
+	/**
+	 * @param array<string, array<string, int>> $by_day
+	 * @return array{total:int, overall:float, iran:float|null, world:float|null, days: array<int, string>, series: array<int, array<string, mixed>>}
+	 */
+	private static function summarize( array $by_day, int $days ): array {
+		$t = array_fill_keys( array( 'checks', 'ok_sum', 'iran_n', 'iran_ok_sum', 'world_n', 'world_ok_sum' ), 0 );
+		foreach ( $by_day as $row ) {
+			foreach ( $t as $k => $v ) {
+				$t[ $k ] = $v + (int) $row[ $k ];
 			}
 		}
 
-		$total = (int) ( $agg['total'] ?? 0 );
+		$bars   = array();
+		$series = array();
+		$today  = new \DateTimeImmutable( 'now', wp_timezone() );
+		for ( $i = $days - 1; $i >= 0; $i-- ) {
+			$day = $today->modify( '-' . $i . ' days' )->format( 'Y-m-d' );
+			$row = $by_day[ $day ] ?? null;
+			if ( ! $row || ! $row['checks'] ) {
+				$bars[]   = 'none';
+				$series[] = array(
+					'day'   => $day,
+					'up'    => null,
+					'iran'  => null,
+					'world' => null,
+				);
+				continue;
+			}
+			$ratio    = $row['ok_sum'] / $row['checks'];
+			$bars[]   = $ratio >= 0.999 ? 'ok' : ( $ratio >= 0.9 ? 'warn' : 'bad' );
+			$series[] = array(
+				'day'   => $day,
+				'up'    => round( 100 * $ratio, 2 ),
+				'iran'  => $row['iran_ms_n'] ? (int) round( $row['iran_ms_sum'] / $row['iran_ms_n'] ) : null,
+				'world' => $row['world_ms_n'] ? (int) round( $row['world_ms_sum'] / $row['world_ms_n'] ) : null,
+			);
+		}
+
 		return array(
-			'total'   => $total,
-			'overall' => $total ? round( 100 * (float) $agg['overall'], 2 ) : 100.0,
-			'iran'    => isset( $agg['iran'] ) && null !== $agg['iran'] ? round( 100 * (float) $agg['iran'], 2 ) : null,
-			'world'   => isset( $agg['world'] ) && null !== $agg['world'] ? round( 100 * (float) $agg['world'], 2 ) : null,
+			'total'   => $t['checks'],
+			'overall' => $t['checks'] ? round( 100 * $t['ok_sum'] / $t['checks'], 2 ) : 100.0,
+			'iran'    => $t['iran_n'] ? round( 100 * $t['iran_ok_sum'] / $t['iran_n'], 2 ) : null,
+			'world'   => $t['world_n'] ? round( 100 * $t['world_ok_sum'] / $t['world_n'], 2 ) : null,
 			'days'    => $bars,
+			'series'  => $series,
 		);
 	}
 
 	/**
-	 * Average uptime across all monitors (dashboard KPI).
+	 * Monitors listed on the public status page.
 	 *
-	 * @return array{overall:float, iran:float|null, world:float|null}
+	 * @param int[] $ids Explicit ids; empty means every monitor marked public.
+	 * @return array<int, array<string, mixed>>
 	 */
-	public static function global_uptime( int $days = 30 ): array {
+	public static function for_status_page( array $ids = array() ): array {
 		global $wpdb;
-		$since  = gmdate( 'Y-m-d H:i:s', time() - $days * DAY_IN_SECONDS );
-		$agg    = $wpdb->get_row(
-			$wpdb->prepare( "SELECT COUNT(*) AS total, AVG(ok) AS overall, AVG(iran_ok) AS iran, AVG(world_ok) AS world FROM {$wpdb->prefix}irancheck_checks WHERE source = 'monitor' AND status = 'done' AND created_at >= %s", $since ),
-			ARRAY_A
-		);
-		$total  = (int) ( $agg['total'] ?? 0 );
-		return array(
-			'overall' => $total ? round( 100 * (float) $agg['overall'], 2 ) : 100.0,
-			'iran'    => $total && null !== $agg['iran'] ? round( 100 * (float) $agg['iran'], 2 ) : null,
-			'world'   => $total && null !== $agg['world'] ? round( 100 * (float) $agg['world'], 2 ) : null,
-		);
+		$ids = array_values( array_filter( array_map( 'intval', $ids ) ) );
+		if ( $ids ) {
+			$in   = implode( ',', $ids );
+			$rows = $wpdb->get_results( "SELECT * FROM {$wpdb->prefix}irancheck_monitors WHERE id IN ({$in}) ORDER BY name ASC", ARRAY_A );
+		} else {
+			$rows = $wpdb->get_results( "SELECT * FROM {$wpdb->prefix}irancheck_monitors WHERE is_public = 1 ORDER BY name ASC", ARRAY_A );
+		}
+		return array_map( array( self::class, 'hydrate' ), $rows ?: array() );
 	}
 
 	/**
@@ -225,7 +233,9 @@ final class Monitors {
 		$row['id']                   = (int) $row['id'];
 		$row['interval_min']         = (int) $row['interval_min'];
 		$row['enabled']              = (bool) $row['enabled'];
+		$row['is_public']            = ! empty( $row['is_public'] );
 		$row['consecutive_failures'] = (int) $row['consecutive_failures'];
+		$row['consecutive_ok']       = (int) ( $row['consecutive_ok'] ?? 0 );
 		$row['last_check_id']        = null === $row['last_check_id'] ? null : (int) $row['last_check_id'];
 		$row['nodes']                = Db::json( $row['nodes'] );
 		$row['channels']             = array_values( array_filter( explode( ',', (string) $row['channels'] ) ) );
