@@ -54,3 +54,5 @@ jobs:
       - uses: wordpress/plugin-check-action@v1
         with:
           build-dir: build/irancheck
+          # The readme is Persian with one English paragraph, as on WordPress.org since 1.0.0.
+          ignore-codes: readme_short_description_non_official_language,readme_description_non_official_language
