@@ -2,9 +2,9 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: IranCheck 1.1.0\n"
+"Project-Id-Version: IranCheck 1.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/irancheck\n"
-"POT-Creation-Date: 2026-12-06 18:29+0000\n"
+"POT-Creation-Date: 2026-12-06 20:19+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"

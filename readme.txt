@@ -4,7 +4,7 @@ Tags: iran, uptime, monitoring, ping, filtering
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -112,6 +112,9 @@ Yes. With the site language set to Persian the plugin switches to Persian text, 
 
 == Changelog ==
 
+= 1.1.1 =
+* New: "Themes & plugins" link to wpkala.com in the IranCheck menu (opens in a new tab; hide it with the `irancheck_show_shop_link` filter).
+
 = 1.1.0 =
 * New: Telegram and Bale bot commands (/status, /check, /incidents).
 * New: SMS (Kavenegar, Melipayamak) and webhook alerts; alert on status changes and partial outages.
@@ -128,6 +131,9 @@ Yes. With the site language set to Persian the plugin switches to Persian text, 
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.1.1 =
+Includes everything in 1.1.0: bot commands, SMS and webhook alerts, expiry alerts, status page and a simpler admin. Database is upgraded automatically.
 
 = 1.1.0 =
 Bot commands, SMS and webhook alerts, expiry alerts, status page and a simpler admin. Database is upgraded automatically.
