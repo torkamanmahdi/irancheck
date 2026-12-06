@@ -1,6 +1,6 @@
-=== IranCheck ===
+=== ایران چک | Iran Check | بررسی دسترسی جهانی و داخلی سایت ===
 Contributors: mihancyber
-Tags: iran, uptime, monitoring, ping, filtering
+Tags: iran, ping, uptime, persian, farsi, فارسی, ایران
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 8.1
@@ -8,135 +8,107 @@ Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Check whether a site or server is reachable from inside Iran and from the world. Detects filtering and geo-blocking, monitors uptime, sends alerts.
+بررسی دسترسی سایت از داخل ایران و خارج، تشخیص فیلتر و تحریم، مانیتورینگ و هشدار در تلگرام، بله، پیامک و ایمیل.
 
 == Description ==
 
-IranCheck brings the power of check-host.net into your WordPress dashboard, built for Iranian site owners.
+ایران چک نشان می دهد سایت یا سرور شما از داخل ایران و از خارج باز می شود یا نه. بررسی ها با سرویس رایگان check-host.net انجام می شود.
 
-**One address, two views.** Enter a domain, IP or URL and see within seconds how it answers from six nodes inside Iran (Tehran, Shiraz, Qom, on different operators) and from nodes around the world.
+= امکانات =
 
-**Automatic verdicts.** Instead of raw numbers you get an explanation:
+* **بررسی سریع:** دامنه، IP یا آدرس را وارد کنید و نتیجه را از نودهای ایران و خارج ببینید.
+* **تشخیص خودکار:** فیلتر، تحریم، کندی و قطعی را به زبان ساده نشان می دهد.
+* **انواع بررسی:** HTTP، Ping، TCP، UDP، DNS و Traceroute.
+* **مانیتورینگ:** بررسی خودکار، آپتایم روزانه، ثبت رخدادها و هشدار انقضای SSL و دامنه.
+* **هشدار:** تلگرام، بله، پیامک (کاوه نگار و ملی پیامک)، ایمیل و وب هوک.
+* **ربات:** وضعیت را با دستورهای `/status`، `/check` و `/incidents` از تلگرام یا بله بپرسید.
+* **صفحه وضعیت:** با شورت کد `[irancheck_status]`.
+* **ابزار عمومی:** با شورت کد `[irancheck]` یا بلوک ایران چک، با محدودیت و کپچای داخلی.
+* **کاملا فارسی:** راست به چپ، تاریخ شمسی و فونت وزیرمتن همراه افزونه.
+* **برای توسعه دهنده:** REST API و دستورهای WP-CLI.
 
-* *Reachable* – every node got a valid answer.
-* *Possible filtering* – Iranian nodes time out or get reset while foreign nodes answer normally.
-* *Blocks Iran* – Iranian nodes receive 403/451 while foreign nodes get 200 (sanction-style geo-blocking).
-* *Blocks abroad* – foreign nodes are denied while Iranian nodes are fine.
-* *Slow*, *Partial*, *Down* – with the reasons listed.
+= شورت کد =
 
-**Check types:** HTTP, Ping, TCP, UDP, DNS and Traceroute.
+`[irancheck types="http,ping" scope="both"]`
 
-**Smart modes:** Iran and abroad, Iran only, sanction check, or custom nodes.
+مقدار `scope` می تواند `both`، `iran` یا `world` باشد.
 
-**Filtering signature.** Answers from the national filtering server (10.10.34.x) are marked as confirmed filtering, and failures are grouped by Iranian operator (MCI, Irancell, TCI, Shatel, …).
+`[irancheck_status ids="1,2" days="30"]`
 
-**Monitoring.** Turn any check into a monitor that runs every 1 to 1440 minutes. Uptime and response time are kept per day for Iran and for abroad, every status change is recorded as an incident, and SSL certificate and domain expiry are watched (for .ir domains only when IRNIC shows the date; most hide it). Maintenance windows mute alerts.
+= سرویس های بیرونی =
 
-**Alerts** via Telegram, Bale (ble.ir), SMS (Kavenegar, Melipayamak), email and webhook. Alert on state changes or on every failure, get a daily summary, and keep quiet hours.
+افزونه فقط هنگام بررسی یا فرستادن هشدار به این سرویس ها وصل می شود:
 
-**Telegram and Bale bot.** Ask the bot `/status`, `/check example.ir` or `/incidents` from your phone. Only allowed chats get answers.
+* **check-host.net:** آدرسی که بررسی می کنید. [درباره](https://check-host.net/about) · [API](https://check-host.net/about/api)
+* **تلگرام** (`api.telegram.org`)، فقط اگر روشن کنید: متن هشدار. [قوانین](https://telegram.org/tos) · [حریم خصوصی](https://telegram.org/privacy)
+* **بله** (`tapi.bale.ai`)، فقط اگر روشن کنید: متن هشدار. [قوانین](https://ble.ir/terms) · [حریم خصوصی](https://ble.ir/privacy)
+* **کاوه نگار** (`api.kavenegar.com`) و **ملی پیامک** (`rest.payamak-panel.com`)، فقط اگر روشن کنید: متن هشدار و شماره گیرنده.
+* **وب هوک شما**، فقط اگر روشن کنید: هشدار به صورت JSON.
+* **rdap.org** و **whois.nic.ir:** نام دامنه مانیتور، روزی یک بار برای تاریخ انقضا.
+* **سایت مانیتورشده:** روزی یک بار برای خواندن تاریخ انقضای گواهی SSL.
 
-**Status page.** Show chosen monitors on your site with `[irancheck_status]`.
+ایمیل ها با `wp_mail()` خود وردپرس فرستاده می شوند. هیچ داده ای برای سازنده افزونه فرستاده نمی شود.
 
-**Public checker.** Offer the tool to your visitors with the `[irancheck]` shortcode or the IranCheck block. Protected by a per-IP hourly limit and a built-in arithmetic captcha that needs no external service.
+= قالب و افزونه اختصاصی =
 
-**Persian friendly.** Persian translation included, RTL layouts, Solar Hijri (Jalali) dates and Persian digits, Persian (IDN) domains. The Vazirmatn font is bundled with the plugin, so no font is loaded from Google or any other server.
+قالب ها و افزونه های اختصاصی وردپرس را در [وردپرس کالا (wpkala.com)](https://wpkala.com) ببینید.
 
-**REST API.** Every function is available under `irancheck/v1` for your own tools, authenticated with an API key. WP-CLI: `wp irancheck check|monitors|run|maintenance`.
+= اعتبار =
 
-= Shortcode =
-
-`[irancheck types="http,ping" scope="both" title="Is your site reachable from Iran?"]`
-
-* `types` – any of `http,ping,tcp,dns`.
-* `scope` – `both`, `iran` or `world`.
-
-`[irancheck_status ids="1,2" days="30" title="Status"]`
-
-* `ids` – monitor IDs; empty shows every monitor marked “Show on the status page”.
-
-= External services =
-
-This plugin relies on third-party services. Data is only sent when you (or your visitors, if the public checker is enabled) run a check or when an alert is sent.
-
-* **check-host.net** – every check is performed by the public check-host.net API. The target host name or URL you enter is sent to `check-host.net`, and the results are fetched from it. The node list is also fetched from there. The service does not publish separate terms or privacy pages; see [About](https://check-host.net/about), [FAQ](https://check-host.net/about/faq) and [API documentation](https://check-host.net/about/api).
-* **Telegram Bot API** (`api.telegram.org`) – only when you enable Telegram alerts; the alert text is sent to the chat you configured. With bot commands on, the plugin registers a webhook on your site and replies to allowed chats. [Terms](https://telegram.org/tos) · [Privacy](https://telegram.org/privacy)
-* **Bale Bot API** (`tapi.bale.ai`) – only when you enable Bale alerts; the alert text is sent to the chat you configured. With bot commands on, the plugin registers a webhook on your site and replies to allowed chats. [Terms](https://ble.ir/terms) · [Privacy](https://ble.ir/privacy)
-* **SMS: Kavenegar** (`api.kavenegar.com`) – only when you enable SMS alerts with this provider; the alert text and recipient numbers are sent. [kavenegar.com](https://kavenegar.com/)
-* **SMS: Melipayamak** (`rest.payamak-panel.com`) – only when you enable SMS alerts with this provider; the alert text and recipient numbers are sent. [melipayamak.com](https://www.melipayamak.com/)
-* **Your webhook** – only when you enable it; alerts are posted as JSON to the URL you set.
-* **RDAP (`rdap.org`) and WHOIS (`whois.nic.ir`)** – once a day for HTTP/TCP monitors, the monitored domain name is sent to look up its expiry date. [rdap.org](https://about.rdap.org/) · [IRNIC](https://www.nic.ir/)
-* **Your monitored site** – once a day the plugin opens a TLS connection to the monitored host to read its certificate expiry date.
-* **Email** – sent through WordPress' own `wp_mail()`; no third-party service is contacted by this plugin.
-
-No data is sent to the plugin author.
-
-= Credits =
-
-Vazirmatn font by Saber Rastikerdar, licensed under the SIL Open Font License 1.1 (`assets/fonts/OFL.txt`).
+فونت وزیرمتن از صابر راستی کردار، با مجوز SIL Open Font License 1.1 (`assets/fonts/OFL.txt`).
 
 == Installation ==
 
-1. Upload the `irancheck` folder to `/wp-content/plugins/` or install it from the plugin directory.
-2. Activate the plugin.
-3. Open **IranCheck → Settings** to configure alerts, then run your first check from **IranCheck → Overview**.
+1. افزونه را نصب و فعال کنید.
+2. در **ایران چک ← تنظیمات** هشدارها را تنظیم کنید.
+3. در **ایران چک ← نمای کلی** اولین بررسی را انجام دهید.
 
-For precise monitor intervals, disable WP-Cron in `wp-config.php` (`define( 'DISABLE_WP_CRON', true );`) and call `wp-cron.php` every minute from your system cron. The exact command is shown under **Settings → Advanced**.
+برای زمان بندی دقیق مانیتورها، کرون سیستم را به جای WP-Cron بگذارید. دستور آن در **تنظیمات ← پیشرفته** هست.
 
 == Frequently Asked Questions ==
 
-= Do I need an API key for check-host.net? =
+= کلید API لازم است؟ =
 
-No. The plugin uses the free public API. An hourly quota (configurable) protects you from overusing it.
+نه. افزونه از API رایگان check-host.net استفاده می کند.
 
-= How does the plugin tell filtering from downtime? =
+= فیلتر را از قطعی چطور جدا می کند؟ =
 
-It compares the same check from Iranian and foreign nodes. If Iranian nodes time out while foreign nodes succeed, filtering is likely. If both fail, the server is down. If one side receives 403/451, the server (or its CDN) is blocking that side.
+اگر نودهای ایران جواب نگیرند ولی نودهای خارج بگیرند، احتمالا فیلتر است. اگر هیچ کدام جواب نگیرند، سرور قطع است. خطای 403 یا 451 یعنی سرور یا CDN آن طرف را بسته است.
 
-= Can visitors check their own sites on my website? =
+= بازدیدکننده ها هم می توانند استفاده کنند؟ =
 
-Yes. Enable the public checker in Settings and use the shortcode or block. Visitors are limited per IP and must answer a simple arithmetic question. Private network addresses cannot be checked from the public tool.
+بله. ابزار عمومی را در تنظیمات روشن کنید و شورت کد یا بلوک را در صفحه بگذارید.
 
-= Does it work with a Persian WordPress? =
+= لینک «قالب و افزونه اختصاصی» را می شود از منو برداشت؟ =
 
-Yes. With the site language set to Persian the plugin switches to Persian text, Jalali dates and Persian digits. You can also force the calendar and digits in Settings.
+بله، با این کد: `add_filter( 'irancheck_show_shop_link', '__return_false' );`
 
 == Screenshots ==
 
-1. Overview: quick check, monitors and recent checks.
-2. Check result: Iran and abroad side by side, with every node.
-3. Monitors with 30-day uptime and incidents.
-4. Monitor page: latency chart, SSL and domain expiry, incidents.
-5. Alerts: Telegram, Bale, SMS, email and webhook, with bot commands.
-6. Public checker and status page on the site.
+1. نمای کلی: بررسی سریع، مانیتورها و بررسی های اخیر.
+2. نتیجه بررسی: ایران و خارج کنار هم.
+3. مانیتورها با آپتایم ۳۰ روزه.
+4. صفحه مانیتور: نمودار زمان پاسخ، انقضای SSL و دامنه و رخدادها.
+5. هشدارها: تلگرام، بله، پیامک، ایمیل و وب هوک.
+6. ابزار عمومی و صفحه وضعیت در سایت.
 
 == Changelog ==
 
 = 1.1.1 =
-* New: "Themes & plugins" link to wpkala.com in the IranCheck menu (opens in a new tab; hide it with the `irancheck_show_shop_link` filter).
+* لینک «قالب و افزونه اختصاصی» به وردپرس کالا در منوی ایران چک.
 
 = 1.1.0 =
-* New: Telegram and Bale bot commands (/status, /check, /incidents).
-* New: SMS (Kavenegar, Melipayamak) and webhook alerts; alert on status changes and partial outages.
-* New: SSL and domain expiry alerts, maintenance windows, recovery threshold.
-* New: status page shortcode, latency chart, dashboard widget, WP-CLI commands.
-* New: confirmed-filtering detection (10.10.34.x) and per-operator results.
-* New: bundled Persian translation and Vazirmatn font.
-* Improved: simpler admin screens with fewer pages and shorter texts.
-* Improved: monitors no longer use the manual hourly quota; cron work is split across ticks; daily stats survive history cleanup.
-* Improved: visitor IP behind Cloudflare/Arvan, honeypot, stateless captcha, anonymized IPs, reuse of recent public results.
-* Fixed: history cleanup stopping at 500 rows; days grouped in UTC instead of site time.
+* ربات تلگرام و بله، هشدار پیامکی و وب هوک.
+* هشدار انقضای SSL و دامنه و پنجره نگهداری.
+* صفحه وضعیت، نمودار زمان پاسخ، ابزارک پیشخوان و WP-CLI.
+* تشخیص فیلتر قطعی و نتیجه جدا برای هر اپراتور.
+* ترجمه فارسی و فونت وزیرمتن.
+* رابط ساده تر و رفع چند اشکال.
 
 = 1.0.0 =
-* Initial release.
+* نسخه اول.
 
 == Upgrade Notice ==
 
 = 1.1.1 =
-Includes everything in 1.1.0: bot commands, SMS and webhook alerts, expiry alerts, status page and a simpler admin. Database is upgraded automatically.
-
-= 1.1.0 =
-Bot commands, SMS and webhook alerts, expiry alerts, status page and a simpler admin. Database is upgraded automatically.
-
-= 1.0.0 =
-Initial release.
+همه امکانات 1.1.0 به اضافه لینک وردپرس کالا. پایگاه داده خودکار به روز می شود.

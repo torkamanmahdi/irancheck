@@ -53,3 +53,5 @@ docs: update shortcode examples
 - `SVN_PASSWORD`: رمز SVN که در پروفایل wordpress.org بخش Account & Security ساخته می‌شود (رمز ورود معمولی کار نمی‌کند)
 
 برای انتشار تگی که از قبل وجود دارد: Actions ← WordPress.org ← Run workflow و در «Use workflow from» تگ را انتخاب کنید.
+
+تغییر فقط در `readme.txt` یا تصاویر `.github/screenshots` نسخه جدید لازم ندارد: با push به `main`، workflow «WordPress.org readme» فقط همین‌ها را در وردپرس به‌روز می‌کند.

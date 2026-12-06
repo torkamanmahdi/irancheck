@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       IranCheck
+ * Plugin Name:       ایران چک | Iran Check | بررسی دسترسی جهانی و داخلی سایت
  * Description:       See whether a website or server is reachable from inside Iran and from around the world. Detects filtering and geo-blocking, monitors uptime and sends alerts via Telegram, Bale and email. Powered by the public check-host.net API.
  * Version:           1.1.1
  * Requires at least: 6.2

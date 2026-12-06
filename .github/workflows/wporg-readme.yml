@@ -1,0 +1,52 @@
+name: WordPress.org readme
+
+# Sends readme.txt and the screenshots to WordPress.org without a new version.
+# Plugin code is never sent from here; that only happens with a version tag (wporg.yml).
+
+on:
+  push:
+    branches: [main]
+    paths: ['readme.txt', '.github/screenshots/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wporg
+  cancel-in-progress: false
+
+jobs:
+  readme:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # A Stable tag that is not released yet is published by wporg.yml together with the code.
+      - name: Check Stable tag is released
+        id: check
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+        run: |
+          STABLE="$(grep -m1 '^Stable tag:' readme.txt | awk '{print $NF}' | tr -d '\r')"
+          if [ -z "$SVN_USERNAME" ] || [ -z "$SVN_PASSWORD" ]; then
+            echo "::warning::SVN_USERNAME or SVN_PASSWORD is not set; nothing was sent to WordPress.org."
+          elif git rev-parse -q --verify "refs/tags/v${STABLE}" > /dev/null; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::v${STABLE} is not tagged yet; the readme goes out with that release."
+          fi
+
+      # 10up/action-wordpress-plugin-asset-update 2.2.0
+      - name: Update readme and screenshots
+        if: steps.check.outputs.ok == 'true'
+        uses: 10up/action-wordpress-plugin-asset-update@2480306f6f693672726d08b5917ea114cb2825f7
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: irancheck
+          ASSETS_DIR: .github/screenshots
+          IGNORE_OTHER_FILES: true
