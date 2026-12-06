@@ -1,5 +1,6 @@
 * text=auto eol=lf
 *.png binary
+*.woff2 binary
 
 # Excluded from the plugin zip (git archive)
 /.github            export-ignore
@@ -11,3 +12,5 @@
 /CHANGELOG.md       export-ignore
 /CONTRIBUTING.md    export-ignore
 /SECURITY.md        export-ignore
+/tests              export-ignore
+/tools              export-ignore

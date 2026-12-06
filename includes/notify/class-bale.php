@@ -11,7 +11,9 @@ defined( 'ABSPATH' ) || exit;
 
 final class Bale extends Telegram {
 
-	protected string $api_base = 'https://tapi.bale.ai/bot';
+	protected function default_base(): string {
+		return 'https://tapi.bale.ai';
+	}
 
 	public function key(): string {
 		return 'bale';

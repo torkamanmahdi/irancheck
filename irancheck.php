@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       IranCheck
  * Description:       See whether a website or server is reachable from inside Iran and from around the world. Detects filtering and geo-blocking, monitors uptime and sends alerts via Telegram, Bale and email. Powered by the public check-host.net API.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Requires at least: 6.2
  * Requires PHP:      8.1
  * Plugin URI:        https://mahditorkaman.com/
@@ -18,8 +18,8 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'IRANCHECK_VERSION', '1.0.0' );
-define( 'IRANCHECK_DB_VERSION', '1' );
+define( 'IRANCHECK_VERSION', '1.1.0' );
+define( 'IRANCHECK_DB_VERSION', '2' );
 define( 'IRANCHECK_FILE', __FILE__ );
 define( 'IRANCHECK_DIR', plugin_dir_path( __FILE__ ) );
 define( 'IRANCHECK_URL', plugin_dir_url( __FILE__ ) );

@@ -25,6 +25,17 @@ final class Shortcode {
 	public function register_assets(): void {
 		wp_register_style( 'irancheck-public', IRANCHECK_URL . 'assets/css/public.css', array(), IRANCHECK_VERSION );
 		wp_register_script( 'irancheck-public', IRANCHECK_URL . 'assets/js/public.js', array(), IRANCHECK_VERSION, true );
+	}
+
+	/**
+	 * Script settings, added once on the first render.
+	 */
+	private function localize(): void {
+		static $done = false;
+		if ( $done ) {
+			return;
+		}
+		$done = true;
 		wp_localize_script(
 			'irancheck-public',
 			'IranCheckPublic',
@@ -36,12 +47,13 @@ final class Shortcode {
 					'running'   => __( 'Checking…', 'irancheck' ),
 					'error'     => __( 'Something went wrong. Please try again.', 'irancheck' ),
 					'iran'      => __( 'Iran', 'irancheck' ),
-					'world'     => __( 'World', 'irancheck' ),
+					'world'     => __( 'Abroad', 'irancheck' ),
 					'reachable' => __( 'reachable', 'irancheck' ),
 					'blocked'   => __( 'unreachable', 'irancheck' ),
 					'notTested' => __( 'not tested', 'irancheck' ),
 					'avg'       => __( 'average', 'irancheck' ),
-					'nodes'     => __( 'nodes', 'irancheck' ),
+					'share'     => __( 'Copy link', 'irancheck' ),
+					'copied'    => __( 'Copied', 'irancheck' ),
 				),
 			)
 		);
@@ -74,6 +86,7 @@ final class Shortcode {
 		}
 		wp_enqueue_style( 'irancheck-public' );
 		wp_enqueue_script( 'irancheck-public' );
+		$this->localize();
 
 		$allowed = array( 'http', 'ping', 'tcp', 'dns' );
 		$types   = array_values( array_intersect( $allowed, array_map( 'trim', explode( ',', (string) $atts['types'] ) ) ) );
@@ -110,6 +123,7 @@ final class Shortcode {
 					<input id="<?php echo esc_attr( $id ); ?>-captcha" class="irancheck-input irancheck-captcha-a" type="text" inputmode="numeric" autocomplete="off" aria-describedby="<?php echo esc_attr( $id ); ?>-captcha-help">
 					<span id="<?php echo esc_attr( $id ); ?>-captcha-help" class="screen-reader-text"><?php esc_html_e( 'Solve the arithmetic question to prove you are human.', 'irancheck' ); ?></span>
 				</div>
+				<input type="text" name="website" class="irancheck-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 				<p class="irancheck-error" role="alert" hidden></p>
 			</form>
 			<div class="irancheck-results" aria-live="polite" hidden>
@@ -119,6 +133,7 @@ final class Shortcode {
 					<thead><tr><th><?php esc_html_e( 'Location', 'irancheck' ); ?></th><th><?php esc_html_e( 'Status', 'irancheck' ); ?></th><th><?php esc_html_e( 'Latency', 'irancheck' ); ?></th></tr></thead>
 					<tbody></tbody>
 				</table>
+				<button type="button" class="irancheck-share" hidden></button>
 			</div>
 			<?php if ( $this->plugin->settings()->get( 'front.show_credit', false ) ) : ?>
 				<p class="irancheck-credit"><?php echo esc_html( sprintf( /* translators: %s: service name */ __( 'Powered by %s', 'irancheck' ), 'check-host.net' ) ); ?></p>

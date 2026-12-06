@@ -155,6 +155,11 @@ final class Normalizer {
 		if ( ! $all ) {
 			return self::make( 'error', 'NXDOMAIN', __( 'No records found', 'irancheck' ), null, '', $det );
 		}
+		foreach ( $a as $rec ) {
+			if ( self::is_censor_ip( (string) $rec ) ) {
+				return self::make( 'censored', 'DNS', __( 'Points to the Iranian filtering server', 'irancheck' ), null, (string) $rec, $det );
+			}
+		}
 		return self::make( 'ok', count( $all ) . ' rec', implode( ', ', $all ), null, (string) ( $a[0] ?? $aaaa[0] ?? '' ), $det );
 	}
 
@@ -198,6 +203,13 @@ final class Normalizer {
 		return self::make( 'ok', (string) $count, sprintf( _n( '%d hop', '%d hops', $count, 'irancheck' ), $count ), $last_ms, $last_ip, array( 'hops' => $hops ) );
 	}
 
+	/**
+	 * Addresses of the national filtering servers (the "peyvandha" block page).
+	 */
+	public static function is_censor_ip( string $ip ): bool {
+		return str_starts_with( $ip, '10.10.34.' );
+	}
+
 	private static function looks_like_timeout( string $message ): bool {
 		return (bool) preg_match( '/timed? ?out|timeout|reset by peer|no route/i', $message );
 	}
@@ -207,6 +219,10 @@ final class Normalizer {
 	 * @return array{status:string, code:string, message:string, time_ms:int|null, ip:string, detail:array<string, mixed>}
 	 */
 	private static function make( string $status, string $code, string $message, ?int $time_ms = null, string $ip = '', array $detail = array() ): array {
+		if ( 'censored' !== $status && self::is_censor_ip( $ip ) ) {
+			$status  = 'censored';
+			$message = __( 'Answered by the Iranian filtering server', 'irancheck' ) . ( '' !== $message ? ' · ' . $message : '' );
+		}
 		return array(
 			'status'  => $status,
 			'code'    => mb_substr( $code, 0, 16 ),

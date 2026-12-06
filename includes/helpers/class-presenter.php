@@ -168,18 +168,22 @@ final class Presenter {
 			'status_iran'          => (string) $m['status_iran'],
 			'status_world'         => (string) $m['status_world'],
 			'verdict'              => (string) $m['verdict'],
-			'verdict_short'        => Verdicts::short( (string) $m['verdict'] ),
+			'verdict_short'        => empty( $m['last_check_id'] ) ? __( 'Not checked yet', 'irancheck' ) : Verdicts::short( (string) $m['verdict'] ),
 			'consecutive_failures' => (int) $m['consecutive_failures'],
 			'last_check_id'        => $m['last_check_id'],
 			'last_run_ago'         => Format::ago( $m['last_run_at'] ),
 			'next_run_at'          => Format::datetime( $m['next_run_at'], 'time' ),
 			'channels'             => (array) $m['channels'],
+			'is_public'            => ! empty( $m['is_public'] ),
+			'maintenance'          => ! empty( $m['maintenance_until'] ) && strtotime( $m['maintenance_until'] . ' UTC' ) > time() ? Format::datetime( $m['maintenance_until'], 'short' ) : '',
+			'ssl_expires'          => self::expiry( $m['ssl_expires_at'] ?? null ),
+			'domain_expires'       => self::expiry( $m['domain_expires_at'] ?? null ),
 			'results_url'          => $m['last_check_id'] ? admin_url( 'admin.php?page=irancheck-results&check=' . (int) $m['last_check_id'] ) : '',
 		);
 		if ( $with_uptime ) {
 			$u              = Monitors::uptime( (int) $m['id'], 30 );
 			$out['uptime']  = $u;
-			$out['uptime_label'] = Format::percent( (float) $u['overall'] );
+			$out['uptime_label'] = $u['total'] ? Format::percent( (float) $u['overall'] ) : '—';
 			$out['uptime_tone']  = $u['overall'] >= 99.9 ? 'ok' : ( $u['overall'] >= 99 ? 'warn' : 'bad' );
 		}
 		return $out;
@@ -213,6 +217,21 @@ final class Presenter {
 	}
 
 	/**
+	 * @return array{date:string, days:int, tone:string}|null
+	 */
+	private static function expiry( ?string $utc ): ?array {
+		if ( empty( $utc ) ) {
+			return null;
+		}
+		$days = (int) floor( ( strtotime( $utc . ' UTC' ) - time() ) / DAY_IN_SECONDS );
+		return array(
+			'date' => Format::datetime( $utc, 'date' ),
+			'days' => $days,
+			'tone' => $days < 7 ? 'bad' : ( $days < 30 ? 'warn' : 'ok' ),
+		);
+	}
+
+	/**
 	 * none (no nodes) | pending (nothing decided yet) | ok | bad.
 	 */
 	private static function region_state( int $total, int $success, int $pending ): string {
@@ -230,7 +249,9 @@ final class Presenter {
 		return match ( $key ) {
 			'telegram' => __( 'Telegram', 'irancheck' ),
 			'bale'     => __( 'Bale', 'irancheck' ),
+			'sms'      => __( 'SMS', 'irancheck' ),
 			'email'    => __( 'Email', 'irancheck' ),
+			'webhook'  => __( 'Webhook', 'irancheck' ),
 			default    => $key,
 		};
 	}

@@ -1,20 +1,17 @@
-# Copyright (C) 2026 Majid Badrkhani
+# Copyright (C) 2026 Mahdi Torkaman
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: IranCheck 1.0.0\n"
+"Project-Id-Version: IranCheck 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/irancheck\n"
-"POT-Creation-Date: 2026-10-12 10:15+0000\n"
+"POT-Creation-Date: 2026-12-06 09:00+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: \n"
-"Language-Team: \n"
-"X-Generator: IranCheck extract.py\n"
+"X-Generator: tools/i18n-extract.php\n"
 "X-Domain: irancheck\n"
 
-#: blocks/checker/index.js:16 includes/helpers/class-verdicts.php:181
+#: blocks/checker/index.js:16 includes/helpers/class-verdicts.php:185
 msgid "Ping"
 msgstr ""
 
@@ -34,7 +31,7 @@ msgstr ""
 msgid "Iran and the world"
 msgstr ""
 
-#: blocks/checker/index.js:57 includes/admin/views/monitors.php:98 includes/admin/views/new-check.php:90
+#: blocks/checker/index.js:57 includes/helpers/class-verdicts.php:204
 msgid "Iran only"
 msgstr ""
 
@@ -42,7 +39,7 @@ msgstr ""
 msgid "World only"
 msgstr ""
 
-#: blocks/checker/index.js:84 includes/admin/views/settings.php:194 includes/publicsite/class-shortcode.php:106
+#: blocks/checker/index.js:84 includes/admin/views/overview.php:41 includes/publicsite/class-shortcode.php:119
 msgid "Check"
 msgstr ""
 
@@ -50,1560 +47,1275 @@ msgstr ""
 msgid "Visitors will see live results here."
 msgstr ""
 
-#: includes/admin/class-admin.php:47 includes/admin/views/dashboard.php:72
+#: includes/admin/class-admin.php:48 includes/admin/class-admin.php:48 includes/admin/class-admin.php:50 includes/admin/class-widget.php:29 includes/admin/views/overview.php:27
 msgid "IranCheck"
 msgstr ""
 
-#: includes/admin/class-admin.php:49 includes/admin/views/result.php:36
-msgid "Dashboard"
+#: includes/admin/class-admin.php:50
+msgid "Overview"
 msgstr ""
 
-#: includes/admin/class-admin.php:50 includes/admin/views/dashboard.php:77 includes/admin/views/new-check.php:36
-msgid "New check"
-msgstr ""
-
-#: includes/admin/class-admin.php:51 includes/admin/views/result.php:21 includes/admin/views/result.php:36 includes/admin/views/results.php:32
-msgid "Results"
-msgstr ""
-
-#: includes/admin/class-admin.php:52 includes/admin/views/monitors.php:62
+#: includes/admin/class-admin.php:51 includes/admin/class-admin.php:51 includes/admin/views/monitor.php:31 includes/admin/views/monitors.php:42 includes/admin/views/overview.php:60
 msgid "Monitors"
 msgstr ""
 
-#: includes/admin/class-admin.php:103 includes/admin/class-admin.php:53
+#: includes/admin/class-admin.php:52 includes/admin/class-admin.php:52 includes/admin/views/overview.php:100 includes/admin/views/result.php:20 includes/admin/views/result.php:38 includes/admin/views/results.php:34
+msgid "History"
+msgstr ""
+
+#: includes/admin/class-admin.php:53 includes/admin/class-admin.php:53 includes/admin/class-admin.php:91 includes/admin/views/settings.php:71
 msgid "Settings"
 msgstr ""
 
-#: includes/admin/class-admin.php:84
-msgid "Delete this monitor and its incidents?"
+#: includes/admin/class-admin.php:74
+msgid "Delete this monitor?"
 msgstr ""
 
-#: includes/admin/class-admin.php:85
-msgid "Running…"
+#: includes/admin/class-admin.php:75 includes/publicsite/class-shortcode.php:47
+msgid "Checking…"
 msgstr ""
 
-#: includes/admin/class-admin.php:86
-msgid "Link copied."
+#: includes/admin/class-admin.php:76
+msgid "Copied."
 msgstr ""
 
-#: includes/admin/class-admin.php:87
+#: includes/admin/class-admin.php:77
 msgid "Something went wrong."
 msgstr ""
 
-#. translators: %s: number of selected nodes
-#: includes/admin/class-admin.php:89
-msgid "%s selected"
+#: includes/admin/class-admin.php:78
+msgid "Sent."
 msgstr ""
 
-#. translators: %s: number of selected nodes
-#: includes/admin/class-admin.php:90
-msgid "Test message sent."
-msgstr ""
-
-#. translators: %s: number of selected nodes
-#: includes/admin/class-admin.php:91 includes/admin/views/settings.php:102 includes/engine/class-normalizer.php:122
+#: includes/admin/class-admin.php:79 includes/engine/class-normalizer.php:122
 msgid "Connected"
 msgstr ""
 
-#. translators: %s: number of selected nodes
-#: includes/admin/class-admin.php:92
-msgid "Saved."
+#: includes/admin/class-admin.php:80
+msgid "Done."
 msgstr ""
 
 #. translators: %s: number of monitors
-#: includes/admin/class-admin.php:122
-msgid "IranCheck: all monitors healthy"
+#: includes/admin/class-admin.php:103
+#, php-format
+msgid "%s down"
+msgid_plural "%s down"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of monitors
+#: includes/admin/class-admin.php:107
+#, php-format
+msgid "%s warning"
+msgid_plural "%s warnings"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/class-admin.php:110
+msgid "All up"
 msgstr ""
 
-#: includes/admin/class-admin.php:203 includes/admin/class-admin.php:214 includes/admin/class-admin.php:226 includes/admin/class-admin.php:237 includes/admin/class-admin.php:249 includes/admin/class-admin.php:266
+#: includes/admin/class-admin.php:209 includes/admin/class-export.php:29
 msgid "You are not allowed to do that."
 msgstr ""
 
-#. translators: %s: number of monitors
-#: includes/admin/class-admin.php:115
-msgid "IranCheck: %s monitor down"
-msgid_plural "IranCheck: %s monitors down"
-msgstr[0] ""
-msgstr[1] ""
+#: includes/admin/class-admin.php:421
+msgid "The check service is unreachable, so monitors are not being checked."
+msgstr ""
 
-#. translators: %s: number of monitors
-#: includes/admin/class-admin.php:119
-msgid "IranCheck: %s warning"
-msgid_plural "IranCheck: %s warnings"
-msgstr[0] ""
-msgstr[1] ""
+#: includes/admin/class-admin.php:421
+msgid "Connection settings"
+msgstr ""
 
-#: includes/admin/views/dashboard.php:56
+#: includes/admin/class-admin.php:435
+msgid "No downtime"
+msgstr ""
+
+#: includes/admin/class-admin.php:436
+msgid "Some downtime"
+msgstr ""
+
+#: includes/admin/class-admin.php:437
+msgid "Major downtime"
+msgstr ""
+
+#: includes/admin/class-admin.php:438 includes/publicsite/class-status-page.php:55
 msgid "No data"
 msgstr ""
 
-#: includes/admin/views/dashboard.php:73
-msgid "Reachability of your sites and servers from inside Iran and from the world"
+#: includes/admin/class-admin.php:440
+msgid "Uptime per day"
 msgstr ""
 
-#: includes/admin/views/dashboard.php:76 includes/admin/views/monitors.php:67
-msgid "Add monitor"
+#: includes/admin/class-chart.php:38
+msgid "No data yet."
 msgstr ""
 
-#: includes/admin/views/dashboard.php:82
-msgid "The check service could not be reached. Checks will not work until the connection is restored."
-msgstr ""
-
-#: includes/admin/views/dashboard.php:82
-msgid "Open connection settings"
-msgstr ""
-
-#: includes/admin/views/dashboard.php:86
-msgid "Quick check"
-msgstr ""
-
-#: includes/admin/views/dashboard.php:87
-msgid "or"
-msgstr ""
-
-#: includes/admin/views/dashboard.php:88 includes/admin/views/monitors.php:80 includes/admin/views/new-check.php:60 includes/admin/views/new-check.php:61 includes/publicsite/class-shortcode.php:97
-msgid "Check type"
-msgstr ""
-
-#: includes/admin/views/dashboard.php:94
-msgid "Check from Iran and the world"
-msgstr ""
-
-#. translators: 1: number of Iranian nodes, 2: number of foreign nodes
-#: includes/admin/views/dashboard.php:99
-msgid "Default: %1$s Iranian nodes + %2$s international nodes · results in about 10 seconds"
-msgstr ""
-
-#: includes/admin/views/dashboard.php:110
-msgid "Active monitors"
-msgstr ""
-
-#. translators: %s: count
-#: includes/admin/views/dashboard.php:115
-msgid "%s healthy"
-msgstr ""
-
-#. translators: %s: count
-#: includes/admin/views/dashboard.php:117
-msgid "%s warning"
-msgstr ""
-
-#. translators: %s: count
-#: includes/admin/views/dashboard.php:119
-msgid "%s down"
-msgstr ""
-
-#: includes/admin/views/dashboard.php:124
-msgid "Uptime, last 30 days"
-msgstr ""
-
-#. translators: 1: uptime from Iran, 2: uptime from abroad
-#: includes/admin/views/dashboard.php:130
-msgid "from Iran %1$s · from abroad %2$s"
-msgstr ""
-
-#: includes/admin/views/dashboard.php:138
-msgid "Open incidents"
-msgstr ""
-
-#. translators: 1: monitor name, 2: time ago
-#: includes/admin/views/dashboard.php:145
-msgid "Latest: %1$s · %2$s"
-msgstr ""
-
-#. translators: 1: monitor name, 2: time ago
-#: includes/admin/views/dashboard.php:147
-msgid "Nothing open right now"
-msgstr ""
-
-#: includes/admin/views/dashboard.php:153
-msgid "Checks today"
-msgstr ""
-
-#. translators: 1: used, 2: limit
-#: includes/admin/views/dashboard.php:158
-msgid "Hourly API quota: %1$s of %2$s used"
-msgstr ""
-
-#: includes/admin/views/dashboard.php:169
-msgid "Iran / world reachability matrix"
-msgstr ""
-
-#: includes/admin/views/dashboard.php:170
-msgid "Latest result of each monitor, by node location"
-msgstr ""
-
-#: includes/admin/views/dashboard.php:173 includes/admin/views/result.php:76 includes/admin/views/result.php:86 includes/helpers/class-verdicts.php:31
-msgid "Reachable"
-msgstr ""
-
-#: includes/admin/views/dashboard.php:174
-msgid "Slow / error"
-msgstr ""
-
-#: includes/admin/views/dashboard.php:175 includes/helpers/class-verdicts.php:41
-msgid "Possible filtering"
-msgstr ""
-
-#: includes/admin/views/dashboard.php:176
-msgid "Possible block / down"
-msgstr ""
-
-#: includes/admin/views/dashboard.php:183 includes/admin/views/dashboard.php:285 includes/admin/views/monitors.php:79 includes/admin/views/new-check.php:46 includes/admin/views/results.php:46
-msgid "Target"
-msgstr ""
-
-#: includes/admin/views/dashboard.php:192 includes/admin/views/dashboard.php:285 includes/admin/views/results.php:46
-msgid "Verdict"
-msgstr ""
-
-#: includes/admin/views/dashboard.php:197
-msgid "No monitors yet. Add one to see the matrix fill up."
-msgstr ""
-
-#: includes/admin/views/dashboard.php:216 includes/admin/views/monitors.php:53 includes/helpers/class-verdicts.php:151
-msgid "Paused"
-msgstr ""
-
-#. translators: 1: shown, 2: total
-#: includes/admin/views/dashboard.php:226
-msgid "%1$s of %2$s monitors shown"
-msgstr ""
-
-#: includes/admin/views/dashboard.php:229
-msgid "View all monitors"
-msgstr ""
-
-#: includes/admin/views/dashboard.php:236
-msgid "Nodes inside Iran"
-msgstr ""
-
-#. translators: 1: node count, 2: operator count
-#: includes/admin/views/dashboard.php:240
-msgid "%1$s active nodes · %2$s different operators"
-msgstr ""
-
-#: includes/admin/views/dashboard.php:252 includes/admin/views/settings.php:89
-msgid "Node list unavailable."
-msgstr ""
-
-#: includes/admin/views/dashboard.php:258
-msgid "Recent incidents"
-msgstr ""
-
-#: includes/admin/views/dashboard.php:261 includes/admin/views/monitors.php:178
-msgid "No incidents recorded."
-msgstr ""
-
-#: includes/admin/views/dashboard.php:268
-msgid "back to normal"
-msgstr ""
-
-#: includes/admin/views/dashboard.php:280
-msgid "Latest manual checks"
-msgstr ""
-
-#: includes/admin/views/dashboard.php:281
-msgid "Full history"
-msgstr ""
-
-#: includes/admin/views/dashboard.php:285 includes/admin/views/results.php:46
-msgid "Time"
-msgstr ""
-
-#: includes/admin/views/dashboard.php:285 includes/admin/views/monitors.php:132 includes/admin/views/results.php:46
-msgid "Type"
-msgstr ""
-
-#: includes/admin/views/dashboard.php:285 includes/admin/views/results.php:46
-msgid "From Iran"
-msgstr ""
-
-#: includes/admin/views/dashboard.php:285 includes/admin/views/results.php:46
-msgid "From abroad"
-msgstr ""
-
-#: includes/admin/views/dashboard.php:285 includes/admin/views/results.php:46
-msgid "Avg. latency"
-msgstr ""
-
-#: includes/admin/views/dashboard.php:288
-msgid "No checks yet. Run your first one from the box above."
-msgstr ""
-
-#: includes/admin/views/dashboard.php:304 includes/admin/views/result.php:136 includes/admin/views/results.php:70
-msgid "Details"
-msgstr ""
-
-#: includes/admin/views/monitors.php:49 includes/admin/views/result.php:107
-msgid "All"
-msgstr ""
-
-#: includes/admin/views/monitors.php:50 includes/helpers/class-verdicts.php:139
-msgid "Healthy"
-msgstr ""
-
-#: includes/admin/views/monitors.php:51 includes/helpers/class-verdicts.php:143
-msgid "Warning"
-msgstr ""
-
-#: includes/admin/views/monitors.php:52 includes/helpers/class-verdicts.php:147 includes/helpers/class-verdicts.php:56
-msgid "Down"
-msgstr ""
-
-#: includes/admin/views/monitors.php:63
-msgid "Automatic, periodic checks from Iran and the world, with alerts the moment the status changes."
-msgstr ""
-
-#: includes/admin/views/monitors.php:66
-msgid "Export monthly report"
-msgstr ""
-
-#: includes/admin/views/monitors.php:74
-msgid "Edit monitor"
-msgstr ""
-
-#: includes/admin/views/monitors.php:74
-msgid "New monitor"
-msgstr ""
-
-#: includes/admin/views/monitors.php:75
-msgid "Cancel"
-msgstr ""
-
-#: includes/admin/views/monitors.php:78
-msgid "Name"
-msgstr ""
-
-#: includes/admin/views/monitors.php:78
-msgid "Main shop"
-msgstr ""
-
-#: includes/admin/views/monitors.php:132 includes/admin/views/monitors.php:81
-msgid "Interval"
-msgstr ""
-
-#. translators: %s: minutes
-#: includes/admin/views/monitors.php:82 includes/admin/views/new-check.php:139
-msgid "Port (TCP/UDP)"
-msgstr ""
-
-#: includes/admin/views/monitors.php:83
-msgid "Alert channels"
-msgstr ""
-
-#: includes/admin/views/monitors.php:85
-msgid "off"
-msgstr ""
-
-#: includes/admin/views/monitors.php:90 includes/admin/views/new-check.php:70
-msgid "Smart mode"
-msgstr ""
-
-#: includes/admin/views/monitors.php:98 includes/admin/views/new-check.php:86
-msgid "Nodes"
-msgstr ""
-
-#: includes/admin/views/monitors.php:98 includes/admin/views/new-check.php:88
-msgid "Select all"
-msgstr ""
-
-#: includes/admin/views/monitors.php:98 includes/admin/views/new-check.php:89
-msgid "None"
-msgstr ""
-
-#: includes/admin/views/monitors.php:111 includes/admin/views/settings.php:49
-msgid "Save changes"
-msgstr ""
-
-#: includes/admin/views/monitors.php:111
-msgid "Create monitor"
-msgstr ""
-
-#: includes/admin/views/monitors.php:124 includes/admin/views/results.php:39
-msgid "Search"
-msgstr ""
-
-#: includes/admin/views/monitors.php:125
-msgid "Search name or domain…"
-msgstr ""
-
-#: includes/admin/views/monitors.php:132 includes/admin/views/monitors.php:175 includes/admin/views/results.php:55
-msgid "Monitor"
-msgstr ""
-
-#: includes/admin/views/monitors.php:132
-msgid "Iran / world"
-msgstr ""
-
-#: includes/admin/views/monitors.php:132
-msgid "Uptime, 30 days"
-msgstr ""
-
-#: includes/admin/views/monitors.php:132
-msgid "Last check"
-msgstr ""
-
-#: includes/admin/views/monitors.php:132 includes/admin/views/settings.php:127 includes/admin/views/settings.php:60
-msgid "Alerts"
-msgstr ""
-
-#: includes/admin/views/monitors.php:135
-msgid "No monitors here yet."
-msgstr ""
-
-#: includes/admin/views/monitors.php:143 includes/api/class-nodes.php:161 includes/publicsite/class-shortcode.php:38
+#: includes/admin/class-chart.php:48 includes/admin/views/monitor.php:60 includes/admin/views/overview.php:77 includes/admin/views/result.php:71 includes/api/class-nodes.php:188 includes/bot/class-bot.php:217
 msgid "Iran"
 msgstr ""
 
-#: includes/admin/views/monitors.php:143 includes/publicsite/class-shortcode.php:39
-msgid "World"
+#: includes/admin/class-chart.php:49 includes/admin/views/monitor.php:61 includes/admin/views/overview.php:77 includes/admin/views/result.php:71 includes/bot/class-bot.php:220 includes/publicsite/class-shortcode.php:50
+msgid "Abroad"
 msgstr ""
 
-#: includes/admin/views/monitors.php:148
+#: includes/admin/class-chart.php:52
+msgid "Average latency per day"
+msgstr ""
+
+#: includes/admin/class-chart.php:99
+msgid "ms, daily average"
+msgstr ""
+
+#: includes/admin/class-widget.php:36 includes/admin/views/overview.php:72 includes/bot/class-bot.php:138
+msgid "No monitors yet."
+msgstr ""
+
+#: includes/admin/class-widget.php:36
+msgid "Add one"
+msgstr ""
+
+#: includes/admin/class-widget.php:42 includes/admin/views/monitor.php:35 includes/admin/views/monitors.php:38 includes/admin/views/monitors.php:146 includes/admin/views/overview.php:84 includes/bot/class-bot.php:150
+msgid "Paused"
+msgstr ""
+
+#. translators: 1: date, 2: number of days left
+#: includes/admin/views/monitor.php:28
+#, php-format
+msgid "%1$s (%2$s day)"
+msgid_plural "%1$s (%2$s days)"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/views/monitor.php:40 includes/admin/views/monitors.php:154 includes/admin/views/monitors.php:154
 msgid "Run now"
 msgstr ""
 
-#: includes/admin/views/monitors.php:149
+#: includes/admin/views/monitor.php:41 includes/admin/views/monitors.php:155 includes/admin/views/monitors.php:155
 msgid "Edit"
 msgstr ""
 
-#: includes/admin/views/monitors.php:150
+#: includes/admin/views/monitor.php:42 includes/admin/views/monitors.php:156 includes/admin/views/monitors.php:156
 msgid "Pause"
 msgstr ""
 
-#: includes/admin/views/monitors.php:150
+#: includes/admin/views/monitor.php:42 includes/admin/views/monitors.php:156 includes/admin/views/monitors.php:156
 msgid "Resume"
 msgstr ""
 
-#: includes/admin/views/monitors.php:151
-msgid "Delete"
+#. translators: %s: date and time
+#: includes/admin/views/monitor.php:53
+#, php-format
+msgid "Alerts muted until %s."
 msgstr ""
 
-#. translators: 1: shown, 2: total
-#: includes/admin/views/monitors.php:162
-msgid "%1$s of %2$s monitors · each uptime bar column is one of the last 30 days"
+#: includes/admin/views/monitor.php:59
+msgid "Uptime 30 days"
 msgstr ""
 
-#: includes/admin/views/monitors.php:171
+#: includes/admin/views/monitor.php:62 includes/admin/views/monitors.php:136 includes/admin/views/overview.php:77
+msgid "Last check"
+msgstr ""
+
+#: includes/admin/views/monitor.php:72
+msgid "Uptime"
+msgstr ""
+
+#: includes/admin/views/monitor.php:77
+msgid "Response time"
+msgstr ""
+
+#: includes/admin/views/monitor.php:84
+msgid "Expiry"
+msgstr ""
+
+#: includes/admin/views/monitor.php:85
+msgid "Refresh"
+msgstr ""
+
+#: includes/admin/views/monitor.php:88 includes/monitor/class-expiry.php:126
+msgid "SSL certificate"
+msgstr ""
+
+#: includes/admin/views/monitor.php:89 includes/monitor/class-expiry.php:126
+msgid "Domain"
+msgstr ""
+
+#: includes/admin/views/monitor.php:95 includes/admin/views/monitors.php:169
 msgid "Incidents"
 msgstr ""
 
-#: includes/admin/views/monitors.php:171
-msgid "Every status change creates an incident with its start, end and probable cause."
+#: includes/admin/views/monitor.php:97
+msgid "No incidents."
 msgstr ""
 
-#: includes/admin/views/monitors.php:175 includes/admin/views/result.php:114 includes/publicsite/class-shortcode.php:119
+#: includes/admin/views/monitor.php:100 includes/admin/views/monitors.php:136 includes/admin/views/overview.php:77 includes/admin/views/result.php:86 includes/publicsite/class-shortcode.php:133
 msgid "Status"
 msgstr ""
 
-#: includes/admin/views/monitors.php:175
+#: includes/admin/views/monitor.php:100
 msgid "Started"
 msgstr ""
 
-#: includes/admin/views/monitors.php:175
+#: includes/admin/views/monitor.php:100
 msgid "Duration"
 msgstr ""
 
-#: includes/admin/views/monitors.php:175
-msgid "Probable cause"
+#: includes/admin/views/monitor.php:100
+msgid "Cause"
 msgstr ""
 
-#: includes/admin/views/monitors.php:175
-msgid "Notified"
+#: includes/admin/views/monitors.php:35
+msgid "All"
 msgstr ""
 
-#: includes/admin/views/monitors.php:184
-msgid "details"
+#: includes/admin/views/monitors.php:36 includes/helpers/class-verdicts.php:56 includes/helpers/class-verdicts.php:151
+msgid "Down"
+msgstr ""
+
+#: includes/admin/views/monitors.php:37 includes/helpers/class-verdicts.php:147
+msgid "Warning"
+msgstr ""
+
+#: includes/admin/views/monitors.php:44
+msgid "Report (CSV)"
+msgstr ""
+
+#: includes/admin/views/monitors.php:45 includes/admin/views/overview.php:28
+msgid "Add monitor"
+msgstr ""
+
+#: includes/admin/views/monitors.php:66
+msgid "Edit monitor"
+msgstr ""
+
+#: includes/admin/views/monitors.php:66
+msgid "New monitor"
+msgstr ""
+
+#: includes/admin/views/monitors.php:68
+msgid "Address"
+msgstr ""
+
+#: includes/admin/views/monitors.php:69 includes/admin/views/monitors.php:136 includes/admin/views/overview.php:77
+msgid "Name"
+msgstr ""
+
+#: includes/admin/views/monitors.php:70 includes/admin/views/results.php:46
+msgid "Type"
+msgstr ""
+
+#: includes/admin/views/monitors.php:77
+msgid "Every"
 msgstr ""
 
 #. translators: %s: minutes
-#. translators: %s: number of minutes
-#: includes/admin/views/monitors.php:81 includes/helpers/class-presenter.php:163
-msgid "every %s minute"
-msgid_plural "every %s minutes"
+#: includes/admin/views/monitors.php:80 includes/helpers/class-format.php:160 includes/helpers/class-format.php:170
+#, php-format
+msgid "%s minute"
+msgid_plural "%s minutes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/views/new-check.php:37
-msgid "Check a domain or IP from nodes inside Iran and around the world at the same time."
+#: includes/admin/views/monitors.php:86 includes/admin/views/settings.php:29
+msgid "Alerts"
 msgstr ""
 
-#: includes/admin/views/new-check.php:49
-msgid "Pick from monitors"
+#: includes/admin/views/monitors.php:94 includes/admin/views/overview.php:44
+msgid "Options"
 msgstr ""
 
-#: includes/admin/views/new-check.php:50
-msgid "From monitors…"
+#: includes/admin/views/monitors.php:101 includes/admin/views/overview.php:51
+msgid "Port"
 msgstr ""
 
-#: includes/admin/views/new-check.php:56
-msgid "Domain, IP, or a full address with port (e.g. mail.example.ir:25). Persian (IDN) domains are converted automatically."
+#: includes/admin/views/monitors.php:102
+msgid "Mute alerts for (hours)"
 msgstr ""
 
-#. translators: %s: node count
-#: includes/admin/views/new-check.php:98
-msgid "Inside Iran (%s)"
+#: includes/admin/views/monitors.php:103
+msgid "Show on the status page"
 msgstr ""
 
-#. translators: %s: node count
-#: includes/admin/views/new-check.php:112
-msgid "Outside Iran (%s)"
+#: includes/admin/views/monitors.php:108 includes/admin/views/settings.php:318
+msgid "Save"
 msgstr ""
 
-#. translators: %s: number of additional nodes
-#: includes/admin/views/new-check.php:128
-msgid "+ %s more nodes"
+#: includes/admin/views/monitors.php:108
+msgid "Create"
 msgstr ""
 
-#: includes/admin/views/new-check.php:137
-msgid "Advanced options"
+#: includes/admin/views/monitors.php:109
+msgid "Cancel"
 msgstr ""
 
-#: includes/admin/views/new-check.php:140
-msgid "After it finishes"
+#: includes/admin/views/monitors.php:122 includes/admin/views/results.php:37
+msgid "Search…"
 msgstr ""
 
-#: includes/admin/views/new-check.php:140
-msgid "Save as a monitor"
+#: includes/admin/views/monitors.php:122 includes/admin/views/results.php:37
+msgid "Search"
 msgstr ""
 
-#: includes/admin/views/new-check.php:145
-msgid "Start check"
+#: includes/admin/views/monitors.php:129
+msgid "No monitors here."
 msgstr ""
 
-#: includes/admin/views/new-check.php:147
-msgid "Usually takes 8 to 15 seconds"
+#: includes/admin/views/monitors.php:131 includes/admin/views/overview.php:73
+msgid "Monitor this site"
 msgstr ""
 
-#: includes/admin/views/new-check.php:153
-msgid "check-host.net API quota"
+#: includes/admin/views/monitors.php:136 includes/admin/views/settings.php:299
+msgid "30 days"
 msgstr ""
 
-#: includes/admin/views/new-check.php:154
-msgid "This hour"
+#: includes/admin/views/monitors.php:157 includes/admin/views/monitors.php:157
+msgid "Delete"
 msgstr ""
 
-#. translators: 1: used, 2: limit
-#: includes/admin/views/new-check.php:154
-msgid "%1$s of %2$s"
+#: includes/admin/views/overview.php:35
+msgid "Domain, IP or URL"
 msgstr ""
 
-#. translators: %s: seconds
-#: includes/admin/views/new-check.php:159
-msgid "Identical checks are cached for %s seconds so the quota is not wasted."
+#: includes/admin/views/overview.php:36 includes/publicsite/class-shortcode.php:110
+msgid "Check type"
 msgstr ""
 
-#: includes/admin/views/new-check.php:165
-msgid "How does the automatic verdict work?"
+#: includes/admin/views/overview.php:52
+msgid "Also save as a monitor"
 msgstr ""
 
-#: includes/admin/views/new-check.php:167
-msgid "Possible filtering:"
+#. translators: %s: uptime percentage
+#: includes/admin/views/overview.php:65
+#, php-format
+msgid "Uptime 30 days: %s"
 msgstr ""
 
-#: includes/admin/views/new-check.php:167
-msgid "Iranian nodes time out or get reset while foreign nodes answer normally."
+#: includes/admin/views/overview.php:91
+msgid "All monitors"
 msgstr ""
 
-#: includes/admin/views/new-check.php:168
-msgid "Possible block:"
+#: includes/admin/views/overview.php:99
+msgid "Recent checks"
 msgstr ""
 
-#: includes/admin/views/new-check.php:168
-msgid "One side receives 403/451 or an “Access denied” page while the other side gets 200."
+#: includes/admin/views/partials/nodes.php:25
+msgid "Nodes"
 msgstr ""
 
-#: includes/admin/views/new-check.php:169
-msgid "Slow:"
-msgstr ""
-
-#. translators: %s: milliseconds
-#: includes/admin/views/new-check.php:169
-msgid "A valid answer, but slower than the configured threshold (currently %s)."
-msgstr ""
-
-#: includes/admin/views/new-check.php:170
-msgid "Reachable:"
-msgstr ""
-
-#: includes/admin/views/new-check.php:170
-msgid "Every node received a successful answer in a reasonable time."
-msgstr ""
-
-#: includes/admin/views/new-check.php:175
-msgid "Your recent checks"
-msgstr ""
-
-#: includes/admin/views/new-check.php:178
-msgid "Nothing yet."
-msgstr ""
-
-#: includes/admin/views/result.php:21 includes/engine/class-check-engine.php:110 includes/engine/class-check-engine.php:180 includes/rest/class-admin-controller.php:342 includes/rest/class-public-controller.php:195
+#: includes/admin/views/result.php:20 includes/engine/class-check-engine.php:111 includes/engine/class-check-engine.php:181 includes/rest/class-admin-controller.php:367 includes/rest/class-public-controller.php:227
 msgid "Check not found."
 msgstr ""
 
-#: includes/admin/views/result.php:36
-msgid "Breadcrumb"
-msgstr ""
-
-#. translators: %s: check type
-#: includes/admin/views/result.php:40
-msgid "%s check"
-msgstr ""
-
-#. translators: 1: request id, 2: date, 3: node count
-#: includes/admin/views/result.php:47
-msgid "Request %1$s · %2$s · %3$s nodes"
-msgstr ""
-
-#: includes/admin/views/result.php:53
-msgid "Copy permanent link"
-msgstr ""
-
-#: includes/admin/views/result.php:55
-msgid "Export CSV"
-msgstr ""
-
-#: includes/admin/views/result.php:56
-msgid "Turn into a monitor"
-msgstr ""
-
-#: includes/admin/views/result.php:57
-msgid "Run again"
-msgstr ""
-
-#: includes/admin/views/result.php:62
-msgid "Progress"
-msgstr ""
-
-#. translators: 1: answered nodes, 2: total nodes
-#: includes/admin/views/result.php:67
-msgid "%1$s of %2$s nodes answered"
-msgstr ""
-
-#. translators: %s: seconds
-#: includes/admin/views/result.php:68
-msgid "%s s"
-msgstr ""
-
-#: includes/admin/views/result.php:75
-msgid "From inside Iran"
-msgstr ""
-
-#: includes/admin/views/result.php:76 includes/admin/views/result.php:86
+#: includes/admin/views/result.php:31
 msgid "Not tested"
 msgstr ""
 
-#: includes/admin/views/result.php:76 includes/admin/views/result.php:86 includes/helpers/class-verdicts.php:117
-msgid "Waiting"
+#: includes/admin/views/result.php:32
+msgid "Waiting…"
 msgstr ""
 
-#: includes/admin/views/result.php:76
+#: includes/admin/views/result.php:33 includes/helpers/class-verdicts.php:31
+msgid "Reachable"
+msgstr ""
+
+#: includes/admin/views/result.php:34
 msgid "Unreachable"
 msgstr ""
 
-#. translators: 1: ratio, 2: average latency
-#: includes/admin/views/result.php:80 includes/admin/views/result.php:90
-msgid "%1$s nodes OK · average %2$s"
+#: includes/admin/views/result.php:46
+msgid "Run again"
 msgstr ""
 
-#: includes/admin/views/result.php:85
-msgid "From outside Iran"
+#: includes/admin/views/result.php:47 includes/admin/views/results.php:28
+msgid "Monitor"
 msgstr ""
 
-#: includes/admin/views/result.php:86
-msgid "Restricted"
+#: includes/admin/views/result.php:49
+msgid "More"
 msgstr ""
 
-#: includes/admin/views/result.php:95
-msgid "IranCheck verdict"
+#: includes/admin/views/result.php:51
+msgid "Download CSV"
 msgstr ""
 
-#: includes/admin/views/result.php:105
-msgid "Result per node"
+#: includes/admin/views/result.php:53
+msgid "Open on check-host.net"
 msgstr ""
 
-#: includes/admin/views/result.php:108
-msgid "Failures only"
+#: includes/admin/views/result.php:56 includes/helpers/class-verdicts.php:189
+msgid "Traceroute"
 msgstr ""
 
-#: includes/admin/views/result.php:109
-msgid "Sort by latency"
+#: includes/admin/views/result.php:86 includes/publicsite/class-shortcode.php:133
+msgid "Location"
 msgstr ""
 
-#: includes/admin/views/result.php:114
-msgid "Node"
-msgstr ""
-
-#: includes/admin/views/result.php:114
-msgid "Operator / ASN"
-msgstr ""
-
-#: includes/admin/views/result.php:114
-msgid "Code"
-msgstr ""
-
-#: includes/admin/views/result.php:114 includes/publicsite/class-shortcode.php:119
+#: includes/admin/views/result.php:86 includes/publicsite/class-shortcode.php:133
 msgid "Latency"
 msgstr ""
 
-#: includes/admin/views/result.php:114
-msgid "Resolved IP"
+#: includes/admin/views/result.php:86
+msgid "IP"
 msgstr ""
 
-#: includes/admin/views/result.php:123
-msgid "Inside Iran"
+#: includes/admin/views/result.php:102
+msgid "Earlier:"
 msgstr ""
 
-#: includes/admin/views/result.php:123
-msgid "Outside Iran"
+#: includes/admin/views/results.php:29
+msgid "Visitor"
 msgstr ""
 
-#: includes/admin/views/result.php:143
-msgid "Report on check-host.net:"
+#: includes/admin/views/results.php:30
+msgid "Manual"
 msgstr ""
 
-#: includes/admin/views/result.php:149
-msgid "Summary"
+#: includes/admin/views/results.php:43
+msgid "Nothing here yet."
 msgstr ""
 
-#: includes/admin/views/result.php:151
-msgid "Success rate"
+#: includes/admin/views/results.php:46
+msgid "Target"
 msgstr ""
 
-#: includes/admin/views/result.php:152
-msgid "Average latency"
-msgstr ""
-
-#: includes/admin/views/result.php:153
-msgid "Fastest"
-msgstr ""
-
-#: includes/admin/views/result.php:154
-msgid "Slowest"
-msgstr ""
-
-#: includes/admin/views/result.php:159
-msgid "DNS and route"
-msgstr ""
-
-#. translators: %s: IP address
-#: includes/admin/views/result.php:162
-msgid "All nodes resolved the same address: %s (no split between Iran and abroad)."
-msgstr ""
-
-#. translators: %s: IP list
-#: includes/admin/views/result.php:164
-msgid "Nodes resolved different addresses: %s. Could be a CDN or DNS tampering."
-msgstr ""
-
-#: includes/admin/views/result.php:166
-msgid "No address information yet."
-msgstr ""
-
-#: includes/admin/views/result.php:170
-msgid "Run a traceroute from Tehran"
-msgstr ""
-
-#: includes/admin/views/result.php:175
-msgid "History for this target"
-msgstr ""
-
-#: includes/admin/views/result.php:178
-msgid "First check of this target."
-msgstr ""
-
-#: includes/admin/views/result.php:190
-msgid "Node details"
-msgstr ""
-
-#: includes/admin/views/result.php:190
-msgid "Close"
-msgstr ""
-
-#. translators: %s: node count
-#: includes/admin/views/result.php:123
-msgid "%s node"
-msgid_plural "%s nodes"
-msgstr[0] ""
-msgstr[1] ""
-
-#: includes/admin/views/results.php:33
-msgid "Every manual, monitor and visitor check, newest first."
-msgstr ""
-
-#: includes/admin/views/results.php:37
-msgid "Search target"
-msgstr ""
-
-#: includes/admin/views/results.php:38
-msgid "Search target…"
+#: includes/admin/views/results.php:46
+msgid "Result"
 msgstr ""
 
 #: includes/admin/views/results.php:46
 msgid "Source"
 msgstr ""
 
-#: includes/admin/views/results.php:49
-msgid "No checks match."
+#: includes/admin/views/results.php:46
+msgid "Time"
 msgstr ""
 
-#: includes/admin/views/results.php:56
-msgid "Visitor"
+#: includes/admin/views/settings.php:20
+msgid "Saved."
 msgstr ""
 
-#: includes/admin/views/results.php:57
-msgid "Manual"
+#: includes/admin/views/settings.php:21
+msgid "Settings reset."
 msgstr ""
 
-#. translators: 1: current page, 2: total pages, 3: total checks
-#: includes/admin/views/results.php:81
-msgid "Page %1$s of %2$s · %3$s checks"
-msgstr ""
-
-#: includes/admin/views/results.php:86
-msgid "Previous"
-msgstr ""
-
-#: includes/admin/views/results.php:89
-msgid "Next"
-msgstr ""
-
-#: includes/admin/views/settings.php:27
-msgid "Settings saved."
-msgstr ""
-
-#: includes/admin/views/settings.php:28
-msgid "Settings were reset to their defaults."
-msgstr ""
-
-#: includes/admin/views/settings.php:29
+#: includes/admin/views/settings.php:22
 msgid "Cache cleared."
 msgstr ""
 
-#: includes/admin/views/settings.php:30
-msgid "A new REST API key was generated."
+#: includes/admin/views/settings.php:23
+msgid "New key generated."
 msgstr ""
 
-#: includes/admin/views/settings.php:31
+#: includes/admin/views/settings.php:24
 msgid "Settings imported."
 msgstr ""
 
-#: includes/admin/views/settings.php:32
-msgid "The file could not be imported."
+#: includes/admin/views/settings.php:25
+msgid "Import failed."
 msgstr ""
 
-#: includes/admin/views/settings.php:39
-msgid "IranCheck settings"
-msgstr ""
-
-#. translators: %s: version
-#: includes/admin/views/settings.php:43
-msgid "Version %s"
-msgstr ""
-
-#: includes/admin/views/settings.php:48
-msgid "Reset all settings to their defaults?"
-msgstr ""
-
-#: includes/admin/views/settings.php:48
-msgid "Reset to defaults"
-msgstr ""
-
-#: includes/admin/views/settings.php:57
-msgid "Settings sections"
-msgstr ""
-
-#: includes/admin/views/settings.php:58 includes/admin/views/settings.php:70
+#: includes/admin/views/settings.php:28
 msgid "General"
 msgstr ""
 
-#: includes/admin/views/settings.php:59
-msgid "Service connection"
+#: includes/admin/views/settings.php:30
+msgid "On site"
 msgstr ""
 
-#: includes/admin/views/settings.php:177 includes/admin/views/settings.php:61
-msgid "Show on site"
-msgstr ""
-
-#: includes/admin/views/settings.php:203 includes/admin/views/settings.php:62
+#: includes/admin/views/settings.php:31
 msgid "Advanced"
 msgstr ""
 
-#: includes/admin/views/settings.php:70
-msgid "Calendar, digits and check defaults"
-msgstr ""
-
-#: includes/admin/views/settings.php:73
+#: includes/admin/views/settings.php:95
 msgid "Calendar"
 msgstr ""
 
-#: includes/admin/views/settings.php:73 includes/admin/views/settings.php:74
-msgid "Follow site language"
+#: includes/admin/views/settings.php:97 includes/admin/views/settings.php:106
+msgid "Auto"
 msgstr ""
 
-#: includes/admin/views/settings.php:73
-msgid "Solar Hijri (Jalali)"
+#: includes/admin/views/settings.php:98
+msgid "Jalali"
 msgstr ""
 
-#: includes/admin/views/settings.php:73
+#: includes/admin/views/settings.php:99
 msgid "Gregorian"
 msgstr ""
 
-#: includes/admin/views/settings.php:74
+#: includes/admin/views/settings.php:104
 msgid "Digits"
 msgstr ""
 
-#: includes/admin/views/settings.php:74
-msgid "Persian (۱۲۳)"
-msgstr ""
-
-#: includes/admin/views/settings.php:74
-msgid "Latin (123)"
-msgstr ""
-
-#: includes/admin/views/settings.php:75
-msgid "Default check type"
-msgstr ""
-
-#: includes/admin/views/settings.php:78
-msgid "“Slow” threshold (milliseconds)"
-msgstr ""
-
-#: includes/admin/views/settings.php:79
-msgid "Consecutive failures before an alert"
-msgstr ""
-
-#: includes/admin/views/settings.php:82
-msgid "Default foreign countries for “Compare Iran and the world”"
-msgstr ""
-
-#: includes/admin/views/settings.php:83
-msgid "All Iranian nodes are always included. One node per selected country is added (up to four)."
-msgstr ""
-
-#: includes/admin/views/settings.php:96
-msgid "Connection to check-host.net"
-msgstr ""
-
-#: includes/admin/views/settings.php:96
-msgid "The plugin uses the free public API of check-host.net; no key is required."
-msgstr ""
-
-#. translators: 1: node count, 2: time ago
-#: includes/admin/views/settings.php:105
-msgid "%1$s nodes available · node list refreshed %2$s"
-msgstr ""
-
-#: includes/admin/views/settings.php:108
-msgid "Not connected"
-msgstr ""
-
-#: includes/admin/views/settings.php:108
-msgid "The node list could not be fetched."
-msgstr ""
-
 #: includes/admin/views/settings.php:111
-msgid "Test connection"
+msgid "Default check"
+msgstr ""
+
+#: includes/admin/views/settings.php:112
+msgid "Slow above (ms)"
+msgstr ""
+
+#: includes/admin/views/settings.php:113
+msgid "Failures before alert"
 msgstr ""
 
 #: includes/admin/views/settings.php:114
-msgid "Service address"
+msgid "Successes before recovery"
 msgstr ""
 
-#: includes/admin/views/settings.php:115
-msgid "Alternative address (optional)"
+#: includes/admin/views/settings.php:118
+msgid "Countries to compare with"
 msgstr ""
 
-#: includes/admin/views/settings.php:115
-msgid "For servers that cannot reach the main address"
+#: includes/admin/views/settings.php:136 includes/admin/views/settings.php:160 includes/admin/views/settings.php:183 includes/admin/views/settings.php:194
+msgid "Enabled"
 msgstr ""
 
-#: includes/admin/views/settings.php:116
-msgid "Request timeout (seconds)"
-msgstr ""
-
-#: includes/admin/views/settings.php:119
-msgid "Cache identical checks (seconds)"
-msgstr ""
-
-#: includes/admin/views/settings.php:120
-msgid "Checks per hour (whole site)"
-msgstr ""
-
-#: includes/admin/views/settings.php:121
-msgid "Result polling interval (seconds)"
-msgstr ""
-
-#: includes/admin/views/settings.php:127
-msgid "Get notified when a monitor changes state. Test each channel separately after saving."
-msgstr ""
-
-#: includes/admin/views/settings.php:132 includes/helpers/class-presenter.php:231 includes/notify/class-telegram.php:23
-msgid "Telegram"
-msgstr ""
-
-#: includes/admin/views/settings.php:132 includes/admin/views/settings.php:140 includes/admin/views/settings.php:149
-msgid "Active"
-msgstr ""
-
-#: includes/admin/views/settings.php:132 includes/admin/views/settings.php:140 includes/admin/views/settings.php:149 includes/admin/views/settings.php:185
-msgid "Off"
-msgstr ""
-
-#: includes/admin/views/settings.php:133 includes/admin/views/settings.php:141 includes/admin/views/settings.php:150
-msgid "Enable"
-msgstr ""
-
-#: includes/admin/views/settings.php:134 includes/admin/views/settings.php:142
+#: includes/admin/views/settings.php:137
 msgid "Bot token"
 msgstr ""
 
-#: includes/admin/views/settings.php:135 includes/admin/views/settings.php:143
-msgid "Chat / channel ID"
+#: includes/admin/views/settings.php:138
+msgid "Chat ID"
 msgstr ""
 
-#: includes/admin/views/settings.php:136 includes/admin/views/settings.php:145
-msgid "Send test message"
-msgstr ""
-
-#: includes/admin/views/settings.php:140 includes/helpers/class-presenter.php:232 includes/notify/class-bale.php:21
-msgid "Bale"
+#: includes/admin/views/settings.php:139
+msgid "API address"
 msgstr ""
 
 #: includes/admin/views/settings.php:144
-msgid "Create a bot with @BotFather inside Bale and start a chat with it, then put the chat ID here."
+msgid "Answer bot commands"
 msgstr ""
 
-#: includes/admin/views/settings.php:149 includes/helpers/class-presenter.php:233 includes/notify/class-email.php:21
-msgid "Email"
+#: includes/admin/views/settings.php:145
+msgid "Other allowed chat IDs"
+msgstr ""
+
+#: includes/admin/views/settings.php:149 includes/admin/views/settings.php:176 includes/admin/views/settings.php:187 includes/admin/views/settings.php:199
+msgid "Send test"
+msgstr ""
+
+#: includes/admin/views/settings.php:150
+msgid "Connect bot"
 msgstr ""
 
 #: includes/admin/views/settings.php:151
-msgid "Recipients"
+msgid "Disconnect"
 msgstr ""
 
-#: includes/admin/views/settings.php:152
-msgid "Sent through wp_mail; any SMTP plugin you use applies. Empty means the site admin email."
+#: includes/admin/views/settings.php:157 includes/helpers/class-presenter.php:252 includes/notify/class-sms.php:21
+msgid "SMS"
 msgstr ""
 
-#: includes/admin/views/settings.php:153
-msgid "Send test email"
-msgstr ""
-
-#: includes/admin/views/settings.php:161
-msgid "Only on state changes (down → up and back)"
-msgstr ""
-
-#: includes/admin/views/settings.php:162
-msgid "Every failed check"
+#: includes/admin/views/settings.php:163
+msgid "Provider"
 msgstr ""
 
 #: includes/admin/views/settings.php:165
-msgid "Daily summary at"
+msgid "Kavenegar"
 msgstr ""
 
 #: includes/admin/views/settings.php:166
-msgid "Daily summary time"
-msgstr ""
-
-#: includes/admin/views/settings.php:167
-msgid "Quiet hours from"
-msgstr ""
-
-#: includes/admin/views/settings.php:168
-msgid "Quiet hours start"
+msgid "Melipayamak"
 msgstr ""
 
 #: includes/admin/views/settings.php:169
-msgid "to"
+msgid "API key (Kavenegar)"
 msgstr ""
 
 #: includes/admin/views/settings.php:170
-msgid "Quiet hours end"
+msgid "Username (Melipayamak)"
 msgstr ""
 
 #: includes/admin/views/settings.php:171
-msgid "(full outages are still sent)"
+msgid "Password (Melipayamak)"
 msgstr ""
 
-#: includes/admin/views/settings.php:177
-msgid "Offer the checker to your visitors with a shortcode or the Gutenberg block."
+#: includes/admin/views/settings.php:172
+msgid "Sender number"
 msgstr ""
 
-#: includes/admin/views/settings.php:181
-msgid "Enable the public checker for visitors"
+#: includes/admin/views/settings.php:173 includes/admin/views/settings.php:184
+msgid "Recipients"
 msgstr ""
 
-#: includes/admin/views/settings.php:182
-msgid "Shortcode"
+#: includes/admin/views/settings.php:180 includes/helpers/class-presenter.php:253 includes/notify/class-email.php:21
+msgid "Email"
 msgstr ""
 
-#: includes/admin/views/settings.php:184
-msgid "Checks per visitor per hour"
-msgstr ""
-
-#: includes/admin/views/settings.php:185
-msgid "Bot protection"
-msgstr ""
-
-#: includes/admin/views/settings.php:185
-msgid "Built-in arithmetic captcha (no external service)"
-msgstr ""
-
-#: includes/admin/views/settings.php:187
-msgid "Hide node ASN and IP addresses from visitors"
-msgstr ""
-
-#: includes/admin/views/settings.php:188
-msgid "Show a small “Powered by check-host.net” line under the public checker (off by default)"
-msgstr ""
-
-#: includes/admin/views/settings.php:191
-msgid "Block preview on the site"
-msgstr ""
-
-#: includes/admin/views/settings.php:193 includes/publicsite/class-block.php:38 includes/publicsite/class-shortcode.php:58
-msgid "Is your site reachable from Iran?"
-msgstr ""
-
-#: includes/admin/views/settings.php:194
-msgid "Domain"
+#: includes/admin/views/settings.php:191 includes/helpers/class-presenter.php:254 includes/notify/class-webhook.php:21
+msgid "Webhook"
 msgstr ""
 
 #: includes/admin/views/settings.php:195
-msgid "Iran: reachable"
+msgid "URL"
 msgstr ""
 
-#: includes/admin/views/settings.php:195
-msgid "World: reachable"
-msgstr ""
-
-#: includes/admin/views/settings.php:203
-msgid "Scheduling, data retention and programmatic access"
-msgstr ""
-
-#: includes/admin/views/settings.php:206
-msgid "Keep history for"
-msgstr ""
-
-#: includes/admin/views/settings.php:206
-msgid "30 days"
-msgstr ""
-
-#: includes/admin/views/settings.php:206
-msgid "90 days"
-msgstr ""
-
-#: includes/admin/views/settings.php:206
-msgid "1 year"
-msgstr ""
-
-#: includes/admin/views/settings.php:206
-msgid "Forever"
-msgstr ""
-
-#: includes/admin/views/settings.php:208
-msgid "REST API key"
+#: includes/admin/views/settings.php:196
+msgid "Signing secret"
 msgstr ""
 
 #: includes/admin/views/settings.php:209
-msgid "Regenerate"
+msgid "Send"
 msgstr ""
 
-#: includes/admin/views/settings.php:210
-msgid "Send it as the X-IranCheck-Key header to use the irancheck/v1 endpoints from other tools."
+#: includes/admin/views/settings.php:211
+msgid "On status change"
 msgstr ""
 
-#: includes/admin/views/settings.php:214
-msgid "Scheduling"
+#: includes/admin/views/settings.php:212
+msgid "On every failure"
 msgstr ""
 
 #: includes/admin/views/settings.php:215
-msgid "Monitors run through WP-Cron, which only fires on page visits. For precise intervals, disable WP-Cron in wp-config.php (DISABLE_WP_CRON) and call it every minute from the system cron:"
+msgid "Warn days before expiry"
 msgstr ""
 
 #: includes/admin/views/settings.php:219
-msgid "Keep a log of API requests for troubleshooting"
+msgid "Also alert on partial outages"
 msgstr ""
 
-#: includes/admin/views/settings.php:220
-msgid "Delete all data when the plugin is uninstalled"
+#: includes/admin/views/settings.php:221 includes/admin/views/settings.php:222
+msgid "Daily summary at"
 msgstr ""
 
-#: includes/admin/views/settings.php:223
-msgid "Clear cache"
+#: includes/admin/views/settings.php:225
+msgid "Quiet hours"
 msgstr ""
 
-#: includes/admin/views/settings.php:224
-msgid "Export settings (JSON)"
+#: includes/admin/views/settings.php:226
+msgid "From"
 msgstr ""
 
-#: includes/admin/views/settings.php:234
-msgid "Import settings (JSON)"
+#: includes/admin/views/settings.php:228
+msgid "To"
 msgstr ""
 
 #: includes/admin/views/settings.php:236
-msgid "Import"
+msgid "Public checker enabled"
 msgstr ""
 
 #: includes/admin/views/settings.php:237
-msgid "Secrets (tokens, passwords) are not included in exports."
+msgid "Checker shortcode"
 msgstr ""
 
-#: includes/api/class-client.php:50
+#: includes/admin/views/settings.php:238
+msgid "Status page shortcode"
+msgstr ""
+
+#: includes/admin/views/settings.php:242
+msgid "Checks per visitor per hour"
+msgstr ""
+
+#: includes/admin/views/settings.php:243
+msgid "Visitor checks per hour (total)"
+msgstr ""
+
+#: includes/admin/views/settings.php:244
+msgid "Reuse recent results (minutes)"
+msgstr ""
+
+#: includes/admin/views/settings.php:247
+msgid "Captcha"
+msgstr ""
+
+#: includes/admin/views/settings.php:249
+msgid "Simple sum"
+msgstr ""
+
+#: includes/admin/views/settings.php:250
+msgid "Off"
+msgstr ""
+
+#: includes/admin/views/settings.php:255
+msgid "Visitor IP from"
+msgstr ""
+
+#: includes/admin/views/settings.php:259 includes/api/class-nodes.php:172
+msgid "Arvan Cloud"
+msgstr ""
+
+#: includes/admin/views/settings.php:268
+msgid "Hide node IPs and ASNs"
+msgstr ""
+
+#: includes/admin/views/settings.php:269
+msgid "Show \"check-host.net\" credit"
+msgstr ""
+
+#: includes/admin/views/settings.php:277
+msgid "Connection"
+msgstr ""
+
+#: includes/admin/views/settings.php:278
+msgid "Test"
+msgstr ""
+
+#: includes/admin/views/settings.php:282
+msgid "Service address"
+msgstr ""
+
+#: includes/admin/views/settings.php:283
+msgid "Mirror address"
+msgstr ""
+
+#: includes/admin/views/settings.php:284
+msgid "Timeout (s)"
+msgstr ""
+
+#: includes/admin/views/settings.php:285
+msgid "Cache (s)"
+msgstr ""
+
+#: includes/admin/views/settings.php:286
+msgid "Manual checks per hour"
+msgstr ""
+
+#: includes/admin/views/settings.php:287
+msgid "Poll every (s)"
+msgstr ""
+
+#: includes/admin/views/settings.php:297
+msgid "Keep history"
+msgstr ""
+
+#: includes/admin/views/settings.php:300
+msgid "90 days"
+msgstr ""
+
+#: includes/admin/views/settings.php:301
+msgid "1 year"
+msgstr ""
+
+#: includes/admin/views/settings.php:302
+msgid "Forever"
+msgstr ""
+
+#: includes/admin/views/settings.php:306
+msgid "REST key"
+msgstr ""
+
+#: includes/admin/views/settings.php:310
+msgid "Log API requests"
+msgstr ""
+
+#: includes/admin/views/settings.php:311
+msgid "Delete data on uninstall"
+msgstr ""
+
+#: includes/admin/views/settings.php:313
+msgid "System cron (optional)"
+msgstr ""
+
+#: includes/admin/views/settings.php:323
+msgid "Clear cache"
+msgstr ""
+
+#: includes/admin/views/settings.php:324
+msgid "New REST key"
+msgstr ""
+
+#: includes/admin/views/settings.php:325
+msgid "Export"
+msgstr ""
+
+#: includes/admin/views/settings.php:329
+msgid "Settings file"
+msgstr ""
+
+#: includes/admin/views/settings.php:330
+msgid "Import"
+msgstr ""
+
+#: includes/admin/views/settings.php:332
+msgid "Reset all settings?"
+msgstr ""
+
+#: includes/admin/views/settings.php:332
+msgid "Reset settings"
+msgstr ""
+
+#: includes/api/class-client.php:55
 msgid "The node list returned by the service was empty."
 msgstr ""
 
-#. translators: %d: hourly quota
-#: includes/api/class-client.php:82
-msgid "The hourly quota of %d checks has been reached. Try again later or raise the quota in Settings."
-msgstr ""
-
-#: includes/api/class-client.php:92
+#: includes/api/class-client.php:98
 msgid "The service did not accept the request."
 msgstr ""
 
+#. translators: %d: hourly quota
+#: includes/api/class-client.php:122
+#, php-format
+msgid "Hourly limit of %d checks reached. Try again later."
+msgstr ""
+
+#: includes/api/class-client.php:129
+msgid "The checker is busy right now. Please try again later."
+msgstr ""
+
 #. translators: %s: error message
-#: includes/api/class-client.php:186
+#: includes/api/class-client.php:268
+#, php-format
 msgid "Could not reach the check service: %s"
 msgstr ""
 
 #. translators: %d: HTTP status code
-#: includes/api/class-client.php:198
+#: includes/api/class-client.php:278 includes/api/class-client.php:282
+#, php-format
 msgid "The check service answered with HTTP %d."
 msgstr ""
 
-#. translators: %d: HTTP status code
-#: includes/api/class-client.php:204
+#: includes/api/class-client.php:287 includes/api/class-client.php:289
 msgid "The check service returned an unreadable response."
 msgstr ""
 
-#: includes/api/class-nodes.php:162
-msgid "USA"
-msgstr ""
-
-#: includes/api/class-nodes.php:163
-msgid "Germany"
-msgstr ""
-
-#: includes/api/class-nodes.php:164
-msgid "Russia"
-msgstr ""
-
-#: includes/api/class-nodes.php:165
-msgid "Switzerland"
-msgstr ""
-
 #: includes/api/class-nodes.php:166
-msgid "Spain"
+msgid "MCI (Hamrah-e Aval)"
 msgstr ""
 
 #: includes/api/class-nodes.php:167
-msgid "Indonesia"
+msgid "Irancell"
 msgstr ""
 
 #: includes/api/class-nodes.php:168
-msgid "Israel"
+msgid "RighTel"
 msgstr ""
 
 #: includes/api/class-nodes.php:169
-msgid "Netherlands"
+msgid "TCI"
 msgstr ""
 
 #: includes/api/class-nodes.php:170
-msgid "Sweden"
+msgid "ITC"
 msgstr ""
 
 #: includes/api/class-nodes.php:171
-msgid "Turkey"
-msgstr ""
-
-#: includes/api/class-nodes.php:172
-msgid "Ukraine"
+msgid "Mobinnet"
 msgstr ""
 
 #: includes/api/class-nodes.php:173
-msgid "Austria"
+msgid "Shatel"
 msgstr ""
 
 #: includes/api/class-nodes.php:174
-msgid "Australia"
+msgid "Asiatech"
 msgstr ""
 
 #: includes/api/class-nodes.php:175
-msgid "Bulgaria"
+msgid "ParsOnline"
 msgstr ""
 
 #: includes/api/class-nodes.php:176
-msgid "Brazil"
+msgid "Respina"
 msgstr ""
 
 #: includes/api/class-nodes.php:177
-msgid "Canada"
+msgid "TIC"
 msgstr ""
 
 #: includes/api/class-nodes.php:178
-msgid "Cyprus"
+msgid "Pishgaman"
 msgstr ""
 
 #: includes/api/class-nodes.php:179
-msgid "France"
+msgid "Afranet"
 msgstr ""
 
 #: includes/api/class-nodes.php:180
-msgid "Hong Kong"
+msgid "Dadeh Gostar (HiWeb)"
 msgstr ""
 
 #: includes/api/class-nodes.php:181
-msgid "Hungary"
-msgstr ""
-
-#: includes/api/class-nodes.php:182
-msgid "India"
-msgstr ""
-
-#: includes/api/class-nodes.php:183
-msgid "Italy"
-msgstr ""
-
-#: includes/api/class-nodes.php:184
-msgid "Japan"
-msgstr ""
-
-#: includes/api/class-nodes.php:185
-msgid "Kazakhstan"
-msgstr ""
-
-#: includes/api/class-nodes.php:186
-msgid "Moldova"
-msgstr ""
-
-#: includes/api/class-nodes.php:187
-msgid "Poland"
-msgstr ""
-
-#: includes/api/class-nodes.php:188
-msgid "Portugal"
+msgid "Sabanet"
 msgstr ""
 
 #: includes/api/class-nodes.php:189
-msgid "Romania"
+msgid "USA"
 msgstr ""
 
 #: includes/api/class-nodes.php:190
-msgid "Serbia"
+msgid "Germany"
 msgstr ""
 
 #: includes/api/class-nodes.php:191
-msgid "Singapore"
+msgid "Russia"
 msgstr ""
 
 #: includes/api/class-nodes.php:192
-msgid "Slovenia"
+msgid "Switzerland"
 msgstr ""
 
 #: includes/api/class-nodes.php:193
-msgid "United Kingdom"
+msgid "Spain"
 msgstr ""
 
 #: includes/api/class-nodes.php:194
-msgid "Vietnam"
+msgid "Indonesia"
 msgstr ""
 
 #: includes/api/class-nodes.php:195
-msgid "United Arab Emirates"
+msgid "Israel"
 msgstr ""
 
 #: includes/api/class-nodes.php:196
-msgid "Finland"
+msgid "Netherlands"
 msgstr ""
 
 #: includes/api/class-nodes.php:197
-msgid "Czechia"
+msgid "Sweden"
 msgstr ""
 
 #: includes/api/class-nodes.php:198
-msgid "Lithuania"
+msgid "Turkey"
 msgstr ""
 
 #: includes/api/class-nodes.php:199
-msgid "Latvia"
+msgid "Ukraine"
 msgstr ""
 
 #: includes/api/class-nodes.php:200
-msgid "Estonia"
+msgid "Austria"
 msgstr ""
 
 #: includes/api/class-nodes.php:201
-msgid "Norway"
+msgid "Australia"
 msgstr ""
 
 #: includes/api/class-nodes.php:202
-msgid "Denmark"
+msgid "Bulgaria"
 msgstr ""
 
 #: includes/api/class-nodes.php:203
-msgid "Belgium"
+msgid "Brazil"
 msgstr ""
 
 #: includes/api/class-nodes.php:204
-msgid "Ireland"
+msgid "Canada"
 msgstr ""
 
 #: includes/api/class-nodes.php:205
-msgid "South Korea"
+msgid "Cyprus"
 msgstr ""
 
 #: includes/api/class-nodes.php:206
-msgid "Taiwan"
+msgid "France"
 msgstr ""
 
 #: includes/api/class-nodes.php:207
-msgid "Mexico"
+msgid "Hong Kong"
 msgstr ""
 
 #: includes/api/class-nodes.php:208
-msgid "Argentina"
+msgid "Hungary"
 msgstr ""
 
 #: includes/api/class-nodes.php:209
-msgid "South Africa"
+msgid "India"
 msgstr ""
 
 #: includes/api/class-nodes.php:210
-msgid "Saudi Arabia"
+msgid "Italy"
 msgstr ""
 
 #: includes/api/class-nodes.php:211
-msgid "Qatar"
+msgid "Japan"
 msgstr ""
 
 #: includes/api/class-nodes.php:212
-msgid "Armenia"
+msgid "Kazakhstan"
 msgstr ""
 
 #: includes/api/class-nodes.php:213
-msgid "Georgia"
+msgid "Moldova"
 msgstr ""
 
 #: includes/api/class-nodes.php:214
-msgid "Azerbaijan"
+msgid "Poland"
 msgstr ""
 
 #: includes/api/class-nodes.php:215
-msgid "Iraq"
+msgid "Portugal"
 msgstr ""
 
 #: includes/api/class-nodes.php:216
-msgid "Oman"
+msgid "Romania"
 msgstr ""
 
 #: includes/api/class-nodes.php:217
-msgid "Pakistan"
+msgid "Serbia"
 msgstr ""
 
 #: includes/api/class-nodes.php:218
-msgid "China"
+msgid "Singapore"
+msgstr ""
+
+#: includes/api/class-nodes.php:219
+msgid "Slovenia"
+msgstr ""
+
+#: includes/api/class-nodes.php:220
+msgid "United Kingdom"
+msgstr ""
+
+#: includes/api/class-nodes.php:221
+msgid "Vietnam"
+msgstr ""
+
+#: includes/api/class-nodes.php:222
+msgid "United Arab Emirates"
+msgstr ""
+
+#: includes/api/class-nodes.php:223
+msgid "Finland"
+msgstr ""
+
+#: includes/api/class-nodes.php:224
+msgid "Czechia"
 msgstr ""
 
 #: includes/api/class-nodes.php:225
-msgid "Tehran"
+msgid "Lithuania"
 msgstr ""
 
 #: includes/api/class-nodes.php:226
-msgid "Shiraz"
+msgid "Latvia"
 msgstr ""
 
 #: includes/api/class-nodes.php:227
-msgid "Qom"
+msgid "Estonia"
 msgstr ""
 
 #: includes/api/class-nodes.php:228
-msgid "Mashhad"
+msgid "Norway"
 msgstr ""
 
 #: includes/api/class-nodes.php:229
-msgid "Isfahan"
+msgid "Denmark"
 msgstr ""
 
 #: includes/api/class-nodes.php:230
-msgid "Tabriz"
+msgid "Belgium"
 msgstr ""
 
 #: includes/api/class-nodes.php:231
+msgid "Ireland"
+msgstr ""
+
+#: includes/api/class-nodes.php:232
+msgid "South Korea"
+msgstr ""
+
+#: includes/api/class-nodes.php:233
+msgid "Taiwan"
+msgstr ""
+
+#: includes/api/class-nodes.php:234
+msgid "Mexico"
+msgstr ""
+
+#: includes/api/class-nodes.php:235
+msgid "Argentina"
+msgstr ""
+
+#: includes/api/class-nodes.php:236
+msgid "South Africa"
+msgstr ""
+
+#: includes/api/class-nodes.php:237
+msgid "Saudi Arabia"
+msgstr ""
+
+#: includes/api/class-nodes.php:238
+msgid "Qatar"
+msgstr ""
+
+#: includes/api/class-nodes.php:239
+msgid "Armenia"
+msgstr ""
+
+#: includes/api/class-nodes.php:240
+msgid "Georgia"
+msgstr ""
+
+#: includes/api/class-nodes.php:241
+msgid "Azerbaijan"
+msgstr ""
+
+#: includes/api/class-nodes.php:242
+msgid "Iraq"
+msgstr ""
+
+#: includes/api/class-nodes.php:243
+msgid "Oman"
+msgstr ""
+
+#: includes/api/class-nodes.php:244
+msgid "Pakistan"
+msgstr ""
+
+#: includes/api/class-nodes.php:245
+msgid "China"
+msgstr ""
+
+#: includes/api/class-nodes.php:252
+msgid "Tehran"
+msgstr ""
+
+#: includes/api/class-nodes.php:253
+msgid "Shiraz"
+msgstr ""
+
+#: includes/api/class-nodes.php:254
+msgid "Qom"
+msgstr ""
+
+#: includes/api/class-nodes.php:255
+msgid "Mashhad"
+msgstr ""
+
+#: includes/api/class-nodes.php:256
+msgid "Isfahan"
+msgstr ""
+
+#: includes/api/class-nodes.php:257
+msgid "Tabriz"
+msgstr ""
+
+#: includes/api/class-nodes.php:258
 msgid "Karaj"
 msgstr ""
 
-#. translators: %s: list of IP addresses
+#. translators: %s: chat ID
+#: includes/bot/class-bot.php:107 includes/bot/class-bot.php:117
+#, php-format
+msgid "Your chat ID: %s"
+msgstr ""
+
+#: includes/bot/class-bot.php:107
+msgid "Add it to the allowed chats in IranCheck settings to use this bot."
+msgstr ""
+
+#: includes/bot/class-bot.php:126
+msgid "IranCheck commands:"
+msgstr ""
+
+#: includes/bot/class-bot.php:127
+msgid "state of all monitors"
+msgstr ""
+
+#: includes/bot/class-bot.php:128
+msgid "check a site from Iran and abroad"
+msgstr ""
+
+#: includes/bot/class-bot.php:129
+msgid "open incidents"
+msgstr ""
+
+#: includes/bot/class-bot.php:130
+msgid "show this chat ID"
+msgstr ""
+
+#: includes/bot/class-bot.php:159 includes/notify/class-notifier.php:284
+msgid "No open incidents."
+msgstr ""
+
+#: includes/bot/class-bot.php:170
+msgid "Send a domain, e.g. /check example.ir"
+msgstr ""
+
+#. translators: %s: target
+#: includes/bot/class-bot.php:187
+#, php-format
+msgid "⏳ Checking %s …"
+msgstr ""
+
+#. translators: %s: channel name
+#: includes/bot/class-bot.php:237 includes/notify/class-telegram.php:85
+#, php-format
+msgid "%s is not configured."
+msgstr ""
+
+#. translators: %s: list of operator names
 #: includes/engine/class-analyzer.php:42
-msgid "Nodes resolved the target to different addresses: %s. This can mean a CDN, split DNS, or DNS tampering."
+#, php-format
+msgid "Unreachable on: %s."
 msgstr ""
 
-#: includes/engine/class-analyzer.php:137
-msgid "Every node received a valid answer, but responses are slower than the configured threshold."
+#. translators: %s: list of IP addresses
+#: includes/engine/class-analyzer.php:50
+#, php-format
+msgid "Different IPs per node: %s (CDN, split DNS or tampering)."
 msgstr ""
 
-#: includes/engine/class-analyzer.php:145
-msgid "Every node received a valid answer within the expected time."
-msgstr ""
-
-#: includes/engine/class-analyzer.php:150
-msgid "Iranian nodes receive 403/451 (access denied) while foreign nodes get a normal answer. The server or its CDN most likely blocks Iranian IP ranges (sanction-style geo-blocking)."
-msgstr ""
-
-#: includes/engine/class-analyzer.php:153
-msgid "Iranian nodes time out or get their connection reset while foreign nodes answer normally. This pattern usually means the target is filtered inside Iran."
-msgstr ""
-
-#: includes/engine/class-analyzer.php:158
-msgid "Foreign nodes receive 403/451 while Iranian nodes get a normal answer. The server restricts visitors from outside Iran (geo-blocking). If this is unintended, review the country whitelist on your firewall or CDN."
-msgstr ""
-
-#: includes/engine/class-analyzer.php:160
-msgid "Foreign nodes cannot connect while Iranian nodes can. The server may only be routed inside Iran, or international traffic is being dropped."
-msgstr ""
-
-#: includes/engine/class-analyzer.php:164
-msgid "Neither Iranian nor foreign nodes could reach the target. The server itself appears to be down."
-msgstr ""
-
-#: includes/engine/class-analyzer.php:178
-msgid "Iranian nodes receive 403/451 (access denied). The target likely blocks Iranian visitors. Add foreign nodes to confirm."
-msgstr ""
-
-#: includes/engine/class-analyzer.php:182
-msgid "Most Iranian nodes time out. This matches filtering, but without foreign nodes it cannot be told apart from downtime. Run a comparison check to confirm."
-msgstr ""
-
-#: includes/engine/class-analyzer.php:186
-msgid "The selected nodes could not reach the target."
+#: includes/engine/class-analyzer.php:165
+msgid "Resolves to the filtering server (10.10.34.x) in Iran: filtered."
 msgstr ""
 
 #. translators: %d: number of failed nodes
-#: includes/engine/class-analyzer.php:133
+#: includes/engine/class-analyzer.php:176
+#, php-format
 msgid "%d node could not reach the target while the rest succeeded."
 msgid_plural "%d nodes could not reach the target while the rest succeeded."
 msgstr[0] ""
 msgstr[1] ""
 
+#: includes/engine/class-analyzer.php:180
+msgid "Reachable everywhere, but slow."
+msgstr ""
+
 #. translators: %d: number of slow nodes
-#: includes/engine/class-analyzer.php:142
+#: includes/engine/class-analyzer.php:185
+#, php-format
 msgid "Every node received a valid answer; %d node was slower than the threshold."
 msgid_plural "Every node received a valid answer; %d nodes were slower than the threshold."
 msgstr[0] ""
 msgstr[1] ""
+
+#: includes/engine/class-analyzer.php:188
+msgid "Reachable from every node."
+msgstr ""
+
+#: includes/engine/class-analyzer.php:193
+msgid "403/451 from Iran, OK from abroad: Iranian IPs are blocked by the server or its CDN."
+msgstr ""
+
+#: includes/engine/class-analyzer.php:196
+msgid "Times out or resets in Iran, OK from abroad: likely filtered."
+msgstr ""
+
+#: includes/engine/class-analyzer.php:201
+msgid "403/451 from abroad, OK from Iran: visitors outside Iran are blocked."
+msgstr ""
+
+#: includes/engine/class-analyzer.php:203
+msgid "Unreachable from abroad, OK from Iran: international traffic is dropped."
+msgstr ""
+
+#: includes/engine/class-analyzer.php:207
+msgid "Unreachable from Iran and abroad: the server is down."
+msgstr ""
+
+#: includes/engine/class-analyzer.php:221
+msgid "403/451 from Iran: Iranian visitors are likely blocked."
+msgstr ""
+
+#: includes/engine/class-analyzer.php:225
+msgid "Most Iranian nodes time out: filtering or downtime. Compare with abroad to tell."
+msgstr ""
+
+#: includes/engine/class-analyzer.php:229
+msgid "The selected nodes could not reach the target."
+msgstr ""
 
 #: includes/engine/class-check-engine.php:36 includes/engine/class-normalizer.php:33
 msgid "Unknown check type."
 msgstr ""
 
 #: includes/engine/class-check-engine.php:54
-msgid "No nodes are available. Check the connection to the service in Settings."
+msgid "No nodes available. Check the connection in Settings."
 msgstr ""
 
-#: includes/engine/class-check-engine.php:204
+#: includes/engine/class-check-engine.php:205
 msgid "The node did not answer in time."
 msgstr ""
 
@@ -1621,11 +1333,13 @@ msgstr ""
 
 #. translators: 1: replies received, 2: pings sent
 #: includes/engine/class-normalizer.php:74
+#, php-format
 msgid "%1$d of %2$d replies"
 msgstr ""
 
 #. translators: %d: packet loss percentage
 #: includes/engine/class-normalizer.php:77
+#, php-format
 msgid "%d%% loss"
 msgstr ""
 
@@ -1649,16 +1363,25 @@ msgstr ""
 msgid "No records found"
 msgstr ""
 
-#: includes/engine/class-normalizer.php:195
+#: includes/engine/class-normalizer.php:160
+msgid "Points to the Iranian filtering server"
+msgstr ""
+
+#: includes/engine/class-normalizer.php:200
 msgid "No hop answered"
 msgstr ""
 
 #. translators: %d: number of hops
-#: includes/engine/class-normalizer.php:198
+#: includes/engine/class-normalizer.php:203
+#, php-format
 msgid "%d hop"
 msgid_plural "%d hops"
 msgstr[0] ""
 msgstr[1] ""
+
+#: includes/engine/class-normalizer.php:224
+msgid "Answered by the Iranian filtering server"
+msgstr ""
 
 #: includes/engine/class-target.php:26
 msgid "Please enter a domain, IP address or URL."
@@ -1682,6 +1405,7 @@ msgstr ""
 
 #. translators: %s: number of milliseconds
 #: includes/helpers/class-format.php:85
+#, php-format
 msgid "%s ms"
 msgstr ""
 
@@ -1691,11 +1415,29 @@ msgstr ""
 
 #. translators: %s: human readable time difference
 #: includes/helpers/class-format.php:145
+#, php-format
 msgid "%s ago"
 msgstr ""
 
+#. translators: %s: seconds
+#: includes/helpers/class-format.php:155
+#, php-format
+msgid "%s second"
+msgid_plural "%s seconds"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: hours
+#: includes/helpers/class-format.php:165
+#, php-format
+msgid "%s hour"
+msgid_plural "%s hours"
+msgstr[0] ""
+msgstr[1] ""
+
 #. translators: 1: hours part, 2: minutes part
 #: includes/helpers/class-format.php:172
+#, php-format
 msgid "%1$s and %2$s"
 msgstr ""
 
@@ -1747,33 +1489,32 @@ msgstr ""
 msgid "Esfand"
 msgstr ""
 
-#. translators: %s: seconds
-#: includes/helpers/class-format.php:155
-msgid "%s second"
-msgid_plural "%s seconds"
+#. translators: %s: number of minutes
+#: includes/helpers/class-presenter.php:163
+#, php-format
+msgid "every %s minute"
+msgid_plural "every %s minutes"
 msgstr[0] ""
 msgstr[1] ""
 
-#. translators: %s: minutes
-#: includes/helpers/class-format.php:160 includes/helpers/class-format.php:170
-msgid "%s minute"
-msgid_plural "%s minutes"
-msgstr[0] ""
-msgstr[1] ""
+#: includes/helpers/class-presenter.php:171 includes/helpers/class-verdicts.php:159
+msgid "Not checked yet"
+msgstr ""
 
-#. translators: %s: hours
-#: includes/helpers/class-format.php:165
-msgid "%s hour"
-msgid_plural "%s hours"
-msgstr[0] ""
-msgstr[1] ""
-
-#: includes/helpers/class-presenter.php:201
+#: includes/helpers/class-presenter.php:205
 msgid "Open"
 msgstr ""
 
-#: includes/helpers/class-presenter.php:201
+#: includes/helpers/class-presenter.php:205
 msgid "Resolved"
+msgstr ""
+
+#: includes/helpers/class-presenter.php:250 includes/notify/class-telegram.php:21
+msgid "Telegram"
+msgstr ""
+
+#: includes/helpers/class-presenter.php:251 includes/notify/class-bale.php:23
+msgid "Bale"
 msgstr ""
 
 #: includes/helpers/class-verdicts.php:30
@@ -1784,7 +1525,7 @@ msgstr ""
 msgid "Reachable but slow"
 msgstr ""
 
-#: includes/helpers/class-verdicts.php:101 includes/helpers/class-verdicts.php:36
+#: includes/helpers/class-verdicts.php:36 includes/helpers/class-verdicts.php:101
 msgid "Slow"
 msgstr ""
 
@@ -1792,8 +1533,12 @@ msgstr ""
 msgid "Possibly filtered in Iran"
 msgstr ""
 
+#: includes/helpers/class-verdicts.php:41
+msgid "Possible filtering"
+msgstr ""
+
 #: includes/helpers/class-verdicts.php:45
-msgid "Blocks visitors from Iran (sanction / geo-block)"
+msgid "Blocks visitors from Iran"
 msgstr ""
 
 #: includes/helpers/class-verdicts.php:46
@@ -1801,7 +1546,7 @@ msgid "Blocks Iran"
 msgstr ""
 
 #: includes/helpers/class-verdicts.php:50
-msgid "Blocks visitors from outside Iran (geo-block)"
+msgid "Blocks visitors from abroad"
 msgstr ""
 
 #: includes/helpers/class-verdicts.php:51
@@ -1849,66 +1594,62 @@ msgid "Blocked"
 msgstr ""
 
 #: includes/helpers/class-verdicts.php:113
+msgid "Filtered"
+msgstr ""
+
+#: includes/helpers/class-verdicts.php:117
 msgid "Error"
 msgstr ""
 
-#: includes/helpers/class-verdicts.php:155
-msgid "Not checked yet"
+#: includes/helpers/class-verdicts.php:121
+msgid "Waiting"
 msgstr ""
 
-#: includes/helpers/class-verdicts.php:180
-msgid "HTTP"
-msgstr ""
-
-#: includes/helpers/class-verdicts.php:182
-msgid "TCP"
-msgstr ""
-
-#: includes/helpers/class-verdicts.php:183
-msgid "UDP"
+#: includes/helpers/class-verdicts.php:143
+msgid "Healthy"
 msgstr ""
 
 #: includes/helpers/class-verdicts.php:184
+msgid "HTTP"
+msgstr ""
+
+#: includes/helpers/class-verdicts.php:186
+msgid "TCP"
+msgstr ""
+
+#: includes/helpers/class-verdicts.php:187
+msgid "UDP"
+msgstr ""
+
+#: includes/helpers/class-verdicts.php:188
 msgid "DNS"
 msgstr ""
 
-#: includes/helpers/class-verdicts.php:185
-msgid "Traceroute"
-msgstr ""
-
-#: includes/helpers/class-verdicts.php:197
-msgid "Compare Iran and the world"
-msgstr ""
-
-#: includes/helpers/class-verdicts.php:198
-msgid "All Iranian nodes plus a few selected foreign ones. Detects filtering and geo-blocking automatically."
-msgstr ""
-
 #: includes/helpers/class-verdicts.php:201
-msgid "Is it filtered in Iran?"
+msgid "Iran and abroad"
 msgstr ""
 
-#: includes/helpers/class-verdicts.php:202
-msgid "Iranian nodes only; measures timeouts and resets across every operator."
-msgstr ""
-
-#: includes/helpers/class-verdicts.php:205
-msgid "Does it block Iranian visitors?"
-msgstr ""
-
-#: includes/helpers/class-verdicts.php:206
-msgid "Compares 403/451 responses and access-denied pages between Iran and abroad."
-msgstr ""
-
-#: includes/helpers/class-verdicts.php:209
-msgid "Pick nodes manually"
+#: includes/helpers/class-verdicts.php:207
+msgid "Sanction check"
 msgstr ""
 
 #: includes/helpers/class-verdicts.php:210
-msgid "Choose any of the available nodes yourself."
+msgid "Custom"
 msgstr ""
 
-#: includes/monitor/class-scheduler.php:54
+#. translators: 1: "SSL certificate" or "Domain", 2: monitor name
+#: includes/monitor/class-expiry.php:129
+#, php-format
+msgid "⚠️ %1$s of %2$s has expired"
+msgstr ""
+
+#. translators: 1: "SSL certificate" or "Domain", 2: monitor name, 3: number of days
+#: includes/monitor/class-expiry.php:132
+#, php-format
+msgid "⚠️ %1$s of %2$s expires in %3$s days"
+msgstr ""
+
+#: includes/monitor/class-scheduler.php:62
 msgid "Every minute (IranCheck)"
 msgstr ""
 
@@ -1920,143 +1661,213 @@ msgstr ""
 msgid "WordPress could not send the email. Check your mail configuration."
 msgstr ""
 
-#: includes/notify/class-notifier.php:61
+#: includes/notify/class-notifier.php:65
 msgid "Unknown channel."
 msgstr ""
 
-#: includes/notify/class-notifier.php:64
+#: includes/notify/class-notifier.php:68
 msgid "IranCheck test message"
 msgstr ""
 
 #. translators: 1: site name, 2: date/time
-#: includes/notify/class-notifier.php:67
+#: includes/notify/class-notifier.php:71
+#, php-format
 msgid "Alerts from %1$s are working. Sent at %2$s."
 msgstr ""
 
+#: includes/notify/class-notifier.php:150
+msgid "⚠️ IranCheck cannot reach the check service"
+msgstr ""
+
+#: includes/notify/class-notifier.php:151
+msgid "Monitors are not being checked until the connection is back."
+msgstr ""
+
+#: includes/notify/class-notifier.php:162
+msgid "✅ IranCheck is connected to the check service again"
+msgstr ""
+
+#. translators: %s: duration
+#: includes/notify/class-notifier.php:164
+#, php-format
+msgid "Connection was lost for %s."
+msgstr ""
+
 #. translators: %s: monitor name
-#: includes/notify/class-notifier.php:132
+#: includes/notify/class-notifier.php:186
+#, php-format
 msgid "✅ %s is back"
 msgstr ""
 
 #. translators: 1: target, 2: outage duration
-#: includes/notify/class-notifier.php:136
+#: includes/notify/class-notifier.php:190
+#, php-format
 msgid "%1$s is reachable again. The outage lasted %2$s."
 msgstr ""
 
 #. translators: 1: monitor name, 2: verdict
-#: includes/notify/class-notifier.php:140
-msgid "🔴 %1$s still failing: %2$s"
+#: includes/notify/class-notifier.php:194
+#, php-format
+msgid "🟠 %1$s changed: %2$s"
 msgstr ""
 
 #. translators: 1: target, 2: verdict label
-#: includes/notify/class-notifier.php:142 includes/notify/class-notifier.php:148
+#: includes/notify/class-notifier.php:196 includes/notify/class-notifier.php:202 includes/notify/class-notifier.php:208
+#, php-format
 msgid "%1$s: %2$s"
 msgstr ""
 
 #. translators: 1: monitor name, 2: verdict
-#: includes/notify/class-notifier.php:146
+#: includes/notify/class-notifier.php:200
+#, php-format
+msgid "🔴 %1$s still failing: %2$s"
+msgstr ""
+
+#. translators: 1: monitor name, 2: verdict
+#: includes/notify/class-notifier.php:206
+#, php-format
 msgid "🔴 %1$s: %2$s"
 msgstr ""
 
 #. translators: 1: successful nodes, 2: total nodes
-#: includes/notify/class-notifier.php:156
+#: includes/notify/class-notifier.php:216
+#, php-format
 msgid "From Iran: %1$d of %2$d nodes OK"
 msgstr ""
 
 #. translators: 1: successful nodes, 2: total nodes
-#: includes/notify/class-notifier.php:160
+#: includes/notify/class-notifier.php:220
+#, php-format
 msgid "From abroad: %1$d of %2$d nodes OK"
 msgstr ""
 
 #. translators: %s: site name
-#: includes/notify/class-notifier.php:210
+#: includes/notify/class-notifier.php:270
+#, php-format
 msgid "Daily IranCheck summary for %s"
 msgstr ""
 
 #. translators: 1: healthy, 2: warning, 3: down, 4: paused
-#: includes/notify/class-notifier.php:213
+#: includes/notify/class-notifier.php:273
+#, php-format
 msgid "Monitors: %1$d healthy, %2$d warning, %3$d down, %4$d paused"
 msgstr ""
 
 #. translators: %s: percentage
-#: includes/notify/class-notifier.php:215
+#: includes/notify/class-notifier.php:275
+#, php-format
 msgid "Uptime in the last 24 hours: %s"
 msgstr ""
 
-#. translators: %s: percentage
-#: includes/notify/class-notifier.php:219
+#: includes/notify/class-notifier.php:279
 msgid "Open incidents:"
 msgstr ""
 
-#: includes/notify/class-notifier.php:224
-msgid "No open incidents."
-msgstr ""
-
-#. translators: %s: channel name
-#: includes/notify/class-telegram.php:37
-msgid "%s is not configured."
+#: includes/notify/class-sms.php:37
+msgid "No phone numbers are configured."
 msgstr ""
 
 #. translators: 1: channel name, 2: error description
-#: includes/notify/class-telegram.php:53
+#: includes/notify/class-sms.php:71 includes/notify/class-sms.php:102 includes/notify/class-telegram.php:58
+#, php-format
 msgid "%1$s rejected the message: %2$s"
 msgstr ""
 
-#: includes/publicsite/class-shortcode.php:36
-msgid "Checking…"
+#: includes/notify/class-webhook.php:31
+msgid "No webhook address is configured."
 msgstr ""
 
-#: includes/publicsite/class-shortcode.php:37
+#. translators: %d: HTTP status code
+#: includes/notify/class-webhook.php:66
+#, php-format
+msgid "The webhook answered with HTTP %d."
+msgstr ""
+
+#: includes/publicsite/class-block.php:40 includes/publicsite/class-shortcode.php:70
+msgid "Is your site reachable from Iran?"
+msgstr ""
+
+#: includes/publicsite/class-shortcode.php:48
 msgid "Something went wrong. Please try again."
 msgstr ""
 
-#: includes/publicsite/class-shortcode.php:40
+#: includes/publicsite/class-shortcode.php:51
 msgid "reachable"
 msgstr ""
 
-#: includes/publicsite/class-shortcode.php:41
+#: includes/publicsite/class-shortcode.php:52
 msgid "unreachable"
 msgstr ""
 
-#: includes/publicsite/class-shortcode.php:42
+#: includes/publicsite/class-shortcode.php:53
 msgid "not tested"
 msgstr ""
 
-#: includes/publicsite/class-shortcode.php:43
+#: includes/publicsite/class-shortcode.php:54
 msgid "average"
 msgstr ""
 
-#: includes/publicsite/class-shortcode.php:44
-msgid "nodes"
+#: includes/publicsite/class-shortcode.php:55
+msgid "Copy link"
 msgstr ""
 
-#: includes/publicsite/class-shortcode.php:94
+#: includes/publicsite/class-shortcode.php:56
+msgid "Copied"
+msgstr ""
+
+#: includes/publicsite/class-shortcode.php:107
 msgid "Domain or IP"
 msgstr ""
 
-#: includes/publicsite/class-shortcode.php:111
+#: includes/publicsite/class-shortcode.php:124
 msgid "Solve the arithmetic question to prove you are human."
 msgstr ""
 
-#: includes/publicsite/class-shortcode.php:119
-msgid "Location"
-msgstr ""
-
 #. translators: %s: service name
-#: includes/publicsite/class-shortcode.php:124
+#: includes/publicsite/class-shortcode.php:139
+#, php-format
 msgid "Powered by %s"
 msgstr ""
 
-#: includes/rest/class-admin-controller.php:388 includes/rest/class-admin-controller.php:435 includes/rest/class-admin-controller.php:445
+#: includes/publicsite/class-status-page.php:52
+msgid "Operational"
+msgstr ""
+
+#: includes/publicsite/class-status-page.php:53
+msgid "Degraded"
+msgstr ""
+
+#: includes/publicsite/class-status-page.php:54
+msgid "Outage"
+msgstr ""
+
+#: includes/publicsite/class-status-page.php:66
+msgid "Nothing to show yet."
+msgstr ""
+
+#. translators: 1: uptime percentage, 2: number of days
+#: includes/publicsite/class-status-page.php:87
+#, php-format
+msgid "%1$s uptime in the last %2$s days"
+msgstr ""
+
+#. translators: %s: date and time
+#: includes/publicsite/class-status-page.php:97
+#, php-format
+msgid "Updated %s"
+msgstr ""
+
+#: includes/rest/class-admin-controller.php:413 includes/rest/class-admin-controller.php:469 includes/rest/class-admin-controller.php:479
 msgid "Monitor not found."
 msgstr ""
 
-#: includes/rest/class-admin-controller.php:460
+#: includes/rest/class-admin-controller.php:499
 msgid "The check service could not be reached."
 msgstr ""
 
 #. translators: 1: used checks, 2: hourly quota
-#: includes/rest/class-admin-controller.php:507
+#: includes/rest/class-admin-controller.php:554
+#, php-format
 msgid "%1$d of %2$d"
 msgstr ""
 
@@ -2064,63 +1875,18 @@ msgstr ""
 msgid "The public checker is disabled."
 msgstr ""
 
-#: includes/rest/class-public-controller.php:137
+#: includes/rest/class-public-controller.php:141
 msgid "You have reached the hourly limit. Please try again later."
 msgstr ""
 
-#: includes/rest/class-public-controller.php:140
+#: includes/rest/class-public-controller.php:146 includes/rest/class-public-controller.php:151
 msgid "The answer to the security question is wrong."
 msgstr ""
 
-#: includes/rest/class-public-controller.php:150
+#: includes/rest/class-public-controller.php:161
 msgid "Only public hosts can be checked here."
 msgstr ""
 
-#: includes/rest/class-public-controller.php:191
+#: includes/rest/class-public-controller.php:223
 msgid "Invalid result token."
-msgstr ""
-
-#: blocks/checker/block.json
-msgctxt "block title"
-msgid "IranCheck"
-msgstr ""
-
-#: blocks/checker/block.json
-msgctxt "block description"
-msgid "Let visitors check whether a site is reachable from Iran and from the world."
-msgstr ""
-
-#: blocks/checker/block.json
-msgctxt "block keyword"
-msgid "iran"
-msgstr ""
-
-#: blocks/checker/block.json
-msgctxt "block keyword"
-msgid "ping"
-msgstr ""
-
-#: blocks/checker/block.json
-msgctxt "block keyword"
-msgid "uptime"
-msgstr ""
-
-#: blocks/checker/block.json
-msgctxt "block keyword"
-msgid "check-host"
-msgstr ""
-
-#: blocks/checker/block.json
-msgctxt "block keyword"
-msgid "filtering"
-msgstr ""
-
-#: irancheck.php
-msgctxt "Plugin Name of the plugin"
-msgid "IranCheck"
-msgstr ""
-
-#: irancheck.php
-msgctxt "Description of the plugin"
-msgid "See whether a website or server is reachable from inside Iran and from around the world. Detects filtering and geo-blocking, monitors uptime and sends alerts via Telegram, Bale, email and SMS. Powered by the public check-host.net API."
 msgstr ""

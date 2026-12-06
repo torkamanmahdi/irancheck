@@ -43,6 +43,7 @@ final class Nodes {
 					'region'        => 'ir' === $cc ? 'iran' : 'world',
 					'country_label' => self::country_name( $cc, (string) ( $loc[1] ?? '' ) ),
 					'city_label'    => self::city_name( (string) ( $loc[2] ?? '' ) ),
+					'operator'      => self::operator( (string) ( $info['asn'] ?? '' ) ),
 				);
 				$node['label'] = self::label( $node );
 				$out[ (string) $id ] = $node;
@@ -145,15 +146,41 @@ final class Nodes {
 	}
 
 	/**
-	 * Node label: "Tehran · AS47430" for Iran, "Germany · Nuremberg" elsewhere.
+	 * Node label: "Tehran · Irancell" for Iran, "Germany · Nuremberg" elsewhere.
 	 *
 	 * @param array<string, mixed> $node
 	 */
 	public static function label( array $node ): string {
 		if ( 'iran' === $node['region'] ) {
-			return $node['city_label'] . ' · ' . $node['asn'];
+			return $node['city_label'] . ' · ' . ( $node['operator'] ?: $node['asn'] );
 		}
 		return $node['country_label'] . ( $node['city_label'] ? ' · ' . $node['city_label'] : '' );
+	}
+
+	/**
+	 * Iranian operator name for an AS number, or '' when unknown.
+	 */
+	public static function operator( string $asn ): string {
+		$n     = (int) preg_replace( '/\D/', '', $asn );
+		$names = array(
+			197207 => __( 'MCI (Hamrah-e Aval)', 'irancheck' ),
+			44244  => __( 'Irancell', 'irancheck' ),
+			57218  => __( 'RighTel', 'irancheck' ),
+			58224  => __( 'TCI', 'irancheck' ),
+			12880  => __( 'ITC', 'irancheck' ),
+			50810  => __( 'Mobinnet', 'irancheck' ),
+			202468 => __( 'Arvan Cloud', 'irancheck' ),
+			31549  => __( 'Shatel', 'irancheck' ),
+			43343  => __( 'Asiatech', 'irancheck' ),
+			16322  => __( 'ParsOnline', 'irancheck' ),
+			42337  => __( 'Respina', 'irancheck' ),
+			48159  => __( 'TIC', 'irancheck' ),
+			49100  => __( 'Pishgaman', 'irancheck' ),
+			25184  => __( 'Afranet', 'irancheck' ),
+			56402  => __( 'Dadeh Gostar (HiWeb)', 'irancheck' ),
+			39501  => __( 'Sabanet', 'irancheck' ),
+		);
+		return $names[ $n ] ?? '';
 	}
 
 	public static function country_name( string $cc, string $fallback ): string {

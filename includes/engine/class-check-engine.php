@@ -51,11 +51,12 @@ final class CheckEngine {
 			$node_ids = $this->nodes->default_for_mode( $mode );
 		}
 		if ( ! $node_ids ) {
-			return new WP_Error( 'irancheck_nodes', __( 'No nodes are available. Check the connection to the service in Settings.', 'irancheck' ) );
+			return new WP_Error( 'irancheck_nodes', __( 'No nodes available. Check the connection in Settings.', 'irancheck' ) );
 		}
 		$node_ids = array_slice( $node_ids, 0, 60 );
 
-		$response = $this->client->submit( $type, $target['api_host'], $node_ids );
+		$source   = (string) ( $args['source'] ?? 'manual' );
+		$response = $this->client->submit( $type, $target['api_host'], $node_ids, $source );
 		if ( is_wp_error( $response ) ) {
 			return $response;
 		}
@@ -70,10 +71,10 @@ final class CheckEngine {
 				'nodes'          => $node_ids,
 				'status'         => 'running',
 				'verdict'        => Verdicts::PENDING,
-				'source'         => (string) ( $args['source'] ?? 'manual' ),
+				'source'         => $source,
 				'monitor_id'     => isset( $args['monitor_id'] ) ? (int) $args['monitor_id'] : null,
 				'user_id'        => isset( $args['user_id'] ) ? (int) $args['user_id'] : null,
-				'ip'             => (string) ( $args['ip'] ?? '' ),
+				'ip'             => Format::anonymize_ip( (string) ( $args['ip'] ?? '' ) ),
 				'created_at'     => Format::now(),
 			)
 		);
@@ -233,6 +234,10 @@ final class CheckEngine {
 				'completed_at' => Format::now(),
 			)
 		);
+
+		if ( ! empty( $check['monitor_id'] ) ) {
+			\IranCheck\Data\Daily::record( (int) $check['monitor_id'], (string) $check['created_at'], $analysis );
+		}
 
 		/**
 		 * Fires when a check has finished.

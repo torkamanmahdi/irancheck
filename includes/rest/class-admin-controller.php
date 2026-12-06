@@ -26,6 +26,8 @@ final class AdminController {
 
 	public const NS = 'irancheck/v1';
 
+	public const CHANNELS = array( 'telegram', 'bale', 'sms', 'email', 'webhook' );
+
 	public function __construct( private Plugin $plugin ) {}
 
 	/**
@@ -161,7 +163,7 @@ final class AdminController {
 
 		register_rest_route(
 			self::NS,
-			'/monitors/(?P<id>\d+)/(?P<action>run|toggle)',
+			'/monitors/(?P<id>\d+)/(?P<action>run|toggle|expiry)',
 			array(
 				array(
 					'methods'             => WP_REST_Server::CREATABLE,
@@ -207,7 +209,30 @@ final class AdminController {
 						'channel' => array(
 							'type'     => 'string',
 							'required' => true,
-							'enum'     => array( 'telegram', 'bale', 'email' ),
+							'enum'     => self::CHANNELS,
+						),
+					),
+				),
+			)
+		);
+
+		register_rest_route(
+			self::NS,
+			'/bot/connect',
+			array(
+				array(
+					'methods'             => WP_REST_Server::CREATABLE,
+					'callback'            => array( $this, 'bot_connect' ),
+					'permission_callback' => array( $this, 'permission' ),
+					'args'                => array(
+						'channel' => array(
+							'type'     => 'string',
+							'required' => true,
+							'enum'     => array( 'telegram', 'bale' ),
+						),
+						'on'      => array(
+							'type'    => 'boolean',
+							'default' => true,
 						),
 					),
 				),
@@ -274,7 +299,7 @@ final class AdminController {
 			$check      = Checks::find( $id );
 			$monitor_id = Monitors::insert(
 				array(
-					'name'         => $check ? $check['target'] : $args['target'],
+					'name'         => (string) ( wp_parse_url( ( str_contains( $args['target'], '://' ) ? '' : '//' ) . $args['target'], PHP_URL_HOST ) ?: $args['target'] ),
 					'target'       => $check ? $check['target'] : $args['target'],
 					'type'         => $args['type'],
 					'mode'         => $args['mode'],
@@ -405,19 +430,28 @@ final class AdminController {
 		if ( ! $nodes ) {
 			$nodes = $this->plugin->nodes()->default_for_mode( $mode );
 		}
-		$channels = array_values( array_intersect( array( 'telegram', 'bale', 'email' ), array_map( 'sanitize_key', (array) $request->get_param( 'channels' ) ) ) );
+		$channels = array_values( array_intersect( self::CHANNELS, array_map( 'sanitize_key', (array) $request->get_param( 'channels' ) ) ) );
+		if ( ! $existing && null === $request->get_param( 'channels' ) ) {
+			$channels = self::CHANNELS;
+		}
 		$interval = max( 1, min( 1440, (int) Format::to_latin_digits( (string) $request->get_param( 'interval_min' ) ) ?: 5 ) );
 		$name     = sanitize_text_field( (string) $request->get_param( 'name' ) );
 
 		$data = array(
-			'name'         => '' !== $name ? mb_substr( $name, 0, 120 ) : $target['display'],
+			'name'         => '' !== $name ? mb_substr( $name, 0, 120 ) : $target['host'],
 			'target'       => $target['display'],
 			'type'         => $type,
 			'mode'         => $mode,
 			'nodes'        => $nodes,
 			'interval_min' => $interval,
 			'channels'     => implode( ',', $channels ),
+			'is_public'    => $request->get_param( 'is_public' ) ? 1 : 0,
 		);
+		$hours = $request->get_param( 'maintenance_hours' );
+		if ( null !== $hours && '' !== $hours ) {
+			$hours                     = max( 0, min( 720, (int) Format::to_latin_digits( (string) $hours ) ) );
+			$data['maintenance_until'] = $hours ? gmdate( 'Y-m-d H:i:s', time() + $hours * HOUR_IN_SECONDS ) : null;
+		}
 
 		if ( $existing ) {
 			Monitors::update( $id, $data );
@@ -452,6 +486,11 @@ final class AdminController {
 					'next_run_at' => Format::now(),
 				)
 			);
+			return new WP_REST_Response( $this->presenter()->monitor( Monitors::find( $id ) ?? array() ) );
+		}
+
+		if ( 'expiry' === $request['action'] ) {
+			( new \IranCheck\Monitor\Expiry( $this->plugin->settings(), $this->plugin->notifier() ) )->check_monitor( $monitor );
 			return new WP_REST_Response( $this->presenter()->monitor( Monitors::find( $id ) ?? array() ) );
 		}
 
@@ -490,6 +529,14 @@ final class AdminController {
 
 	public function test_notify( WP_REST_Request $request ): WP_REST_Response|WP_Error {
 		$result = $this->plugin->notifier()->test( (string) $request->get_param( 'channel' ) );
+		if ( is_wp_error( $result ) ) {
+			return $this->error( $result );
+		}
+		return new WP_REST_Response( array( 'ok' => true ) );
+	}
+
+	public function bot_connect( WP_REST_Request $request ): WP_REST_Response|WP_Error {
+		$result = $this->plugin->bot()->connect( (string) $request->get_param( 'channel' ), (bool) $request->get_param( 'on' ) );
 		if ( is_wp_error( $result ) ) {
 			return $this->error( $result );
 		}

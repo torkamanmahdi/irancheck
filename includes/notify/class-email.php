@@ -30,7 +30,7 @@ final class Email extends Channel {
 		return '' !== $list ? $list : (string) get_option( 'admin_email' );
 	}
 
-	public function send( string $subject, string $message ): bool|WP_Error {
+	public function send( string $subject, string $message, array $context = array() ): bool|WP_Error {
 		$to = $this->split_list( $this->recipients() );
 		if ( ! $to ) {
 			return new WP_Error( 'irancheck_channel', __( 'No email recipients are configured.', 'irancheck' ) );

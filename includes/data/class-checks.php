@@ -119,22 +119,55 @@ final class Checks {
 	}
 
 	/**
-	 * Delete checks (and their results) older than N days.
+	 * Delete checks (and their results) older than N days, in batches, within a time budget.
+	 *
+	 * @return int Number of deleted checks.
 	 */
-	public static function cleanup( int $days ): int {
+	public static function cleanup( int $days, int $budget_seconds = 20 ): int {
 		global $wpdb;
 		if ( $days <= 0 ) {
 			return 0;
 		}
-		$cutoff  = gmdate( 'Y-m-d H:i:s', time() - $days * DAY_IN_SECONDS );
-		$ids     = $wpdb->get_col( $wpdb->prepare( "SELECT id FROM {$wpdb->prefix}irancheck_checks WHERE created_at < %s LIMIT 500", $cutoff ) );
-		if ( ! $ids ) {
-			return 0;
+		$cutoff   = gmdate( 'Y-m-d H:i:s', time() - $days * DAY_IN_SECONDS );
+		$deadline = microtime( true ) + $budget_seconds;
+		$deleted  = 0;
+		do {
+			$ids = $wpdb->get_col( $wpdb->prepare( "SELECT id FROM {$wpdb->prefix}irancheck_checks WHERE created_at < %s ORDER BY id ASC LIMIT 500", $cutoff ) );
+			if ( ! $ids ) {
+				break;
+			}
+			$in = implode( ',', array_map( 'intval', $ids ) );
+			$wpdb->query( "DELETE FROM {$wpdb->prefix}irancheck_results WHERE check_id IN ({$in})" );
+			$wpdb->query( "DELETE FROM {$wpdb->prefix}irancheck_checks WHERE id IN ({$in})" );
+			$deleted += count( $ids );
+		} while ( count( $ids ) === 500 && microtime( true ) < $deadline );
+		return $deleted;
+	}
+
+	/**
+	 * Monitor checks that are still waiting for node answers.
+	 *
+	 * @return int[]
+	 */
+	public static function running_monitor_checks( int $limit = 50 ): array {
+		global $wpdb;
+		return array_map( 'intval', $wpdb->get_col( $wpdb->prepare( "SELECT id FROM {$wpdb->prefix}irancheck_checks WHERE status = 'running' AND source = 'monitor' ORDER BY id ASC LIMIT %d", $limit ) ) );
+	}
+
+	/**
+	 * A recent finished (or running) public check of the same target, to reuse instead of spending quota.
+	 */
+	public static function recent_public( string $target, string $type, string $mode, int $minutes ): ?array {
+		global $wpdb;
+		if ( $minutes <= 0 ) {
+			return null;
 		}
-		$in = implode( ',', array_map( 'intval', $ids ) );
-		$wpdb->query( "DELETE FROM {$wpdb->prefix}irancheck_results WHERE check_id IN ({$in})" );
-		$wpdb->query( "DELETE FROM {$wpdb->prefix}irancheck_checks WHERE id IN ({$in})" );
-		return count( $ids );
+		$since = gmdate( 'Y-m-d H:i:s', time() - $minutes * MINUTE_IN_SECONDS );
+		$row   = $wpdb->get_row(
+			$wpdb->prepare( "SELECT * FROM {$wpdb->prefix}irancheck_checks WHERE source = 'public' AND target = %s AND type = %s AND mode = %s AND created_at >= %s ORDER BY id DESC LIMIT 1", $target, $type, $mode, $since ),
+			ARRAY_A
+		);
+		return $row ? self::hydrate( $row ) : null;
 	}
 
 	/* ---------- results ---------- */

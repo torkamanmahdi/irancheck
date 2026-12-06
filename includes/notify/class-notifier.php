@@ -25,6 +25,8 @@ final class Notifier {
 
 	public function register(): void {
 		add_action( 'irancheck_daily_digest', array( $this, 'send_digest' ) );
+		add_action( 'irancheck_service_failing', array( $this, 'service_failing' ) );
+		add_action( 'irancheck_service_restored', array( $this, 'service_restored' ) );
 	}
 
 	/**
@@ -35,7 +37,9 @@ final class Notifier {
 			$this->channels = array(
 				'telegram' => new Telegram( $this->settings ),
 				'bale'     => new Bale( $this->settings ),
+				'sms'      => new Sms( $this->settings ),
 				'email'    => new Email( $this->settings ),
+				'webhook'  => new Webhook( $this->settings ),
 			);
 		}
 		return $this->channels;
@@ -86,20 +90,23 @@ final class Notifier {
 			return array();
 		}
 
-		$wanted = array_intersect( (array) $monitor['channels'], $this->enabled_keys() );
-		if ( ! $wanted ) {
-			return array();
-		}
-
 		[ $subject, $message ] = $this->compose( $event, $monitor, $check, $incident );
 
-		$sent = array();
-		foreach ( $wanted as $key ) {
-			$result = $this->channels()[ $key ]->send( $subject, $message );
-			if ( true === $result ) {
-				$sent[] = $key;
-			}
-		}
+		$context = array(
+			'event'   => $event,
+			'target'  => (string) $monitor['target'],
+			'monitor' => array(
+				'id'   => (int) $monitor['id'],
+				'name' => (string) $monitor['name'],
+				'type' => (string) $monitor['type'],
+			),
+			'verdict' => $verdict,
+			'iran_ok' => $check['analysis']['iran_ok'] ?? null,
+			'world_ok' => $check['analysis']['world_ok'] ?? null,
+			'reasons' => array_values( (array) ( $check['analysis']['reasons'] ?? array() ) ),
+			'check_id' => (int) ( $check['id'] ?? 0 ),
+		);
+		$sent = $this->send_all( $subject, $message, (array) $monitor['channels'], $event, $context );
 
 		/**
 		 * Fires after an alert was dispatched.
@@ -111,6 +118,53 @@ final class Notifier {
 		do_action( 'irancheck_alert_sent', $event, $monitor, $sent );
 
 		return $sent;
+	}
+
+	/**
+	 * Send a message through the given channels (null = every enabled channel).
+	 *
+	 * @param string[]|null        $keys
+	 * @param array<string, mixed> $context
+	 * @return string[] Channels that accepted the message.
+	 */
+	public function send_all( string $subject, string $message, ?array $keys = null, string $event = 'info', array $context = array() ): array {
+		$enabled = $this->enabled_keys();
+		$wanted  = null === $keys ? $enabled : array_intersect( $keys, $enabled );
+		$sent    = array();
+		foreach ( $wanted as $key ) {
+			$result = $this->channels()[ $key ]->send( $subject, $message, array_merge( array( 'event' => $event ), $context ) );
+			if ( true === $result ) {
+				$sent[] = $key;
+			}
+		}
+		return $sent;
+	}
+
+	/**
+	 * The check service has failed several times in a row: monitoring is effectively stopped.
+	 *
+	 * @param array<string, mixed> $health
+	 */
+	public function service_failing( array $health ): void {
+		$this->send_all(
+			__( '⚠️ IranCheck cannot reach the check service', 'irancheck' ),
+			(string) $health['error'] . "\n" . __( 'Monitors are not being checked until the connection is back.', 'irancheck' ) . "\n" . admin_url( 'admin.php?page=irancheck-settings&tab=advanced' ),
+			null,
+			'service_down'
+		);
+	}
+
+	/**
+	 * @param array<string, mixed> $health
+	 */
+	public function service_restored( array $health ): void {
+		$this->send_all(
+			__( '✅ IranCheck is connected to the check service again', 'irancheck' ),
+			/* translators: %s: duration */
+			sprintf( __( 'Connection was lost for %s.', 'irancheck' ), Format::duration( max( 0, time() - (int) $health['since'] ) ) ),
+			null,
+			'service_up'
+		);
 	}
 
 	/**
@@ -134,6 +188,12 @@ final class Notifier {
 				$duration = Format::duration( time() - $start );
 				/* translators: 1: target, 2: outage duration */
 				$lead = sprintf( __( '%1$s is reachable again. The outage lasted %2$s.', 'irancheck' ), $target, $duration );
+				break;
+			case 'changed':
+				/* translators: 1: monitor name, 2: verdict */
+				$subject = sprintf( __( '🟠 %1$s changed: %2$s', 'irancheck' ), $name, Verdicts::short( $verdict ) );
+				/* translators: 1: target, 2: verdict label */
+				$lead = sprintf( __( '%1$s: %2$s', 'irancheck' ), $target, Verdicts::label( $verdict ) );
 				break;
 			case 'still_down':
 				/* translators: 1: monitor name, 2: verdict */
@@ -227,8 +287,6 @@ final class Notifier {
 		$lines[] = admin_url( 'admin.php?page=irancheck' );
 
 		$message = implode( "\n", $lines );
-		foreach ( $keys as $key ) {
-			$this->channels()[ $key ]->send( $subject, $message );
-		}
+		$this->send_all( $subject, $message, $keys, 'digest' );
 	}
 }
