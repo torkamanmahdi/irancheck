@@ -45,3 +45,11 @@ docs: update shortcode examples
 2. `CHANGELOG.md` را تکمیل کنید.
 3. تگ بزنید و push کنید: `git tag v1.0.1 && git push origin v1.0.1`.
    GitHub Actions به‌طور خودکار فایل `irancheck.zip` را می‌سازد و Release را منتشر می‌کند.
+   همزمان workflow «WordPress.org» نسخه را در مخزن SVN وردپرس (`trunk`، `tags/<نسخه>` و تصاویر `.github/screenshots`) منتشر می‌کند.
+
+برای انتشار در وردپرس، یک بار در Settings ← Secrets and variables ← Actions دو secret بسازید:
+
+- `SVN_USERNAME`: نام کاربری wordpress.org (`mihancyber`)
+- `SVN_PASSWORD`: رمز SVN که در پروفایل wordpress.org بخش Account & Security ساخته می‌شود (رمز ورود معمولی کار نمی‌کند)
+
+برای انتشار تگی که از قبل وجود دارد: Actions ← WordPress.org ← Run workflow و در «Use workflow from» تگ را انتخاب کنید.

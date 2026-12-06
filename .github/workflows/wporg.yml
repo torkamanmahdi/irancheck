@@ -1,0 +1,57 @@
+name: WordPress.org
+
+# Publishes a version tag to plugins.svn.wordpress.org/irancheck (trunk, tags/<version> and assets).
+# Needs the repository secrets SVN_USERNAME and SVN_PASSWORD (the SVN password from the WordPress.org profile).
+# To publish a tag that already exists: Actions → WordPress.org → Run workflow, and pick the tag under "Use workflow from".
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wporg
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Needs a version tag
+        if: github.ref_type != 'tag'
+        run: |
+          echo "::error::Pick a version tag (for example v1.1.0) under \"Use workflow from\"."
+          exit 1
+
+      - uses: actions/checkout@v4
+
+      - name: Check version matches tag
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          grep -q "Version:           ${TAG}$" irancheck.php || { echo "::error::irancheck.php version != ${TAG}"; exit 1; }
+          grep -q "^Stable tag: ${TAG}$" readme.txt || { echo "::error::readme.txt Stable tag != ${TAG}"; exit 1; }
+
+      - name: Check SVN secrets
+        id: secrets
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+        run: |
+          if [ -n "$SVN_USERNAME" ] && [ -n "$SVN_PASSWORD" ]; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::SVN_USERNAME or SVN_PASSWORD is not set; nothing was sent to WordPress.org."
+          fi
+
+      # 10up/action-wordpress-plugin-deploy 2.3.0. Files marked export-ignore in .gitattributes stay out of the plugin.
+      - name: Deploy to WordPress.org
+        if: steps.secrets.outputs.ok == 'true'
+        uses: 10up/action-wordpress-plugin-deploy@54bd289b8525fd23a5c365ec369185f2966529c2
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: irancheck
+          ASSETS_DIR: .github/screenshots
