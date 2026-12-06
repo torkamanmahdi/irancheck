@@ -55,3 +55,5 @@ docs: update shortcode examples
 برای انتشار تگی که از قبل وجود دارد: Actions ← WordPress.org ← Run workflow و در «Use workflow from» تگ را انتخاب کنید.
 
 تغییر فقط در `readme.txt` یا تصاویر `.github/screenshots` نسخه جدید لازم ندارد: با push به `main`، workflow «WordPress.org readme» فقط همین‌ها را در وردپرس به‌روز می‌کند.
+
+`readme.txt` باید انگلیسی باشد (قانون وردپرس). ترجمه فارسی آن در `.github/readme-fa.md` است و در translate.wordpress.org ثبت می شود.
