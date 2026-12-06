@@ -148,5 +148,11 @@ foreach ( $found as $e ) {
 		$out .= "msgstr \"\"\n";
 	}
 }
-file_put_contents( $root . '/languages/irancheck.pot', $out );
+// Keep the file untouched when only the creation date would change, so CI can compare it.
+$pot      = $root . '/languages/irancheck.pot';
+$old      = is_file( $pot ) ? (string) file_get_contents( $pot ) : '';
+$no_dates = static fn( string $s ): string => (string) preg_replace( '/^"POT-Creation-Date: [^"]*"\n/m', '', $s );
+if ( $no_dates( $old ) !== $no_dates( $out ) ) {
+	file_put_contents( $pot, $out );
+}
 echo count( $found ) . " strings\n";
