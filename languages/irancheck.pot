@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: IranCheck 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/irancheck\n"
-"POT-Creation-Date: 2026-12-06 09:00+0000\n"
+"POT-Creation-Date: 2026-12-06 18:29+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -47,56 +47,64 @@ msgstr ""
 msgid "Visitors will see live results here."
 msgstr ""
 
-#: includes/admin/class-admin.php:48 includes/admin/class-admin.php:48 includes/admin/class-admin.php:50 includes/admin/class-widget.php:29 includes/admin/views/overview.php:27
+#: includes/admin/class-admin.php:52 includes/admin/class-admin.php:52 includes/admin/class-admin.php:54 includes/admin/class-widget.php:29 includes/admin/views/overview.php:27
 msgid "IranCheck"
 msgstr ""
 
-#: includes/admin/class-admin.php:50
+#: includes/admin/class-admin.php:54
 msgid "Overview"
 msgstr ""
 
-#: includes/admin/class-admin.php:51 includes/admin/class-admin.php:51 includes/admin/views/monitor.php:31 includes/admin/views/monitors.php:42 includes/admin/views/overview.php:60
+#: includes/admin/class-admin.php:55 includes/admin/class-admin.php:55 includes/admin/views/monitor.php:31 includes/admin/views/monitors.php:42 includes/admin/views/overview.php:60
 msgid "Monitors"
 msgstr ""
 
-#: includes/admin/class-admin.php:52 includes/admin/class-admin.php:52 includes/admin/views/overview.php:100 includes/admin/views/result.php:20 includes/admin/views/result.php:38 includes/admin/views/results.php:34
+#: includes/admin/class-admin.php:56 includes/admin/class-admin.php:56 includes/admin/views/overview.php:100 includes/admin/views/result.php:20 includes/admin/views/result.php:38 includes/admin/views/results.php:34
 msgid "History"
 msgstr ""
 
-#: includes/admin/class-admin.php:53 includes/admin/class-admin.php:53 includes/admin/class-admin.php:91 includes/admin/views/settings.php:71
+#: includes/admin/class-admin.php:57 includes/admin/class-admin.php:57 includes/admin/class-admin.php:117 includes/admin/views/settings.php:71
 msgid "Settings"
 msgstr ""
 
-#: includes/admin/class-admin.php:74
+#: includes/admin/class-admin.php:65 includes/admin/class-admin.php:68
+msgid "Themes & plugins"
+msgstr ""
+
+#: includes/admin/class-admin.php:67
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: includes/admin/class-admin.php:100
 msgid "Delete this monitor?"
 msgstr ""
 
-#: includes/admin/class-admin.php:75 includes/publicsite/class-shortcode.php:47
+#: includes/admin/class-admin.php:101 includes/publicsite/class-shortcode.php:47
 msgid "Checking…"
 msgstr ""
 
-#: includes/admin/class-admin.php:76
+#: includes/admin/class-admin.php:102
 msgid "Copied."
 msgstr ""
 
-#: includes/admin/class-admin.php:77
+#: includes/admin/class-admin.php:103
 msgid "Something went wrong."
 msgstr ""
 
-#: includes/admin/class-admin.php:78
+#: includes/admin/class-admin.php:104
 msgid "Sent."
 msgstr ""
 
-#: includes/admin/class-admin.php:79 includes/engine/class-normalizer.php:122
+#: includes/admin/class-admin.php:105 includes/engine/class-normalizer.php:122
 msgid "Connected"
 msgstr ""
 
-#: includes/admin/class-admin.php:80
+#: includes/admin/class-admin.php:106
 msgid "Done."
 msgstr ""
 
 #. translators: %s: number of monitors
-#: includes/admin/class-admin.php:103
+#: includes/admin/class-admin.php:129
 #, php-format
 msgid "%s down"
 msgid_plural "%s down"
@@ -104,46 +112,46 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of monitors
-#: includes/admin/class-admin.php:107
+#: includes/admin/class-admin.php:133
 #, php-format
 msgid "%s warning"
 msgid_plural "%s warnings"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-admin.php:110
+#: includes/admin/class-admin.php:136
 msgid "All up"
 msgstr ""
 
-#: includes/admin/class-admin.php:209 includes/admin/class-export.php:29
+#: includes/admin/class-admin.php:235 includes/admin/class-export.php:29
 msgid "You are not allowed to do that."
 msgstr ""
 
-#: includes/admin/class-admin.php:421
+#: includes/admin/class-admin.php:447
 msgid "The check service is unreachable, so monitors are not being checked."
 msgstr ""
 
-#: includes/admin/class-admin.php:421
+#: includes/admin/class-admin.php:447
 msgid "Connection settings"
 msgstr ""
 
-#: includes/admin/class-admin.php:435
+#: includes/admin/class-admin.php:461
 msgid "No downtime"
 msgstr ""
 
-#: includes/admin/class-admin.php:436
+#: includes/admin/class-admin.php:462
 msgid "Some downtime"
 msgstr ""
 
-#: includes/admin/class-admin.php:437
+#: includes/admin/class-admin.php:463
 msgid "Major downtime"
 msgstr ""
 
-#: includes/admin/class-admin.php:438 includes/publicsite/class-status-page.php:55
+#: includes/admin/class-admin.php:464 includes/publicsite/class-status-page.php:55
 msgid "No data"
 msgstr ""
 
-#: includes/admin/class-admin.php:440
+#: includes/admin/class-admin.php:466
 msgid "Uptime per day"
 msgstr ""
 

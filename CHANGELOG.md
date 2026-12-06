@@ -2,6 +2,11 @@
 
 همه تغییرات مهم این پروژه در این فایل ثبت می‌شود. قالب این فایل بر اساس [Keep a Changelog](https://keepachangelog.com/fa/1.1.0/) است و نسخه‌ها از [Semantic Versioning](https://semver.org/lang/fa/) پیروی می‌کنند.
 
+## [Unreleased]
+
+### افزوده‌شده
+- لینک «قالب و افزونه اختصاصی» به wpkala.com در منوی ایران‌چک (در زبانه جدید باز می‌شود و با فیلتر `irancheck_show_shop_link` قابل حذف است)
+
 ## [1.1.0] - 2026-12-06
 
 ### افزوده‌شده

@@ -24,6 +24,8 @@ return array(
 	'Monitors'                                     => 'مانیتورها',
 	'History'                                      => 'تاریخچه',
 	'Settings'                                     => 'تنظیمات',
+	'Themes & plugins'                             => 'قالب و افزونه اختصاصی',
+	'(opens in a new tab)'                         => '(در زبانه جدید باز می‌شود)',
 	'Delete this monitor?'                         => 'این مانیتور حذف شود؟',
 	'Checking…'                                    => 'در حال بررسی…',
 	'Copied.'                                      => 'کپی شد.',

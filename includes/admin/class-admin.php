@@ -22,6 +22,9 @@ final class Admin {
 
 	public const SLUG = 'irancheck';
 
+	/** The author's shop of themes and plugins. */
+	public const SHOP_URL = 'https://wpkala.com';
+
 	/** @var array<string, string> page slug => hook suffix */
 	private array $hooks = array();
 
@@ -30,6 +33,7 @@ final class Admin {
 	public function register(): void {
 		add_action( 'admin_menu', array( $this, 'menu' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'assets' ) );
+		add_action( 'admin_enqueue_scripts', array( $this, 'shop_link_target' ) );
 		add_action( 'admin_bar_menu', array( $this, 'admin_bar' ), 90 );
 		add_action( 'wp_after_admin_bar_render', array( $this, 'admin_bar_style' ) );
 		add_action( 'admin_post_irancheck_save_settings', array( $this, 'save_settings' ) );
@@ -51,6 +55,28 @@ final class Admin {
 		$this->hooks['irancheck-monitors'] = (string) add_submenu_page( self::SLUG, __( 'Monitors', 'irancheck' ), __( 'Monitors', 'irancheck' ), $cap, 'irancheck-monitors', array( $this, 'page_monitors' ) );
 		$this->hooks['irancheck-results']  = (string) add_submenu_page( self::SLUG, __( 'History', 'irancheck' ), __( 'History', 'irancheck' ), $cap, 'irancheck-results', array( $this, 'page_results' ) );
 		$this->hooks['irancheck-settings'] = (string) add_submenu_page( self::SLUG, __( 'Settings', 'irancheck' ), __( 'Settings', 'irancheck' ), $cap, 'irancheck-settings', array( $this, 'page_settings' ) );
+
+		/**
+		 * Whether to show the link to the author's themes and plugins on wpkala.com.
+		 *
+		 * @param bool $show Default true.
+		 */
+		if ( apply_filters( 'irancheck_show_shop_link', true ) ) {
+			$label = esc_html__( 'Themes & plugins', 'irancheck' )
+				. ' <span class="dashicons dashicons-external" aria-hidden="true" style="font-size:14px;width:14px;height:14px;vertical-align:-2px"></span>'
+				. '<span class="screen-reader-text"> ' . esc_html__( '(opens in a new tab)', 'irancheck' ) . '</span>';
+			add_submenu_page( self::SLUG, __( 'Themes & plugins', 'irancheck' ), $label, $cap, self::SHOP_URL );
+		}
+	}
+
+	/**
+	 * Open the wpkala.com menu link in a new tab. Nothing is loaded from wpkala.com.
+	 */
+	public function shop_link_target(): void {
+		wp_add_inline_script(
+			'common',
+			'document.querySelectorAll(' . wp_json_encode( '#adminmenu a[href^="' . self::SHOP_URL . '"]' ) . ').forEach(function(a){a.target="_blank";a.rel="noopener";});'
+		);
 	}
 
 	public function assets( string $hook ): void {
